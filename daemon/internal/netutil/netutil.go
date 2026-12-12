@@ -386,15 +386,15 @@ func TransportRule(headerTimeout time.Duration, proxyURL string, r *Rule) http.R
 	return failRT{ErrBadProxy}
 }
 
-// SOCKS5 error kinds, matching the official V4 error codes 4608-4617.
+// SOCKS5 error kinds of the handshake (their text reaches the proxy test).
 var (
-	ErrSocksVersion    = errors.New("socks5: unsupported version")      // 4608
-	ErrSocksAuthMethod = errors.New("socks5: unsupported auth method")  // 4609
-	ErrSocksAuthVer    = errors.New("socks5: unsupported auth version") // 4610
-	ErrSocksAuth       = errors.New("socks5: authentication failed")    // 4611
-	ErrSocksUserNeeded = errors.New("socks5: username required")        // 4612
-	ErrSocksFailure    = errors.New("socks5: server connection failed") // 4613
-	ErrSocksTimeout    = errors.New("socks5: connection timeout")       // 4617
+	ErrSocksVersion    = errors.New("socks5: unsupported version")
+	ErrSocksAuthMethod = errors.New("socks5: unsupported auth method")
+	ErrSocksAuthVer    = errors.New("socks5: unsupported auth version")
+	ErrSocksAuth       = errors.New("socks5: authentication failed")
+	ErrSocksUserNeeded = errors.New("socks5: username required")
+	ErrSocksFailure    = errors.New("socks5: server connection failed")
+	ErrSocksTimeout    = errors.New("socks5: connection timeout")
 )
 
 func socksHandshake(c net.Conn, user, pass string) error {
@@ -595,27 +595,6 @@ func TestUDPAssociate(proxy, user, pass string) bool {
 	}
 	_, port, err := readSocksReply(c)
 	return err == nil && port > 0
-}
-
-// SocksCode maps a SOCKS5 test error to the official V4 error code.
-func SocksCode(err error) int {
-	switch {
-	case err == nil:
-		return 0
-	case errors.Is(err, ErrSocksVersion):
-		return 4608
-	case errors.Is(err, ErrSocksAuthMethod):
-		return 4609
-	case errors.Is(err, ErrSocksAuthVer):
-		return 4610
-	case errors.Is(err, ErrSocksAuth):
-		return 4611
-	case errors.Is(err, ErrSocksUserNeeded):
-		return 4612
-	case errors.Is(err, ErrSocksTimeout):
-		return 4617
-	}
-	return 4613
 }
 
 // CheckHost refuses a host that is or resolves to a forbidden address.

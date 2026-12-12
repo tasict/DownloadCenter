@@ -165,20 +165,3 @@ func sidAnswer(a AuthAnswer) error {
 	}
 	return ErrNoAnswer
 }
-
-// PasswordLogin signs in with a user name and password (V4 Misc/Login only;
-// the package UI never sends credentials to the backend). pwd is plain text.
-func PasswordLogin(user, pwdB64, clientIP, agent string) (AuthAnswer, error) {
-	return AuthCall("authLogin.cgi", url.Values{
-		"user":         {user},
-		"pwd":          {pwdB64},
-		"serviceKey":   {"1"},
-		"client_app":   {"DownloadCenter"},
-		"client_agent": {agent},
-	}, clientIP, agent)
-}
-
-// Logout ends a QTS session.
-func Logout(sid, clientIP, agent string) {
-	AuthCall("authLogout.cgi", url.Values{"logout": {"1"}, "sid": {sid}}, clientIP, agent)
-}

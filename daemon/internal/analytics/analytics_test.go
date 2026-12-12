@@ -112,7 +112,7 @@ func TestEventsCountWithoutContent(t *testing.T) {
 	if s.counts["res_failed"] != 2 || s.counts["res_err_dl_6"] != 1 || s.counts["res_done_bt"] != 1 || s.counts["res_mb"] != 3 || s.counts["res_likely_dead"] != 1 {
 		t.Fatalf("counts %v", s.counts)
 	}
-	if via("API: my secret token") != "api" || via("Qget 2.0") != "v4" || via("Download Center") != "ui" || via("Deskpane") != "widget" {
+	if via("API: my secret token") != "api" || via("Qget 2.0") != "other" || via("Download Center") != "ui" || via("Deskpane") != "widget" {
 		t.Fatal("via")
 	}
 }
@@ -169,7 +169,8 @@ func TestSendDryRun(t *testing.T) {
 	}
 }
 
-// Counters of every group reach the report under their group; others do not.
+// Counters of every group reach the report under their group; others do not,
+// such as the v4_* counters 1.4.5 kept before an update.
 func TestBuildGroups(t *testing.T) {
 	s := testService(t)
 	counts := map[string]int64{"tok_created": 1, "api_get_tasks": 3, "v4_task_query": 2, "chat_add": 1, "zz_x": 1}
@@ -181,7 +182,7 @@ func TestBuildGroups(t *testing.T) {
 			}
 		}
 	}
-	want := map[string]string{"tok_created": "tok", "api_get_tasks": "api", "v4_task_query": "v4", "chat_add": "chat"}
+	want := map[string]string{"tok_created": "tok", "api_get_tasks": "api", "chat_add": "chat"}
 	if fmt.Sprint(got) != fmt.Sprint(want) {
 		t.Fatalf("usage events %v, want %v", got, want)
 	}
@@ -190,7 +191,7 @@ func TestBuildGroups(t *testing.T) {
 // Other packages can only count their own groups, and nothing while off.
 func TestCountHook(t *testing.T) {
 	s := testService(t)
-	for _, k := range []string{"api_get_tasks", "ui_session", "/share/x", "add_https", "tok_created"} {
+	for _, k := range []string{"api_get_tasks", "ui_session", "/share/x", "add_https", "tok_created", "v4_task_query"} {
 		s.count(k)
 	}
 	if len(s.counts) != 2 || s.counts["api_get_tasks"] != 1 || s.counts["tok_created"] != 1 {
@@ -259,8 +260,8 @@ func TestSearchCounters(t *testing.T) {
 // Adds by the page's AI agent tools have a fixed category of their own;
 // any other name a client gives stays in a fixed one too.
 func TestViaAgent(t *testing.T) {
-	allowed := map[string]bool{"ui": true, "api": true, "chat": true, "widget": true, "webmcp": true, "v4": true}
-	for caller, want := range map[string]string{"AI agent": "webmcp", "AI agent x": "v4", "evil <script>": "v4", "": "ui"} {
+	allowed := map[string]bool{"ui": true, "api": true, "chat": true, "widget": true, "webmcp": true, "other": true}
+	for caller, want := range map[string]string{"AI agent": "webmcp", "AI agent x": "other", "evil <script>": "other", "": "ui"} {
 		if got := via(caller); got != want || !allowed[got] {
 			t.Errorf("%q: %q, want %q", caller, got, want)
 		}

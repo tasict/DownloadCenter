@@ -32,7 +32,6 @@ func TestHandlersRefuse(t *testing.T) {
 	for name, p := range map[string]*auth.Principal{
 		"AI agent":     {User: "admin", Admin: true, Via: "session", Agent: true},
 		"token":        {User: "admin", Admin: true, Via: "token"},
-		"V4":           {User: "admin", Admin: true, Via: "v4"},
 		"regular user": {User: "bob", Via: "session"},
 	} {
 		for _, f := range []func(*httptest.ResponseRecorder){

@@ -74,19 +74,8 @@ func TestFailureCounting(t *testing.T) {
 	if _, err := s.FromToken("dct_x_y", "192.0.2.1"); err != ErrRateLimited {
 		t.Errorf("guessing client not stopped: %v", err)
 	}
-	// V4 password sign-in: 10 failures
-	for i := 0; i < 10; i++ {
-		if !s.LoginAllowed("192.0.2.2") {
-			t.Fatalf("stopped after %d failures", i)
-		}
-		s.LoginFailed("192.0.2.2")
-		s.LoginFailed("127.0.0.1")
-	}
-	if s.LoginAllowed("192.0.2.2") {
-		t.Error("10 failed sign-ins not stopped")
-	}
-	if !s.LoginAllowed("127.0.0.1") || !s.LoginAllowed("192.0.2.3") {
-		t.Error("loopback or another client stopped")
+	if _, err := s.FromToken("dct_x_y", "192.0.2.3"); err == ErrRateLimited {
+		t.Error("another client stopped")
 	}
 	for i := 0; i < maxBuckets+50; i++ {
 		s.fail(fmt.Sprintf("10.%d.%d.%d", i>>16&255, i>>8&255, i&255))

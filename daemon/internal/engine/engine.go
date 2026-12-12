@@ -250,7 +250,7 @@ type OwnIdentity interface {
 
 // Error codes reported in Status.ErrorCode. The numbers are aria2's exit
 // codes, which the first version used: stored tasks, the automatic retries
-// and the V4 error mapping key on them.
+// and the file-hosting re-resolution key on them.
 const (
 	ErrUnknown     = "1"
 	ErrTimeout     = "2"

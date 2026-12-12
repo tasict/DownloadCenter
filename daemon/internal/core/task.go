@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Task states (package level; the V4 layer maps them to its integers).
+// Task states (package level).
 const (
 	StQueued      = "queued" // waiting for a slot (or schedule)
 	StDownloading = "downloading"

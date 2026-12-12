@@ -84,19 +84,6 @@ func HomesRoot() string {
 	return p
 }
 
-// HomeDir returns the real path of a user's home folder, or "".
-func HomeDir(user string) string {
-	root := HomesRoot()
-	if root == "" || user == "" || strings.ContainsAny(user, "/\x00") || user == "." || user == ".." {
-		return ""
-	}
-	p := filepath.Join(root, user)
-	if st, err := os.Stat(p); err == nil && st.IsDir() {
-		return p
-	}
-	return ""
-}
-
 // PublicDir is the real path of the Public share.
 func PublicDir() string {
 	for _, s := range Shares() {

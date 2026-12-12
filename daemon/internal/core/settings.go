@@ -105,7 +105,7 @@ func (p *ProxySettings) SetProfile(pr ProxyProfile) {
 }
 
 // TorrentSocks5 is the SOCKS5 profile torrents use, for settings that know
-// only one SOCKS5 proxy (official ds.conf, V4 Config): the current torrent
+// only one SOCKS5 proxy (the official ds.conf): the current torrent
 // profile when it is SOCKS5, else the profile with fallbackID, else a new
 // one under that id.
 func (p *ProxySettings) TorrentSocks5(fallbackID, name string) ProxyProfile {
@@ -148,7 +148,6 @@ type Settings struct {
 	Torrent     BTSettings    `json:"torrent"`
 	Proxy       ProxySettings `json:"proxy"`
 	DiskLowMB   int           `json:"disk_low_mb"`
-	V4Takeover  bool          `json:"v4_takeover"`
 	ExternalURL string        `json:"external_url"` // public base URL for links in notifications
 	HistoryDays int           `json:"history_days"`
 }

@@ -47,7 +47,7 @@ type Principal struct {
 	Role     string // admin | user
 	QTSAdmin bool
 	Admin    bool   // administrator: a QTS administrator
-	Via      string // session | token | v4 | chat
+	Via      string // session | token | chat
 	SID      string
 	Token    *Token
 	scopes   map[string]bool
@@ -92,10 +92,11 @@ func (p *Principal) SeesOwner(owner string) bool {
 // SeesAll reports a caller that acts on every owner's tasks.
 func (p *Principal) SeesAll() bool { return p.Admin && p.AllTasks }
 
-// Interactive reports a person signed in with a QTS session (the web UI, a
-// V4 client), as opposed to a program holding a token or a chat link: only
-// an administrator's session adds downloads that may reach the NAS itself.
-func (p *Principal) Interactive() bool { return (p.Via == "session" || p.Via == "v4") && !p.Agent }
+// Interactive reports a person signed in with a QTS session (the web UI,
+// the Deskpane widget), as opposed to a program holding a token or a chat
+// link, or the AI agent in the browser: only an administrator's session
+// adds downloads that may reach the NAS itself.
+func (p *Principal) Interactive() bool { return p.Via == "session" && !p.Agent }
 
 // SourceAllowed applies the token's source restriction.
 func (p *Principal) SourceAllowed(kind string) bool {
@@ -228,8 +229,8 @@ func (s *Service) ForgetSID(sid string) {
 	s.mu.Unlock()
 }
 
-// FromQTS builds a principal for a user QTS already authenticated (V4
-// Misc/Login answer).
+// FromQTS builds a principal for a user known by name (the development
+// user, a notification channel's owner).
 func (s *Service) FromQTS(user string, qtsAdmin bool) (*Principal, error) {
 	p, err := s.principal(user, qtsAdmin, true)
 	if err != nil {
@@ -815,7 +816,7 @@ func (s *Service) Refresh(p *Principal, ip, agent string) (*Principal, error) {
 			return nil, ErrTokenExpired
 		}
 		return s.tokenPrincipal(t)
-	case "session", "v4":
+	case "session":
 		np, err := s.FromSID(p.SID, ip, agent)
 		if err != nil {
 			return nil, err
@@ -935,13 +936,6 @@ func (s *Service) overLimit(key, ip string, n int) bool {
 	b := s.fails[key]
 	return b != nil && time.Since(b.start) < failWindow && b.n >= n
 }
-
-// LoginAllowed reports whether a client may try a password sign-in (V4
-// Misc/Login): ten failures within ten minutes stop it for the rest of them.
-func (s *Service) LoginAllowed(ip string) bool { return !s.overLimit("login:"+ip, ip, 10) }
-
-// LoginFailed counts a failed password sign-in of a client.
-func (s *Service) LoginFailed(ip string) { s.failKey("login:"+ip, ip) }
 
 func sha(s string) string {
 	h := sha256.Sum256([]byte(s))

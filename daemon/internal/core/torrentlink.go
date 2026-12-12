@@ -11,7 +11,7 @@ import (
 )
 
 // FetchTorrentLink downloads a link to a .torrent file, so that every way of
-// adding a link (web UI and REST API, V4 clients, chat commands) adds it as a
+// adding a link (web UI and REST API, chat commands) adds it as a
 // torrent instead of a plain file. It returns nil for any other link and for
 // one that cannot be fetched or is not a torrent. The proxy is the one the
 // task would use; regular users' requests never reach the NAS or local

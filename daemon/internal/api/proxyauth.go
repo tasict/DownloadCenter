@@ -14,10 +14,10 @@ import (
 	"sync/atomic"
 )
 
-// ProxyAuthFile, in the data folder, holds the value Apache and ds.cgi send
-// in the X-DC-Auth header: 32 hexadecimal characters and a newline (0600).
-// It proves that a request came through them, so that the client address
-// and scheme they pass on (X-DC-Remote, X-DC-Scheme, X-Forwarded-*) can be
+// ProxyAuthFile, in the data folder, holds the value Apache sends in the
+// X-DC-Auth header: 32 hexadecimal characters and a newline (0600). It
+// proves that a request came through Apache, so that the client address
+// and scheme it passes on (X-DC-Remote, X-DC-Scheme, X-Forwarded-*) can be
 // believed. Any other process on the NAS can reach the loopback port too.
 const ProxyAuthFile = "proxy_auth"
 

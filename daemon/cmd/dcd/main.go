@@ -1,12 +1,13 @@
 // dcd is the Download Center control daemon: HTTP server for the UI, the
-// REST API, the event stream and the V4-compatible API; queue, schedule and
-// events; supervisor of the download engines.
+// REST API and the event stream; queue, schedule and events; supervisor of
+// the download engines.
 package main
 
 import (
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
@@ -40,10 +41,11 @@ var instanceLock *os.File
 func main() {
 	switch startMode(os.Args, os.Getenv) {
 	case "cgi":
-		// Invoked as ds.cgi through the Qdownload symlink: forward to the
-		// daemon. Decided first: a web request never reaches anything else
-		log.SetFlags(log.LstdFlags)
-		os.Exit(runCGI())
+		// Run by a web server (a ds.cgi link left by versions up to 1.4.5):
+		// nothing is served this way any more. Decided first: a web request
+		// never reaches the commands or the sandbox helper
+		refuseCGI(os.Stdout)
+		os.Exit(0)
 	case "helper":
 		// The sandbox's first process for search plugins (see phpbox)
 		os.Exit(phpbox.Helper())
@@ -75,9 +77,10 @@ func main() {
 	}
 }
 
-// startMode tells how dcd was started: "cgi" (ds.cgi, or anything with a
-// CGI environment), "helper" (the search sandbox's first process, never
-// with a CGI environment, whatever its arguments) or "" (the commands).
+// startMode tells how dcd was started: "cgi" (a name ending in .cgi, or
+// anything with a CGI environment: always refused), "helper" (the search
+// sandbox's first process, never with a CGI environment, whatever its
+// arguments) or "" (the commands).
 func startMode(args []string, getenv func(string) string) string {
 	if strings.HasSuffix(args[0], ".cgi") || getenv("GATEWAY_INTERFACE") != "" {
 		return "cgi"
@@ -86,6 +89,11 @@ func startMode(args []string, getenv func(string) string) string {
 		return "helper"
 	}
 	return ""
+}
+
+// refuseCGI answers a CGI request with 404 and nothing else.
+func refuseCGI(w io.Writer) {
+	io.WriteString(w, "Status: 404 Not Found\r\nContent-Type: text/plain\r\nContent-Length: 0\r\n\r\n")
 }
 
 func usage() {
@@ -212,7 +220,7 @@ func serve(args []string) {
 	os.RemoveAll(tmp)
 	os.MkdirAll(tmp, 0700)
 	os.Setenv("TMPDIR", tmp)
-	// The value Apache and ds.cgi prove themselves with (data/proxy_auth)
+	// The value Apache proves itself with (data/proxy_auth)
 	if err := api.LoadProxyAuth(data); err != nil {
 		log.Printf("proxy key: %v (client addresses from the proxy are not believed)", err)
 	}
@@ -257,6 +265,11 @@ func serve(args []string) {
 
 	// Engines: libcurl (dc-dl) for URLs, libtorrent (dc-bt) for torrents
 	removeAria2(*root, data)
+	// /downloadstation goes back to the firmware (never from a development
+	// instance: the link belongs to the installed package)
+	if *devUser == "" {
+		dropV4Takeover(*root)
+	}
 	ue := dl.New(filepath.Join(*root, "bin", "dc-dl"), data)
 	ue.Logf = m.Log
 	// A missing intermediate certificate is fetched with the proxy a regular

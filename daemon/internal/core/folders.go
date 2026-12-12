@@ -13,7 +13,7 @@ import (
 	"downloadcenter/internal/safefs"
 )
 
-// Folder is one entry of the folder pickers (the web UI's and V4 clients').
+// Folder is one entry of the folder pickers (the web UI and GET /folders).
 type Folder struct {
 	Name      string `json:"name"`
 	Path      string `json:"path"`           // display path, see DisplayPath

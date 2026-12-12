@@ -100,9 +100,10 @@ var uiLangs = set("TCH", "SCH", "ENG", "JPN", "KOR", "GER", "FRE", "SPA", "ITA",
 var schemes = set("http", "https", "ftp", "ftps", "sftp", "scp")
 
 // Counter groups a report carries: task adds and results, the web UI, the
-// uses of tokens, the REST API, the V4 API and chat commands, and the
-// Deskpane widgets.
-var groups = set("add", "res", "ui", "tok", "api", "v4", "chat", "wdg")
+// uses of tokens, the REST API and chat commands, and the Deskpane widgets.
+// Counters of other groups (such as v4_*, kept by versions up to 1.4.5) are
+// left out of the report and go with the rest when it has been sent.
+var groups = set("add", "res", "ui", "tok", "api", "chat", "wdg")
 
 func set(v ...string) map[string]bool {
 	m := make(map[string]bool, len(v))
@@ -193,7 +194,7 @@ func (s *Service) add(key string, n int64) {
 }
 
 // hooked are the groups other packages count through api.Count.
-var hooked = set("tok", "api", "v4", "chat", "wdg")
+var hooked = set("tok", "api", "chat", "wdg")
 
 // count is api.Counter: one use of a token, API endpoint or chat command.
 func (s *Service) count(key string) {
@@ -300,7 +301,7 @@ func (s *Service) event(e core.Event) {
 }
 
 // via names the entry point of a task without its free-text parts (token
-// names, V4 caller parameters).
+// names); any caller it does not know is "other".
 func via(caller string) string {
 	switch {
 	case caller == "" || caller == "Download Center":
@@ -314,7 +315,7 @@ func via(caller string) string {
 	case caller == "AI agent":
 		return "webmcp"
 	}
-	return "v4"
+	return "other"
 }
 
 // hosterKey names the counter of a task added through a file-hosting
@@ -594,7 +595,6 @@ func (s *Service) snapshot() map[string]int64 {
 	}
 	b("st_proxy_bt", st.Proxy.BT != "")
 	b("st_proxy_users", st.Proxy.RequireForUsers)
-	b("st_v4_takeover", st.V4Takeover)
 	b("st_encrypt", st.Torrent.Encrypt)
 	b("st_dht", st.Torrent.DHT)
 	b("st_upnp", st.Torrent.UPnP)

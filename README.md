@@ -17,7 +17,6 @@ Download Center is not affiliated with, endorsed by or supported by QNAP Systems
 - **Preview while downloading.** Watch or listen to the part that is already downloaded, browse archives, and switch a torrent to sequential download.
 - **Notifications and integration.** Telegram, LINE, Discord, Slack, ntfy, Gotify, Bark, QTS notifications and signed webhooks; a REST API with personal access tokens and an event stream ([docs/INTEGRATION.md](docs/INTEGRATION.md)).
 - **AI agents.** Claude Code, Codex, Gemini CLI and other agents that read skill files can add and manage downloads for you, with a token of their own and a skill file served by your NAS. In a browser with WebMCP, the agent in the browser can use the open Download Center page directly, as you, and asks before deleting anything ([docs/AI-AGENT.md](docs/AI-AGENT.md)).
-- **Works with existing clients.** Qget, Qfile and browser extensions keep working through a compatible `/downloadstation/V4/` endpoint once Download Station is removed or disabled.
 - **Import from Download Station.** Settings, unfinished tasks, history and site accounts. The import only reads the official data and can be run again.
 - **Runs anywhere you open it.** Inside the QTS desktop, in its own browser tab, or on a phone; light and dark themes; 14 languages.
 - **Deskpane widgets.** With Deskpane installed, a download queue widget shows the speed, what is in progress and anything that needs a look, and an Add download widget takes links and `.torrent` files dropped on it, on the desktop and on the phone home screen.
@@ -52,7 +51,7 @@ GO=/path/to/go sh build.sh [arch] # vet, build dcd, lint, package with qbuild in
 
 | Path | Contents |
 |---|---|
-| `daemon/` | Go module: `cmd/dcd` (the daemon), `internal/` (core, engines, REST API, V4 compatibility, importer, notifications) |
+| `daemon/` | Go module: `cmd/dcd` (the daemon), `internal/` (core, engines, REST API, importer, notifications, search) |
 | `dcbt/`, `dcdl/` | Engine sources and their protocol with `dcd` |
 | `shared/` | Service script, the web interface (ES5, no build step) and the Deskpane widgets (`deskpane/widgets.json`, `web/widgets/`) |
 | `tools/` | Engine build scripts |

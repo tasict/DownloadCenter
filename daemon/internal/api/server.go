@@ -1,7 +1,7 @@
 // Package api serves the UI, the REST API v1 (used by the UI with the QTS
 // session cookie and by third parties with personal access tokens) and the
-// event stream. Other packages (notify, importer, v4) register their routes
-// through Server.Route.
+// event stream. Other packages (notify, importer, update, search and
+// others) register their routes through Server.Route.
 package api
 
 import (
@@ -63,8 +63,8 @@ const (
 )
 
 // Counter is set by the usage statistics before the server starts. Keys
-// are fixed names from the code (route patterns, V4 endpoints, chat
-// commands), never taken from a request.
+// are fixed names from the code (route patterns, chat commands), never
+// taken from a request.
 var Counter func(key string)
 
 // Count adds one use of key to the usage statistics, when they run.
@@ -91,9 +91,6 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}()
 	s.mux.ServeHTTP(w, r)
 }
-
-// Mux exposes the mux for packages serving non-API paths (V4).
-func (s *Server) Mux() *http.ServeMux { return s.mux }
 
 // Route registers an API route: pattern like "GET /tasks/{id}" (relative
 // to APIBase), scope required for tokens ("" = any), opts flags.
@@ -250,9 +247,9 @@ func (s *Server) authError(w http.ResponseWriter, err error) {
 	}
 }
 
-// ClientIP is the address of the browser. Apache and ds.cgi set
-// X-DC-Remote (X-Forwarded-For's last hop is the fallback); they are
-// believed only on a request that proves it came through them (FromProxy).
+// ClientIP is the address of the browser. Apache sets X-DC-Remote
+// (X-Forwarded-For's last hop is the fallback); it is believed only on a
+// request that proves it came through Apache (FromProxy).
 // Any other request is the peer of the loopback connection.
 func ClientIP(r *http.Request) string {
 	if FromProxy(r) {
@@ -423,6 +420,13 @@ func (s *Server) routes() {
 		http.Redirect(w, r, Base+"/", http.StatusMovedPermanently)
 	})
 	s.mux.HandleFunc("GET "+Base+"/", s.static)
+	// The Download Station API that versions up to 1.4.5 served here is
+	// gone: its clients get 404, never the app shell. One pattern per
+	// method: a method-less one would conflict with "GET /DownloadCenter/"
+	gone := func(w http.ResponseWriter, r *http.Request) { http.NotFound(w, r) }
+	s.mux.HandleFunc("GET "+Base+"/downloadstation", gone)
+	s.mux.HandleFunc("GET "+Base+"/downloadstation/", gone)
+	s.mux.HandleFunc("POST "+Base+"/downloadstation/", gone)
 	s.taskRoutes()
 	s.miscRoutes()
 	s.settingsRoutes()

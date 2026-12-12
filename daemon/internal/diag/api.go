@@ -12,7 +12,7 @@ import (
 )
 
 // Register adds the export to the API: administrators signed in to the
-// interface only (no tokens, no V4, no chat, and not the page's tools for
+// interface only (no tokens, no chat, and not the page's tools for
 // an AI agent), one export at a time.
 func Register(srv *api.Server, m *core.Manager, root, data string) {
 	h := &handlers{src: Source{M: m, Root: root, Data: data, Version: srv.Version, Started: time.Now()}}

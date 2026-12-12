@@ -134,8 +134,6 @@
 	"Only administrators can create tokens with settings permissions",
 	"Choose at least one permission",
 	"Invalid IP format: {0}",
-	"The official Download Station is enabled. Disable or remove it first",
-	"Qdownload is a regular folder and will not be overwritten",
 	"Cannot read the official database on volume {0}: {1}",
 	"Stop the official Download Station first",
 	"Cannot add user {0}: {1}",

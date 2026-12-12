@@ -3,7 +3,8 @@
 # list of available definitions).
 ######################################################################
 
-# Stop the daemon and engines, give /downloadstation back if we took it,
+# Stop the daemon and engines, give /downloadstation back if a version up to
+# 1.4.5 took it and dcd has not started since,
 # leave QTS's application privileges, then remove the UI, the watchdog and
 # the icons. data/ goes with the package directory. (Upgrades do not run
 # this.)

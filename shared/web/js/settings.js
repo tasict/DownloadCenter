@@ -233,12 +233,10 @@
 			noPeersSec(tor, r),
 			proxySec(px, caps, ucaps),
 			sec('inbox', DC.t('When space runs low'), null, [field(DC.t('Free space below'), DC.t('0 means no check. Below this, tasks downloading to this volume are paused and you are notified'), num('sDisk', s.disk_low_mb ? Math.round(s.disk_low_mb / 1024) : 0, 'GB'), 'sDisk')]),
-			v4Sec(),
 			bar.el
 		]);
-		/* Every edit on the page marks it changed, except the parts that act on their own (the folder browser, the
-		   Download Station switch) */
-		function changed(e){ var tg = e && e.target; if(tg && (tg.id === 'v4On' || (tg.closest && tg.closest('.fpick')))) return; bar.mark(); }
+		/* Every edit on the page marks it changed, except the folder browser, which acts on its own */
+		function changed(e){ var tg = e && e.target; if(tg && tg.closest && tg.closest('.fpick')) return; bar.mark(); }
 		/* Revert renders the form again into the same box: replace the listener rather than adding another */
 		if(body._changed){ body.removeEventListener('input', body._changed); body.removeEventListener('change', body._changed); }
 		body._changed = changed;
@@ -397,28 +395,6 @@
 			render();
 			return wrap;
 		}
-	}
-
-	/* Download Station compatibility (Qget, Qfile, browser extensions): only when the official package is gone. */
-	function v4Sec(){
-		var box = h('div');
-		DC.api.get('v4', null, {quiet:true}).then(function(r){
-			var on = !!r.linked, can = !!r.can_link || on, note;
-			if(r.official_installed && r.official_enabled) note = DC.t('The official Download Station is still in use. Disable or remove it before Download Center can take over /downloadstation.');
-			else if(r.official_installed) note = DC.t('The official Download Station is disabled. When enabled, Qget, Qfile and browser extensions connect to Download Center instead; re-enabling the official version switches them back automatically.');
-			else note = DC.t('When enabled, Qget, Qfile and browser extensions can connect to Download Center with their existing settings.');
-			box.appendChild(sec('plug', DC.t('Download Station compatible (Qget/Qfile)'), null, [
-				toggle('v4On', DC.t('Take over /downloadstation'), note, on, function(){
-					var el = this, want = el.checked;
-					el.disabled = true;
-					DC.api.post('v4', {enable:want}).then(function(x){ el.disabled = false; el.checked = !!x.linked; DC.toast(x.linked ? DC.t('Took over /downloadstation') : DC.t('No longer taking over /downloadstation')); }, function(e){ el.disabled = false; el.checked = !want; DC.toast(DC.errText(e)); });
-				}),
-				r.path ? h('p', {'class':'note mono', text:r.path}) : null
-			]));
-			var cb = document.getElementById('v4On');
-			if(cb && !can) cb.disabled = true;
-		}, function(){});
-		return box;
 	}
 
 	/* ---------- Schedule (7 x 24, Monday first; '1' full speed, '2' limited, '0' paused) ---------- */

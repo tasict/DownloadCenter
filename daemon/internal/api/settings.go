@@ -24,6 +24,10 @@ func (s *Server) settingsView(p *auth.Principal) map[string]any {
 	json.Unmarshal(b, &m)
 	m["temp_dir"] = s.M.DisplayPath(p.User, st.TempDir)
 	m["move_dir"] = s.M.DisplayPath(p.User, st.MoveDir)
+	// The switch that took over /downloadstation (up to 1.4.5) is gone; the
+	// field stays in the API, always false. A value sent back with PUT is
+	// not a settings field and is ignored
+	m["v4_takeover"] = false
 	if tor, ok := m["torrent"].(map[string]any); ok {
 		// The torrent engine ("" when dc-bt is missing)
 		tor["engine"], _ = s.btInfo()
