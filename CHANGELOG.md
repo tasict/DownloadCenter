@@ -2,6 +2,13 @@
 
 Each release has a section here; `tools/release.sh` refuses to release a version without one, and the section becomes the GitHub release notes. Versions follow semantic versioning; a version with a suffix such as `1.1.0-beta.1` is published as a pre-release.
 
+## 1.5.0
+
+- Download Station has reached the end of its life, and Download Center no longer offers the Download Station compatible connection (`/downloadstation/V4/`). Qget, Qfile and browser extensions that connected to Download Center through it can no longer add or manage downloads. Use the Download Center page instead (it works on phones too), or for programs and scripts the REST API with an access token (Settings › Access tokens).
+- If Download Center had taken over `/downloadstation`, it gives that address back when it starts after the update, and the Download Station compatible section is gone from Settings › Downloads.
+- Importing settings, downloads and site accounts from Download Station stays available in Settings, as before.
+- In the REST API, `settings.v4_takeover` in `GET /api/v1/settings` is now always `false`, and `task.paused` and `task.resumed` events no longer report `by: "v4"`.
+
 ## 1.4.5
 
 - Some servers send their own certificate without the intermediate certificate that links it to a trusted authority. Browsers fetch the missing certificate themselves, and now Download Center does too, so such downloads no longer stop with "the server does not send its complete certificate chain". The missing certificate is fetched over plain HTTP from the address the server's certificate names, only from public addresses, and is only used to complete the chain: the chain still has to end at an authority the NAS trusts.
