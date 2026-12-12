@@ -7,7 +7,12 @@ Each release has a section here; `tools/release.sh` refuses to release a version
 - Download Station has reached the end of its life, and Download Center no longer offers the Download Station compatible connection (`/downloadstation/V4/`). Qget, Qfile and browser extensions that connected to Download Center through it can no longer add or manage downloads. Use the Download Center page instead (it works on phones too), or for programs and scripts the REST API with an access token (Settings › Access tokens).
 - If Download Center had taken over `/downloadstation`, it gives that address back when it starts after the update, and the Download Station compatible section is gone from Settings › Downloads.
 - Importing settings, downloads and site accounts from Download Station stays available in Settings, as before.
-- In the REST API, `settings.v4_takeover` in `GET /api/v1/settings` is now always `false`, and `task.paused` and `task.resumed` events no longer report `by: "v4"`.
+- After the update, administrators of a NAS where Download Center answered Download Station's apps are told once that those apps no longer connect and what to use instead.
+- You can open Download Center's add window from other places: drag the "Add to Download Center" bookmarklet to your bookmarks bar and click it on any page to add the selected text, the magnet links on the page or the page itself, or let your browser open magnet links with Download Center (Settings › Access tokens › Add from other apps; needs HTTPS). The window is filled in and nothing is added until you click Start download. Downloads added from such a window never connect to the NAS itself, as with programs.
+- The task list can be filtered by name.
+- Notifications and chat replies now use the language you use Download Center in, instead of always Traditional Chinese; each notification channel can also choose its own language. Accounts that have not opened Download Center since the update keep getting Traditional Chinese until they do.
+- Administrators can see and revoke every account's access tokens, and unlink every linked chat account, in Settings › Access tokens › All accounts.
+- In the REST API, `settings.v4_takeover` in `GET /api/v1/settings` is now always `false`, and `task.paused` and `task.resumed` events no longer report `by: "v4"`. `POST /api/v1/commands` answers in the language given by `locale`, `X-DC-Lang` or the token owner's language, notification channels take `lang`, and requests with `X-DC-Via: link` are treated like a program's.
 
 ## 1.4.5
 
