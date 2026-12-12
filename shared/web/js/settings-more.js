@@ -680,9 +680,92 @@
 			sec('ticket', DC.t('Access tokens'), DC.t('Let other apps (Home Assistant, your own bots, bookmarklets) control downloads as you. Use one token per app and revoke it when no longer needed.'), [
 				list, toks.length ? DC.addRow(DC.t('Create token'), function(){ tokenForm(null); }) : null
 			]),
+			DC.can('tasks:add') ? linkSec() : null,
+			admin && DC.S.me.via === 'session' ? othersSec() : null,
 			agentSec(function(){ tokenForm(null, true); }),
 			devSec()
 		]);
+	}
+
+	/* The bookmarklet: run on any page, it opens this page's add window (#add/<text>) in a new tab with the selected text, else
+	   the page's magnet links, else the page's address. It holds no token or secret; the address is that of this page, and only
+	   a plain one is used (agentBase). */
+	function bookmarklet(base){
+		var code = '(function(){var b=' + JSON.stringify(base + '/#add/') + ',t=String(window.getSelection?getSelection():""),a,i,s={},m=[];'
+			+ 'if(!/\\S/.test(t)){a=document.links;for(i=0;i<a.length&&m.length<50;i++)if(/^magnet:/i.test(a[i].href)&&!s[a[i].href]){s[a[i].href]=1;m.push(a[i].href);}'
+			+ 't=m.length?m.join("\\n"):location.href;}window.open(b+encodeURIComponent(t.slice(0,60000)),"_blank","noopener");})();';
+		return 'javascript:' + encodeURIComponent(code);
+	}
+	/* Download Station's apps no longer connect (1.5.0): ways to hand links to Download Center from elsewhere. Each only opens the
+	   add window filled in; nothing is added until the person clicks Start download. */
+	function linkSec(){
+		var base = agentBase(), rows = [], href, why = '';
+		if(base){
+			href = bookmarklet(base);
+			rows.push(h('div', {'class':'lrow'}, [icon('link'), h('div', null, [h('b', {text:DC.t('Bookmarklet')}),
+				h('small', {text:DC.t('Drag the button to your bookmarks bar. On any page, click it to add the selected text, else the magnet links on the page, else the page itself.')}),
+				h('small', {text:DC.t('On a phone, bookmark any page, then edit the bookmark and paste the copied code as its address.')})]),
+				h('div', {'class':'acts2 bmlet'}, [
+					h('a', {'class':'ib btn pri', href:href, draggable:'true', title:DC.t('Drag this button to your bookmarks bar.'),
+						onclick:function(e){ e.preventDefault(); DC.toast(DC.t('Drag this button to your bookmarks bar.')); }}, [icon('plus'), h('span', {text:DC.t('Add to Download Center')})]),
+					btn('copy', DC.t('Copy'), function(){ DC.copyText(href); DC.track('bookmarklet_copy'); })])]));
+		}else rows.push(h('p', {'class':'note warn', text:DC.t('This page\'s address cannot be used in a bookmarklet. Open Download Center at the NAS\'s usual address.')}));
+		/* The browser hands magnet links to this page (#add/%s); it must be the same origin, over HTTPS, and not inside a frame */
+		if(DC.embedded) why = DC.t('Open Download Center in a new tab to set this up.');
+		else if(!window.isSecureContext) why = DC.t('This needs HTTPS. Open Download Center at its https:// address to set this up.');
+		else if(!navigator.registerProtocolHandler) why = DC.t('This browser cannot open magnet links with a web page.');
+		else if(!base) why = DC.t('This page\'s address cannot be used for this. Open Download Center at the NAS\'s usual address.');
+		rows.push(h('div', {'class':'lrow'}, [icon('magnet'), h('div', null, [h('b', {text:DC.t('Open magnet links with Download Center')}),
+			h('small', {text:why || DC.t('Magnet links you click in this browser open Download Center\'s add window.')})]),
+			why ? null : btn(null, DC.t('Set up'), function(){
+				try{
+					navigator.registerProtocolHandler('magnet', base + '/#add/%s');
+					DC.track('magnet_handler');
+					DC.toast(DC.t('Your browser asks you to confirm. After that, magnet links you click open here.'));
+				}catch(e){ DC.toast(DC.t('The browser did not accept this.')); }
+			})]));
+		return sec('link', DC.t('Add from other apps'), DC.t('Download Station\'s apps (Qget, Qfile and browser extensions) can no longer connect. These open Download Center\'s add window with the link filled in instead.'), rows);
+	}
+
+	/* Administrators: the other accounts' tokens and linked chat accounts, to revoke or unlink. Token values are never shown. */
+	function othersSec(){
+		var list = h('div');
+		function load(){
+			DC.loadingInto(list);
+			Promise.all([DC.api.get('tokens', {all:1}), DC.api.get('chat-links', null, {quiet:true}).then(null, function(){ return {links:[]}; })]).then(function(rs){
+				var toks = [], links = rs[1].links || [], all = rs[0].tokens || [], i;
+				for(i = 0; i < all.length; i++) if(all[i].owner !== DC.me()) toks.push(all[i]);
+				clear(list);
+				if(!toks.length && !links.length){ list.appendChild(h('p', {'class':'note', text:DC.t('Other accounts have no tokens or linked chat accounts.')})); return; }
+				for(i = 0; i < toks.length; i++) list.appendChild(tokRow(toks[i]));
+				for(i = 0; i < links.length; i++) list.appendChild(linkRow(links[i]));
+			}, function(e){ DC.errorInto(list, e); });
+		}
+		function tokRow(t){
+			var pre = presetOfScopes(t.scopes || []);
+			return h('div', {'class':'lrow'}, [icon('ticket'), h('div', null, [h('b', {text:t.name}),
+				h('small', {text:DC.t('{user}: {permissions}', {user:t.owner, permissions:pre ? PRESET_LABEL[pre] : DC.t('Custom: {n} permissions', {n:(t.scopes || []).length})})}),
+				h('small', {text:DC.t('Expires: {expires}. Last used: {used}', {expires:t.expires_at ? DC.fdate(t.expires_at) : DC.t('Never expires'),
+					used:t.last_used_at ? DC.t('{time}, {ip}', {time:DC.ftime(t.last_used_at), ip:t.last_used_ip}) : DC.t('Not used yet')})})]),
+				h('div', {'class':'acts2'}, ibtn('trash', DC.t('Revoke'), function(){
+					DC.confirm(DC.t('Revoke “{name}” of {user}', {name:t.name, user:t.owner}), 'ticket', DC.t('Apps using this token will lose access immediately.'), DC.t('Revoke'), function(){
+						DC.api.del('tokens/' + t.id).then(function(){ DC.toast(DC.t('{name} revoked', {name:t.name})); load(); }, function(e){ DC.toast(DC.errText(e)); });
+					}, true);
+				}))]);
+		}
+		function linkRow(l){
+			var pills = h('div', {'class':'pills'}), k;
+			for(k = 0; k < (l.scopes || []).length; k++) pills.appendChild(h('span', {'class':l.scopes[k] === 'files:delete' ? 'warn' : '', text:scopeLabel(l.scopes[k])}));
+			return h('div', {'class':'lrow'}, [icon('chat'), h('div', null, [h('b', {text:l.qts_user}),
+				h('small', {text:DC.t('{channel}: {chat}, linked {time}', {channel:l.channel_name, chat:l.chat_user, time:DC.ftime(l.created_at)})}), pills]),
+				h('div', {'class':'acts2'}, ibtn('trash', DC.t('Unlink'), function(){
+					DC.confirm(DC.t('Unlink {chat} from {user}', {chat:l.chat_user, user:l.qts_user}), 'chat', DC.t('This chat account can no longer control downloads until it is linked again.'), DC.t('Unlink'), function(){
+						DC.api.del('channels/' + l.channel_id + '/links/' + encodeURIComponent(l.chat_user)).then(function(){ DC.toast(DC.t('Unlinked')); load(); }, function(e){ DC.toast(DC.errText(e)); });
+					}, true);
+				}))]);
+		}
+		load();
+		return sec('user', DC.t('All accounts'), DC.t('The tokens and linked chat accounts of the other accounts. You can revoke a token or unlink a chat account.'), [list]);
 	}
 
 	/* AI agents (Claude Code, Codex, Gemini CLI ...) use the REST API through the skill file and a token of their own. */
@@ -769,6 +852,9 @@
 			else DC.errorInto(body, e);
 		});
 	}
+	/* The languages a channel can be set to, each in its own language (as language menus do) */
+	var CHANNEL_LANGS = [['ENG', 'English'], ['TCH', '繁體中文'], ['SCH', '简体中文'], ['JPN', '日本語'], ['KOR', '한국어'], ['GER', 'Deutsch'], ['FRE', 'Français'],
+		['SPA', 'Español'], ['ITA', 'Italiano'], ['POR', 'Português'], ['RUS', 'Русский'], ['DUT', 'Nederlands'], ['THA', 'ไทย'], ['HUN', 'Magyar']];
 	/* Accounts that are not administrators have at most this many channels (maxUserChannels in daemon/internal/notify) */
 	var MAX_CHANNELS = 10;
 	function notifyForm(body, r){
@@ -900,6 +986,7 @@
 				var scope = admin ? DC.select('chScope', [['own', DC.t('Only my tasks')], ['all', DC.t('Everyone\'s tasks')]], c && c.scope === 'all' ? 'all' : 'own') : null;
 				var quiet = h('input', {type:'text', id:'chQuiet', value:c ? c.quiet || '' : '', placeholder:DC.t('22:00-08:00; leave empty for none')});
 				var digest = DC.select('chDigest', [['0', DC.t('Notify for every event')], ['30', DC.t('Digest every 30 minutes')], ['1440', DC.t('Once a day')]], String(c ? c.digest || 0 : 0));
+				var lang = DC.select('chLang', [['', DC.t('The same as my Download Center')]].concat(CHANNEL_LANGS), c && c.lang ? c.lang : '');
 				clear(step);
 				add(step, [
 					isNew ? h('div', {'class':'lrow svcpick'}, [svcIcon(sv), h('div', null, [h('b', {text:sv.title}), h('small', {text:opsHelp(sv)})]),
@@ -910,7 +997,8 @@
 						sv.ops !== 'no' && sv.ops !== 'commands' ? h('label', {'class':'toggle', 'for':'chOps'}, [ops, h('span', null, [DC.t('Control downloads in the channel'), h('small', {text:opsHelp(sv)})])]) : null,
 						scope ? field(DC.t('Scope'), null, scope, 'chScope') : null,
 						field(DC.t('Quiet hours'), DC.t('Notifications during this period are sent together when it ends'), quiet, 'chQuiet'),
-						field(DC.t('Digest'), DC.t('Avoids flooding when many tasks are added at once'), digest, 'chDigest')
+						field(DC.t('Digest'), DC.t('Avoids flooding when many tasks are added at once'), digest, 'chDigest'),
+						field(DC.t('Language'), DC.t('Of the notifications and command replies'), lang, 'chLang')
 					]),
 					sv.ops === 'no' || sv.ops === 'commands' ? h('p', {'class':'note', text:opsHelp(sv)}) : null,
 					sv.id === 'webhook' ? h('p', {'class':'note', text:DC.t('Every request carries X-DC-Signature (HMAC-SHA256). Failed deliveries are retried 5 times over 1 minute to 6 hours.')}) : null,
@@ -924,7 +1012,7 @@
 						key = sv.fields[q].key; cfg[key] = inputs[key].value;
 						if(sv.fields[q].required && !cfg[key] && !(set0.indexOf(key) >= 0)){ inputs[key].focus(); DC.toast(DC.t('Enter {field}', {field:sv.fields[q].label})); return null; }
 					}
-					return {service:sv.id, name:n.value || sv.title, config:cfg, events:ev, operate:ops.checked && canOperate(sv), scope:scope ? scope.value : 'own', quiet:quiet.value, digest:+digest.value};
+					return {service:sv.id, name:n.value || sv.title, config:cfg, events:ev, operate:ops.checked && canOperate(sv), scope:scope ? scope.value : 'own', quiet:quiet.value, digest:+digest.value, lang:lang.value};
 				};
 				n.focus();
 			}
@@ -1144,6 +1232,30 @@
 		}, function(){});
 	}
 	DC.offerImport = offerImport;
+	/* Once per administrator after the update that removed Download Station's connection (the server sets v4_removed when the
+	   connection had been taken over): its apps no longer connect, and what to use instead. then runs after either button. */
+	DC.v4Notice = function(then){
+		var me = DC.S.me;
+		function done(){ if(then) then(); }
+		if(!me || !me.admin || me.via !== 'session' || !me.v4_removed || DC.pref('v4_gone')){ done(); return; }
+		var where = DC.t('Settings') + ' › ' + DC.t('Access tokens') + ' › ' + DC.t('Add from other apps'), list = h('ul', {'class':'notice'}), i,
+			items = [DC.t('Open this page in any browser, on a computer or a phone, and add downloads here.'),
+				DC.t('Add links from other web pages with the bookmarklet, or let your browser open magnet links with Download Center ({place}).', {place:where}),
+				DC.t('Send links to a Telegram or LINE bot (Settings › Notifications & integrations).'),
+				DC.t('Programs and scripts can use the REST API with an access token.')];
+		for(i = 0; i < items.length; i++) list.appendChild(h('li', {text:items[i]}));
+		DC.modal(DC.t('Download Station\'s apps no longer connect'), 'plug', [
+			h('p', {'class':'lead', text:DC.t('Download Station has reached the end of its life, so Download Center no longer answers its apps. Qget, Qfile and browser extensions made for Download Station cannot add downloads here anymore.')}),
+			h('p', {'class':'note', text:DC.t('Instead:')}), list
+		], function(close){
+			return [btn(null, DC.t('Show the alternatives'), function(){
+				DC.savePref('v4_gone', 1);
+				close();
+				DC.leave(function(){ DC.S.setTab = 'token'; DC.S.setOpen = true; DC.go('settings'); window.scrollTo(0, 0); });
+				done();
+			}), btn(null, DC.t('Got it'), function(){ DC.savePref('v4_gone', 1); close(); done(); }, 'pri')];
+		}, {persist:true});
+	};
 
 	DC.setMore = {accounts:accounts, tokens:tokens, notify:notify, importer:importer, search:search};
 })();

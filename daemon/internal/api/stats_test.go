@@ -156,6 +156,105 @@ func TestTokenCounts(t *testing.T) {
 	}
 }
 
+// An administrator's own session sees and revokes every account's tokens
+// (written to the owner's audit log); the page's AI agent tools and
+// link-opened windows only reach their own.
+func TestAdminSeesEveryToken(t *testing.T) {
+	s := fixServer(t)
+	s.DevUser = "admin"
+	at := &auth.Token{Owner: "alice", Name: "Home Assistant", Scopes: []string{"tasks:read"}}
+	if _, err := s.Auth.CreateToken(at, false); err != nil {
+		t.Fatal(err)
+	}
+	ids := func(out map[string]any) []string {
+		var l []string
+		for _, x := range out["tokens"].([]any) {
+			tk := x.(map[string]any)
+			if _, has := tk["secret_hash"]; has {
+				t.Fatal("hash in the list")
+			}
+			l = append(l, tk["owner"].(string)+"/"+tk["id"].(string))
+		}
+		return l
+	}
+	if _, out := call(s, "GET", "/tokens", ""); len(ids(out)) != 0 {
+		t.Fatalf("own list has %v", ids(out))
+	}
+	if _, out := call(s, "GET", "/tokens?all=1", ""); len(ids(out)) != 1 || ids(out)[0] != "alice/"+at.ID {
+		t.Fatalf("all: %v", ids(out))
+	}
+	for _, via := range []string{"webmcp", "link"} {
+		if _, out := call(s, "GET", "/tokens?all=1", "", "X-DC-Via", via); len(ids(out)) != 0 {
+			t.Errorf("%s listed %v", via, ids(out))
+		}
+		call(s, "DELETE", "/tokens/"+at.ID, "", "X-DC-Via", via)
+		if s.Auth.TokenOf(at.ID, "alice") == nil {
+			t.Fatalf("%s revoked alice's token", via)
+		}
+	}
+	if code, _ := call(s, "DELETE", "/tokens/"+at.ID, ""); code != 200 || s.Auth.TokenOf(at.ID, "alice") != nil {
+		t.Fatalf("not revoked: %d", code)
+	}
+	a := s.Auth.AuditLog("alice", 10)
+	if len(a) != 1 || a[0].TokenID != at.ID || a[0].Method != "DELETE" || a[0].Status != 200 {
+		t.Fatalf("audit %+v", a)
+	}
+}
+
+// The note that Download Station's apps were cut off reaches
+// administrators only.
+func TestMeV4RemovedForAdmins(t *testing.T) {
+	s := fixServer(t)
+	s.DevUser = "admin"
+	s.Extra["v4_removed"] = true
+	if _, out := call(s, "GET", "/me", ""); out["v4_removed"] != true {
+		t.Fatalf("administrator: %v", out["v4_removed"])
+	}
+	t.Cleanup(qts.StubAppriv(func(args ...string) (string, int, error) {
+		if args[0] == "-C" {
+			return "Permission Allow", 0, nil
+		}
+		return "", 0, nil
+	}))
+	s.DevUser = "dcv4bob"
+	code, out := call(s, "GET", "/me", "")
+	if code != 200 || out["admin"] != false {
+		t.Fatalf("regular user: %d %v", code, out["admin"])
+	}
+	if _, has := out["v4_removed"]; has {
+		t.Fatal("a regular user got v4_removed")
+	}
+}
+
+// /me records the language the account uses Download Center in (its
+// notifications follow it), from the person's own page only.
+func TestMeRecordsLanguage(t *testing.T) {
+	s := fixServer(t)
+	s.DevUser = "admin"
+	lang := func() any {
+		u, _ := s.Auth.GetUser("admin")
+		if u == nil {
+			return nil
+		}
+		return u.Prefs["lang"]
+	}
+	call(s, "GET", "/me", "", "X-DC-Lang", "JPN", "X-DC-Via", "webmcp")
+	if l := lang(); l != nil {
+		t.Fatalf("the AI agent's request recorded %v", l)
+	}
+	if code, out := call(s, "GET", "/me", "", "X-DC-Lang", "jpn"); code != 200 || out["prefs"].(map[string]any)["lang"] != "JPN" || lang() != "JPN" {
+		t.Fatalf("%d %v, stored %v", code, out["prefs"], lang())
+	}
+	call(s, "GET", "/me", "", "X-DC-Lang", "xx")
+	if l := lang(); l != "ENG" {
+		t.Fatalf("unknown language stored as %v", l)
+	}
+	call(s, "GET", "/me", "")
+	if l := lang(); l != "ENG" {
+		t.Fatalf("a request without the header changed it to %v", l)
+	}
+}
+
 // A token a regular user may not create is not counted.
 func TestTokenRejectedNotCounted(t *testing.T) {
 	t.Cleanup(qts.StubAppriv(func(args ...string) (string, int, error) {

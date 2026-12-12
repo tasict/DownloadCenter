@@ -35,7 +35,7 @@ func TestExtractGuardedForPrograms(t *testing.T) {
 	for _, c := range []struct {
 		p    *auth.Principal
 		want int
-	}{{tokenAdmin(), 502}, {webmcpAdmin(), 502}, {trkAdmin(), 200}} {
+	}{{tokenAdmin(), 502}, {webmcpAdmin(), 502}, {linkAdmin(), 502}, {trkAdmin(), 200}} {
 		body, _ := json.Marshal(map[string]string{"url": srv.URL + "/page"})
 		rec := httptest.NewRecorder()
 		s.extract(rec, httptest.NewRequest("POST", "/x", bytes.NewReader(body)), c.p)
@@ -50,7 +50,7 @@ func TestExtractGuardedForPrograms(t *testing.T) {
 func TestProgramTrackersFiltered(t *testing.T) {
 	s := trackerServer(t)
 	id := magnetOf(t, s, "admin", "0123456789abcdef0123456789abcdef01234567")
-	for _, p := range []*auth.Principal{tokenAdmin(), webmcpAdmin()} {
+	for _, p := range []*auth.Principal{tokenAdmin(), webmcpAdmin(), linkAdmin()} {
 		code, out := postTrackers(s, p, id, map[string]any{"trackers": []string{"http://127.0.0.1:9/announce"}})
 		if code == 200 {
 			t.Errorf("%s agent=%v: loopback tracker accepted %v", p.Via, p.Agent, out)
@@ -88,6 +88,43 @@ func TestWebMCPAddsLikeAProgram(t *testing.T) {
 	markAgent(tp, r)
 	if o := (&addBody{}).options(tp, r); o.Caller != "API: t" {
 		t.Errorf("token caller %q", o.Caller)
+	}
+}
+
+// linkAdmin is an administrator's session from an add window that another
+// website's link opened (X-DC-Via: link).
+func linkAdmin() *auth.Principal {
+	return &auth.Principal{User: "admin", Admin: true, AllTasks: true, Via: "session", Link: true}
+}
+
+// What an add window opened by a link (#add/…) adds is checked like a
+// program's, an administrator's too, and says where it came from; a token
+// sending the header changes nothing.
+func TestLinkAddsLikeAProgram(t *testing.T) {
+	r := httptest.NewRequest("POST", "/x", nil)
+	r.Header.Set("X-DC-Via", "link")
+	p := &auth.Principal{User: "admin", Admin: true, AllTasks: true, Via: "session"}
+	markLink(p, r)
+	if !p.Link || p.Interactive() {
+		t.Fatalf("link %v interactive %v", p.Link, p.Interactive())
+	}
+	o := (&addBody{}).options(p, r)
+	if !o.Guard || o.Caller != "Link" {
+		t.Errorf("guard %v caller %q", o.Guard, o.Caller)
+	}
+	tp := tokenAdmin()
+	markLink(tp, r)
+	if tp.Link {
+		t.Error("a token was marked as a link")
+	}
+	if o := (&addBody{}).options(tp, r); o.Caller != "API: t" {
+		t.Errorf("token caller %q", o.Caller)
+	}
+	// Without the header an administrator's session stays unguarded
+	plain := &auth.Principal{User: "admin", Admin: true, AllTasks: true, Via: "session"}
+	markLink(plain, httptest.NewRequest("POST", "/x", nil))
+	if o := (&addBody{}).options(plain, nil); o.Guard || o.Caller != "Download Center" {
+		t.Errorf("plain session: guard %v caller %q", o.Guard, o.Caller)
 	}
 }
 

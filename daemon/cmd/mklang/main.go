@@ -2,8 +2,9 @@
 //
 //	go run ./cmd/mklang keys <repo>  collect the UI strings (every DC.t('…') literal in shared/web/js and
 //	                                  shared/web/widgets, and the texts of the Deskpane widget manifest), the backend
-//	                                  messages (internal/i18n/backend-keys.json) and the widget document's texts
-//	                                  (internal/i18n/widget-keys.json) into internal/i18n/source.json
+//	                                  messages (internal/i18n/backend-keys.json), the widget document's texts
+//	                                  (internal/i18n/widget-keys.json) and the texts of the notifications and chat
+//	                                  replies (internal/i18n/notify-keys.json) into internal/i18n/source.json
 //	go run ./cmd/mklang js <repo>    write shared/web/js/lang/<CODE>.js and shared/web/widgets/lang/<CODE>.json from
 //	                                  internal/i18n/lang/<CODE>.json (the strings each part uses), write the Deskpane
 //	                                  manifest shared/deskpane/widgets.json from cmd/mklang/widgets.json with every
@@ -28,6 +29,7 @@ type source struct {
 	UI      []string `json:"ui"`
 	Backend []string `json:"backend"`
 	Widget  []string `json:"widget"`
+	Notify  []string `json:"notify"`
 }
 
 func unquote(lit string) string {
@@ -245,9 +247,10 @@ func main() {
 				ui[k] = true
 			}
 		}
-		src := source{UI: sorted(ui), Backend: readList(filepath.Join(dir, "backend-keys.json")), Widget: readList(filepath.Join(dir, "widget-keys.json"))}
+		src := source{UI: sorted(ui), Backend: readList(filepath.Join(dir, "backend-keys.json")), Widget: readList(filepath.Join(dir, "widget-keys.json")),
+			Notify: readList(filepath.Join(dir, "notify-keys.json"))}
 		writeJSON(filepath.Join(dir, "source.json"), src)
-		fmt.Printf("%d UI strings, %d backend messages, %d widget texts\n", len(src.UI), len(src.Backend), len(src.Widget))
+		fmt.Printf("%d UI strings, %d backend messages, %d widget texts, %d notification texts\n", len(src.UI), len(src.Backend), len(src.Widget), len(src.Notify))
 	case "js":
 		ui, wkeys := scriptKeys(root, "js"), scriptKeys(root, "widgets")
 		dicts := readDicts(dir)

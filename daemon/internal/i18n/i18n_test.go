@@ -102,6 +102,21 @@ func TestF(t *testing.T) {
 	}
 }
 
+// The language a POST /commands request names, as a tag or a QTS code.
+func TestCode(t *testing.T) {
+	for tag, want := range map[string]string{"zh-TW": "TCH", "zh-Hant-HK": "TCH", "zh-CN": "SCH", "ja": "JPN", "ja-JP": "JPN", "en": "ENG",
+		"en-US": "ENG", "es-MX": "SPA", "ESM": "SPA", "tch": "TCH", "HUN": "HUN", "nb-NO": "ENG", "": "", "xx": "", "../TCH": ""} {
+		if got := Code(tag); got != want {
+			t.Errorf("Code(%q) = %q, want %q", tag, got, want)
+		}
+	}
+	for code, want := range map[string]bool{"ENG": true, "TCH": true, "JPN": true, "ESM": false, "XX": false, "": false, "tch": false} {
+		if Supported(code) != want {
+			t.Errorf("Supported(%q) = %v", code, !want)
+		}
+	}
+}
+
 func TestFromTag(t *testing.T) {
 	for tag, want := range map[string]string{"zh-TW": "TCH", "zh-Hant-HK": "TCH", "zh-CN": "SCH", "zh": "SCH", "de-DE": "GER", "es-MX": "ESM", "es": "SPA",
 		"en-US": "", "ja": "JPN", "pt-BR": "POR", "hu-HU": "HUN", "nb-NO": "NOR", "": "", "dee": ""} {

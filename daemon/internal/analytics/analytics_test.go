@@ -260,8 +260,8 @@ func TestSearchCounters(t *testing.T) {
 // Adds by the page's AI agent tools have a fixed category of their own;
 // any other name a client gives stays in a fixed one too.
 func TestViaAgent(t *testing.T) {
-	allowed := map[string]bool{"ui": true, "api": true, "chat": true, "widget": true, "webmcp": true, "other": true}
-	for caller, want := range map[string]string{"AI agent": "webmcp", "AI agent x": "other", "evil <script>": "other", "": "ui"} {
+	allowed := map[string]bool{"ui": true, "api": true, "chat": true, "widget": true, "webmcp": true, "link": true, "other": true}
+	for caller, want := range map[string]string{"AI agent": "webmcp", "AI agent x": "other", "Link": "link", "Link x": "other", "evil <script>": "other", "": "ui"} {
 		if got := via(caller); got != want || !allowed[got] {
 			t.Errorf("%q: %q, want %q", caller, got, want)
 		}

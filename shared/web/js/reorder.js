@@ -16,7 +16,7 @@
 	/* Phones drag only in selection mode, where a press on the row selects instead */
 	function canDrag(t){
 		var s = S();
-		return !!t && s.view === 'tasks' && s.sort === 'queue' && DC.can('tasks:control') && (!DC.phone() || s.picking || anySel());
+		return !!t && s.view === 'tasks' && s.sort === 'queue' && !s.find && DC.can('tasks:control') && (!DC.phone() || s.picking || anySel());
 	}
 
 	/* ---------- what a move does ---------- */

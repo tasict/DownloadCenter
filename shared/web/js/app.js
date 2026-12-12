@@ -145,8 +145,12 @@
 			loadPortrait();
 			DC.track('session'); DC.track('lang_' + DC.lang); DC.track('theme_' + (S.theme || 'auto'));
 			DC.track(DC.embedded ? 'layout_embedded' : DC.phone() ? 'layout_phone' : 'layout_desktop');
-			/* First use: the usage notice, then (administrators, next to the official package) the offer to import its data */
-			if(DC.noticeDue()) DC.showNotice(true, DC.offerImport); else DC.offerImport();
+			/* First use: the usage notice, then (administrators, once after the update that removed it) what replaces the Download
+			   Station connection, then (next to the official package) the offer to import its data. An add window a link asked
+			   for opens after the notices, in place of the import offer, which waits for the next visit. */
+			var firstUse = function(){ DC.v4Notice(function(){ S.firstUse = false; if(S.addLink) openAddLink(); else DC.offerImport(); }); };
+			S.firstUse = true;
+			if(DC.noticeDue()) DC.showNotice(true, firstUse); else firstUse();
 			DC.update.boot();
 		}, function(e){
 			if(e.code === 'not_on_list') DC.login.show(e.message);
@@ -485,6 +489,8 @@
 	   that already shows Download Center changes only the part after #. The address written by saveRoute (replaceState)
 	   does not come here. */
 	window.addEventListener('hashchange', function(){
+		/* While the first-use notices are open the window waits for them */
+		if(/^#add\//.test(location.hash)){ takeAddLink(); if(S.live && !S.firstUse) openAddLink(); return; }
 		if(!S.live) return;
 		DC.leave(function(){
 			readRoute(); resetSel();
@@ -495,6 +501,25 @@
 	/* The page shown is kept in the address (#tasks/down, #settings/notify) so a reload or Open in new tab stays on it. It is
 	   replaced, never pushed: Back inside the QTS desktop must not walk through the app's pages. Written after the view has
 	   rendered, because settings fall back to Downloads when the tab is not available to this account. */
+	/* #add/<text> (the bookmarklet, a magnet link the browser hands over): the text leaves the address at once, so it stays out
+	   of the history, and waits in memory until the page is signed in */
+	var ADD_MAX = 65536;
+	function takeAddLink(){
+		var m = /^#add\/([\s\S]*)$/.exec(location.hash), text;
+		if(!m) return;
+		try{ history.replaceState(history.state, '', location.pathname + location.search); }catch(e){}
+		try{ text = decodeURIComponent(m[1]); }catch(e){ S.addLink = {error:DC.t('This link cannot be read.')}; return; }
+		S.addLink = text.length > ADD_MAX ? {error:DC.t('This link is too long to add.')} : {text:text};
+	}
+	/* Filled in, never sent by itself: nothing is added until the person clicks Start download */
+	function openAddLink(){
+		var l = S.addLink;
+		S.addLink = null;
+		if(!l || !S.me || !DC.can('tasks:add')) return;
+		if(l.error){ DC.toast(l.error); return; }
+		DC.track('add_link');
+		DC.addFlow.fromLink(l.text);
+	}
 	function readRoute(){
 		var link = /^#task\/([0-9a-f]{40,64})$/.exec(location.hash), m = /^#(tasks|settings|search)(?:\/([a-z]+))?$/.exec(location.hash) || [];
 		/* #task/<id> (a link from a Deskpane widget): the task list, then that task's details once the list has arrived */
@@ -515,6 +540,17 @@
 	/* ---------- tasks view ---------- */
 	function viewTasks(){
 		R.lhead = h('div', {'class':'lhead'});
+		/* The name filter is built once per visit to the list and kept while the head re-renders, so it keeps focus and caret */
+		R.find = h('input', {type:'search', id:'nameFilter', value:S.find || '', placeholder:DC.t('Filter by name'), 'aria-label':DC.t('Filter by name'), autocomplete:'off', spellcheck:'false',
+			oninput:function(){
+				S.find = this.value.replace(/^\s+|\s+$/g, '');
+				if(S.find && !S.findSeen){ S.findSeen = true; DC.track('name_filter'); }
+				S.sortAt = 0;
+				renderList();
+			},
+			onkeydown:function(e){ if(e.key === 'Escape' && this.value){ e.stopPropagation(); this.value = ''; S.find = ''; renderList(); } }});
+		R.findBox = h('div', {'class':'lfind'}, [icon('search'), R.find]);
+		R.lhead.appendChild(R.findBox);
 		R.list = h('div', {'class':'list', role:'list'});
 		R.launch = null;
 		if(DC.can('tasks:add')){
@@ -539,9 +575,11 @@
 		return t.active_secs || 0;
 	}
 	/* Live values change every second, so a sorted list is re-ordered at most every 10 s to keep rows from jumping under the pointer. */
+	/* The name filter: part of the name, any case */
+	function named(t, q){ return !q || String(t.name || '').toLowerCase().indexOf(q) >= 0; }
 	function visible(){
-		var f = filterById(S.filter), out = [], i, now = Date.now(), dir;
-		for(i = 0; i < S.tasks.length; i++) if(f.match(S.tasks[i])) out.push(S.tasks[i]);
+		var f = filterById(S.filter), out = [], i, now = Date.now(), dir, q = (S.find || '').toLowerCase();
+		for(i = 0; i < S.tasks.length; i++) if(f.match(S.tasks[i]) && named(S.tasks[i], q)) out.push(S.tasks[i]);
 		if(S.sort === 'queue') return out;
 		if(!S.sortAt || now - S.sortAt > 10000){
 			dir = S.dir || SORT_DIR[S.sort];
@@ -614,10 +652,14 @@
 	   a click on a row then checks it. Wide screens show a bar with Select all in place of the title; on phones the bar moves to the
 	   bottom with labelled buttons, and the title row offers Select all and Done. */
 	function renderHead(){
-		clear(R.lhead);
-		var ids = selIds(), f = filterById(S.filter), v = visible(), picking = ids.length > 0 || !!S.picking, none = !ids.length, all, i, sel, dir;
+		var ids = selIds(), f = filterById(S.filter), v = visible(), picking = ids.length > 0 || !!S.picking, none = !ids.length, all, i, sel, dir, c, n;
+		/* Everything but the name filter, which stays in place (moving a focused field would drop its focus) */
+		for(c = R.lhead.firstChild; c; c = n){ n = c.nextSibling; if(c !== R.findBox) R.lhead.removeChild(c); }
+		R.findBox.hidden = picking;
+		/* The order can only be changed on the whole queue: not while the name filter hides part of it */
+		S.canOrder = S.sort === 'queue' && !S.find;
 		R.list.classList.toggle('selecting', picking);
-		R.list.classList.toggle('qsort', S.sort === 'queue');
+		R.list.classList.toggle('qsort', S.canOrder);
 		app.classList.toggle('picking', picking);
 		function bb(name, label, fn, cls){ return h('button', {'class':'ib sq bb' + (cls ? ' ' + cls : ''), type:'button', 'aria-label':label, title:label, disabled:none, onclick:fn}, [icon(name), h('span', {text:label})]); }
 		if(picking){
@@ -632,14 +674,15 @@
 				h('b', {text:DC.t('{n} selected', {n:ids.length})}),
 				DC.can('tasks:control') ? bb('play', DC.t('Start'), function(){ bulk('resume'); }) : null,
 				DC.can('tasks:control') ? bb('hold', DC.t('Pause'), function(){ bulk('pause'); }) : null,
-				S.sort === 'queue' && DC.can('tasks:control') ? bb('up', DC.t('Move up'), function(){ bulk('up'); }) : null,
-				S.sort === 'queue' && DC.can('tasks:control') ? bb('dn', DC.t('Move down'), function(){ bulk('down'); }) : null,
+				S.canOrder && DC.can('tasks:control') ? bb('up', DC.t('Move up'), function(){ bulk('up'); }) : null,
+				S.canOrder && DC.can('tasks:control') ? bb('dn', DC.t('Move down'), function(){ bulk('down'); }) : null,
 				DC.can('tasks:control') && anyTorrent(ids) ? bb('link', DC.t('Add public tracker list'), bulkPublic) : null,
 				DC.can('tasks:remove') ? bb('trash', DC.t('Delete'), function(){ askDelete(ids); }, 'dan') : null,
 				h('span', {'class':'bx'}, ibtn('close', DC.t('Deselect'), endPick))
 			]));
 			if(DC.can('tasks:control')){
 				if(S.sort !== 'queue') R.lhead.appendChild(h('p', {'class':'dq-off', text:DC.t('To change the download order, sort by “Queue order”.')}));
+				else if(S.find) R.lhead.appendChild(h('p', {'class':'dq-off', text:DC.t('To change the download order, clear the name filter.')}));
 				else if(DC.phone()) R.lhead.appendChild(h('p', {'class':'dq-hint'}, [icon('grip'), h('span', {text:DC.t('Press and hold the handle at the right of a task, then drag to change the order.')})]));
 			}
 			return;
@@ -648,7 +691,9 @@
 		dir = S.dir || SORT_DIR[S.sort];
 		for(i = 0; i < SORTS.length; i++) sel.appendChild(h('option', {value:SORTS[i][0], text:SORTS[i][1]}));
 		sel.value = S.sort;
-		add(R.lhead, [h('h1', {text:f.label}), h('span', {'class':'sub num', text:DC.t('{n} tasks', {n:v.length})}),
+		R.lhead.insertBefore(h('h1', {text:f.label}), R.findBox);
+		R.lhead.insertBefore(h('span', {'class':'sub num', text:DC.t('{n} tasks', {n:v.length})}), R.findBox);
+		add(R.lhead, [
 			h('div', {'class':'sorter'}, [h('label', {'for':'sortKey', text:DC.t('Sort')}), sel,
 				S.sort === 'queue' ? null : ibtn(dir > 0 ? 'up' : 'dn', dirTip(dir), function(){ setSort(S.sort, -dir); }),
 				v.length ? h('button', {'class':'ib pickbtn', type:'button', onclick:function(){ S.picking = true; DC.track('pick_mode'); renderList(); }}, DC.t('Select')) : null,
@@ -670,6 +715,11 @@
 		if(!v.length){
 			clear(R.list); R.rows = {};
 			f = filterById(S.filter);
+			if(S.find){
+				R.list.appendChild(h('div', {'class':'empty'}, [icon('search'), h('b', {text:DC.t('No task names contain “{text}”', {text:S.find})}),
+					h('button', {'class':'ib pickbtn', type:'button', onclick:function(){ R.find.value = ''; S.find = ''; renderList(); R.find.focus(); }}, DC.t('Clear filter'))]));
+				return;
+			}
 			R.list.appendChild(h('div', {'class':'empty'}, S.filter === 'all'
 				? [icon('down'), h('b', {text:DC.t('No downloads yet')}), DC.phone() ? DC.t('Click + at the bottom right to paste URLs, or choose a .torrent file.') : DC.t('Click “Add download” to paste URLs, or drag .torrent files into this window.')]
 				: [icon(f.icon), h('b', {text:DC.t('No tasks in “{filter}”', {filter:f.label})})]));
@@ -951,5 +1001,6 @@
 
 	applyTheme(DC.ls('dc-theme') || 'auto', false);
 	applyGlass(!DC.embedded || DC.ls('dc-glass') === null ? 55 : +DC.ls('dc-glass'), false);
+	takeAddLink();
 	DC.boot();
 })();

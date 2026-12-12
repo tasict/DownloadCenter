@@ -13,10 +13,17 @@ import (
 	"downloadcenter/internal/qts"
 )
 
-// zh puts a backend message (written in English, or in Traditional Chinese by
-// 1.0.x) into the language of the chat replies and notifications, which are
-// Traditional Chinese.
-func zh(msg string) string { return i18n.T("TCH", msg) }
+// legacyLang is the language of every notification and chat reply up to
+// 1.5.0; it stays the language of an account whose language is unknown.
+const legacyLang = "TCH"
+
+// tr gives a text of the notifications and chat replies (its English key
+// is listed in i18n/notify-keys.json) in lang, with args for {0}, {1} ...
+func tr(lang, key string, args ...string) string { return i18n.F(lang, key, args...) }
+
+// msgIn puts a backend message (written in English, or in Traditional
+// Chinese by 1.0.x) into lang.
+func msgIn(lang, msg string) string { return i18n.T(lang, msg) }
 
 // EventTypes lists every event type of INTEGRATION.md §3.
 var EventTypes = []string{
@@ -29,10 +36,18 @@ var EventTypes = []string{
 // DefaultEvents are selected for a new channel when none are given.
 var DefaultEvents = []string{"task.completed", "task.failed", "disk.low"}
 
-var modeNames = map[string]string{"full": "全速", "limited": "限速", "off": "暫停"}
+var modeNames = map[string]string{"full": "full speed", "limited": "limited speed", "off": "paused"}
+
+// modeName names a schedule mode in lang (an unknown one as it is).
+func modeName(lang, mode string) string {
+	if k := modeNames[mode]; k != "" {
+		return tr(lang, k)
+	}
+	return mode
+}
 
 // Title is the one-line headline of an event.
-func Title(e core.Event) string {
+func Title(lang string, e core.Event) string {
 	name := ""
 	if e.Task != nil {
 		name = e.Task.Name
@@ -51,114 +66,109 @@ func Title(e core.Event) string {
 	}
 	switch e.Type {
 	case "task.added":
-		return "已加入：" + name
+		return tr(lang, "Added: {0}", name)
 	case "task.started":
-		return "開始下載：" + name
+		return tr(lang, "Download started: {0}", name)
 	case "task.paused":
-		return "已暫停：" + name
+		return tr(lang, "Paused: {0}", name)
 	case "task.resumed":
-		return "已繼續：" + name
+		return tr(lang, "Resumed: {0}", name)
 	case "task.completed":
-		return "下載完成：" + name
+		return tr(lang, "Download complete: {0}", name)
 	case "task.seeding_finished":
-		return "做種完成：" + name
+		return tr(lang, "Seeding finished: {0}", name)
 	case "task.moved":
-		return "已搬移：" + name
+		return tr(lang, "Moved: {0}", name)
 	case "task.failed":
-		return "下載失敗：" + name
+		return tr(lang, "Download failed: {0}", name)
 	case "task.likely_dead":
-		return "可能已失效：" + name
+		return tr(lang, "Probably no longer shared: {0}", name)
 	case "task.removed":
-		return "已刪除：" + name
+		return tr(lang, "Deleted: {0}", name)
 	case "task.merged":
-		return "已合併來源：" + name
+		return tr(lang, "Sources merged: {0}", name)
 	case "task.source_switched":
-		return "已切換來源：" + name
+		return tr(lang, "Source switched: {0}", name)
 	case "account.expiring":
-		return "網站帳號即將到期或流量用完"
+		return tr(lang, "A site account is about to expire or has run out of traffic")
 	case "queue.idle":
-		return "所有下載都已完成"
+		return tr(lang, "All downloads have finished")
 	case "disk.low":
-		return "剩餘空間不足：" + str("folder")
+		return tr(lang, "Low on free space: {0}", str("folder"))
 	case "schedule.changed":
-		m := modeNames[str("mode")]
-		if m == "" {
-			m = str("mode")
-		}
-		return "排程切換為" + m
+		return tr(lang, "Schedule switched to {0}", modeName(lang, str("mode")))
 	case "engine.down":
-		return "下載引擎停止回應：" + str("engine")
+		return tr(lang, "Download engine not responding: {0}", str("engine"))
 	case "engine.up":
-		return "下載引擎已恢復：" + str("engine")
+		return tr(lang, "Download engine recovered: {0}", str("engine"))
 	case "security.token_created":
-		return "已建立存取權杖：" + str("name")
+		return tr(lang, "Access token created: {0}", str("name"))
 	case "security.token_rejected":
-		return "拒絕了無效的存取權杖（" + str("ip") + "）"
+		return tr(lang, "Rejected an invalid access token ({0})", str("ip"))
 	case "notify.disabled":
-		return "通知頻道已停用：" + str("channel")
+		return tr(lang, "Notification channel disabled: {0}", str("channel"))
 	case "test":
-		return "Download Center 測試訊息"
+		return tr(lang, "Download Center test message")
 	}
 	if name != "" {
-		return e.Type + "：" + name
+		return tr(lang, "{0}: {1}", e.Type, name)
 	}
 	return e.Type
 }
 
-// Body is the detail text of an event (may be empty).
-func Body(e core.Event) string {
+// Body is the detail text of an event in lang (may be empty).
+func Body(lang string, e core.Event) string {
 	var lines []string
 	if e.Task != nil {
-		var parts []string
-		if e.Task.Size > 0 {
-			parts = append(parts, SizeH(e.Task.Size))
-		}
-		if e.Type == "task.completed" && e.Task.Duration > 0 {
-			parts = append(parts, "花了 "+DurationH(e.Task.Duration))
-		}
-		if len(parts) > 0 {
-			lines = append(lines, strings.Join(parts, "，"))
+		took := e.Type == "task.completed" && e.Task.Duration > 0
+		switch {
+		case e.Task.Size > 0 && took:
+			lines = append(lines, tr(lang, "{0}, took {1}", SizeH(e.Task.Size), DurationH(lang, e.Task.Duration)))
+		case e.Task.Size > 0:
+			lines = append(lines, SizeH(e.Task.Size))
+		case took:
+			lines = append(lines, tr(lang, "Took {0}", DurationH(lang, e.Task.Duration)))
 		}
 		if e.Task.Folder != "" && (e.Type == "task.completed" || e.Type == "task.moved" || e.Type == "task.seeding_finished") {
-			lines = append(lines, "位置："+e.Task.Folder)
+			lines = append(lines, tr(lang, "Location: {0}", e.Task.Folder))
 		}
 	}
 	if e.Type == "task.failed" && e.Data != nil {
 		if er, ok := e.Data["error"].(map[string]any); ok {
 			if msg, ok := er["message"].(string); ok && msg != "" {
-				lines = append(lines, zh(msg))
+				lines = append(lines, msgIn(lang, msg))
 			}
 		}
 	}
 	if e.Type == "task.likely_dead" && e.Data != nil {
-		lines = append(lines, likelyDeadBody(e.Data)...)
+		lines = append(lines, likelyDeadBody(lang, e.Data)...)
 	}
 	if e.Type == "disk.low" && e.Data != nil {
 		if f, ok := toInt(e.Data["free"]); ok && f >= 0 {
-			lines = append(lines, "剩餘 "+SizeH(f)+"，下載到這裡的任務已暫停")
+			lines = append(lines, tr(lang, "{0} free; the tasks downloading here are paused", SizeH(f)))
 		}
 	}
 	if e.Owner != "" && e.Task != nil {
-		lines = append(lines, "擁有者："+e.Owner)
+		lines = append(lines, tr(lang, "Owner: {0}", e.Owner))
 	}
 	if e.Type == "notify.disabled" && e.Data != nil {
 		if m, ok := e.Data["error"].(string); ok && m != "" {
-			lines = append(lines, "連續 20 次傳送失敗，最後的錯誤："+zh(m))
+			lines = append(lines, tr(lang, "Sending failed 20 times in a row. The last error: {0}", msgIn(lang, m)))
 		}
 	}
 	if e.Type == "test" {
-		lines = append(lines, "這個頻道設定正確。")
+		lines = append(lines, tr(lang, "This channel is set up correctly."))
 	}
 	return strings.Join(lines, "\n")
 }
 
 // Text is Title plus Body.
-func Text(e core.Event) string {
-	b := Body(e)
+func Text(lang string, e core.Event) string {
+	b := Body(lang, e)
 	if b == "" {
-		return Title(e)
+		return Title(lang, e)
 	}
-	return Title(e) + "\n" + b
+	return Title(lang, e) + "\n" + b
 }
 
 func toInt(v any) (int64, bool) {
@@ -202,18 +212,19 @@ func SpeedH(b int64) string {
 	return SizeH(b) + "/s"
 }
 
-// DurationH formats seconds in zh-TW.
-func DurationH(s int64) string {
+// DurationH formats seconds in lang.
+func DurationH(lang string, s int64) string {
+	n := func(v int64) string { return strconv.FormatInt(v, 10) }
 	if s < 60 {
-		return fmt.Sprintf("%d 秒", s)
+		return tr(lang, "{0} sec", n(s))
 	}
 	if s < 3600 {
-		return fmt.Sprintf("%d 分 %d 秒", s/60, s%60)
+		return tr(lang, "{0} min {1} sec", n(s/60), n(s%60))
 	}
 	if s < 86400 {
-		return fmt.Sprintf("%d 小時 %d 分", s/3600, (s%3600)/60)
+		return tr(lang, "{0} hr {1} min", n(s/3600), n((s%3600)/60))
 	}
-	return fmt.Sprintf("%d 天 %d 小時", s/86400, (s%86400)/3600)
+	return tr(lang, "{0} days {1} hr", n(s/86400), n((s%86400)/3600))
 }
 
 // --- templates ({{event.title}}, {{task.size_h}}, {{fields.url}} ...) ---
@@ -223,15 +234,15 @@ var tplRe = regexp.MustCompile(`\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}`)
 // Vars are the values a template can reference.
 type Vars map[string]string
 
-// EventVars builds the template variables of an event.
-func EventVars(e core.Event, uiURL string, fields map[string]string) Vars {
+// EventVars builds the template variables of an event, its texts in lang.
+func EventVars(lang string, e core.Event, uiURL string, fields map[string]string) Vars {
 	v := Vars{
 		"event.id":    strconv.FormatInt(e.ID, 10),
 		"event.type":  e.Type,
 		"event.time":  e.Time,
-		"event.title": Title(e),
-		"event.body":  Body(e),
-		"event.text":  Text(e),
+		"event.title": Title(lang, e),
+		"event.body":  Body(lang, e),
+		"event.text":  Text(lang, e),
 		"owner":       e.Owner,
 		"nas.name":    qts.Hostname(),
 		"ui_url":      uiURL,
@@ -245,7 +256,7 @@ func EventVars(e core.Event, uiURL string, fields map[string]string) Vars {
 		v["task.folder"] = e.Task.Folder
 		v["task.duration_s"] = strconv.FormatInt(e.Task.Duration, 10)
 		v["task.duration"] = v["task.duration_s"]
-		v["task.duration_h"] = DurationH(e.Task.Duration)
+		v["task.duration_h"] = DurationH(lang, e.Task.Duration)
 	}
 	for k, val := range e.Data {
 		switch x := val.(type) {
@@ -306,25 +317,23 @@ func RenderJSON(body any, v Vars) any {
 }
 
 // likelyDeadBody explains why a torrent has probably stopped being shared.
-func likelyDeadBody(d map[string]any) []string {
+func likelyDeadBody(lang string, d map[string]any) []string {
 	var lines []string
 	if secs, ok := toInt(d["waiting_secs"]); ok && secs > 0 {
-		line := "已等待 " + DurationH(secs)
 		if ever, _ := d["ever_connected"].(bool); ever {
-			line += "，之前曾經連上過"
+			lines = append(lines, tr(lang, "Waited {0}; it was connected to someone before", DurationH(lang, secs)))
 		} else {
-			line += "，加入後從未連上任何使用者"
+			lines = append(lines, tr(lang, "Waited {0}; it has not connected to anyone since it was added", DurationH(lang, secs)))
 		}
-		lines = append(lines, line)
 	}
 	switch d["reason"] {
 	case "unregistered":
-		lines = append(lines, "tracker 回報這個種子已經不存在")
+		lines = append(lines, tr(lang, "A tracker reports that this torrent no longer exists"))
 	case "no_seeders":
-		lines = append(lines, "沒有任何 tracker 回報有完整來源")
+		lines = append(lines, tr(lang, "No tracker reports a complete source"))
 	case "incomplete":
-		lines = append(lines, "連上的使用者合起來沒有完整的檔案")
+		lines = append(lines, tr(lang, "The users connected so far do not have the complete files between them"))
 	}
-	lines = append(lines, "Download Center 不會自動刪除，請自行決定是否保留")
+	lines = append(lines, tr(lang, "Download Center never deletes it by itself; decide whether to keep it"))
 	return lines
 }

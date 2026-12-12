@@ -40,11 +40,12 @@ func TestShippedDictionaries(t *testing.T) {
 	}
 }
 
-// Every UI string, backend message and widget text (source.json, written by
+// Every UI string, backend message, widget text and text of the
+// notifications and chat replies (source.json, written by
 // `go run ./cmd/mklang keys ..`) is translated into every language, with
 // the same placeholders.
 func TestDictionariesComplete(t *testing.T) {
-	var src struct{ UI, Backend, Widget []string }
+	var src struct{ UI, Backend, Widget, Notify []string }
 	b, err := os.ReadFile("source.json")
 	if err != nil {
 		t.Fatal(err)
@@ -52,7 +53,10 @@ func TestDictionariesComplete(t *testing.T) {
 	if err := json.Unmarshal(b, &src); err != nil {
 		t.Fatal(err)
 	}
-	keys := append(append(src.UI, src.Backend...), src.Widget...)
+	if len(src.Notify) < 100 {
+		t.Fatalf("%d notification texts in source.json", len(src.Notify))
+	}
+	keys := append(append(append(src.UI, src.Backend...), src.Widget...), src.Notify...)
 	langs, _ := files.ReadDir("lang")
 	if len(langs) < 12 {
 		t.Fatalf("%d dictionaries", len(langs))

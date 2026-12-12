@@ -20,6 +20,7 @@ import (
 	"downloadcenter/internal/auth"
 	"downloadcenter/internal/core"
 	"downloadcenter/internal/engine"
+	"downloadcenter/internal/i18n"
 	"downloadcenter/internal/netutil"
 	"downloadcenter/internal/qts"
 	"downloadcenter/internal/store"
@@ -310,7 +311,7 @@ func TestDigest(t *testing.T) {
 
 func TestTemplates(t *testing.T) {
 	ev := core.Event{ID: 7, Type: "task.completed", Owner: "alice", Task: &core.EventTask{ID: "abc", Name: `a "b" & c`, Size: 1536, Duration: 125}}
-	v := EventVars(ev, "https://nas/DownloadCenter/", map[string]string{"url": "https://hook.example/x?y=1"})
+	v := EventVars("TCH", ev, "https://nas/DownloadCenter/", map[string]string{"url": "https://hook.example/x?y=1"})
 	if got := Render("{{task.name}}（{{task.size_h}}，{{task.duration_h}}）", v, nil); got != `a "b" & c（1.5 KB，2 分 5 秒）` {
 		t.Fatalf("render %q", got)
 	}
@@ -392,7 +393,7 @@ func TestCommandsAndPermissions(t *testing.T) {
 	}
 	// Numbered list resolution with an expired context
 	e.s.lists["c2"] = listCtx{ids: []string{"x"}, expires: e.now.Add(-time.Second)}
-	if _, err := e.s.resolve(ro, "c2", "1"); err == nil || !strings.Contains(err.Error(), "過期") {
+	if _, err := e.s.resolve(ro, "c2", "1"); err == nil || !strings.Contains(errIn("TCH", err), "過期") {
 		t.Fatalf("expired list: %v", err)
 	}
 }
@@ -565,11 +566,153 @@ func TestRESTRoutes(t *testing.T) {
 	if code, _ = call("POST", "/adapters", map[string]any{"manifest": map[string]any{}}); code != 403 {
 		t.Fatalf("regular user imported an adapter: %d", code)
 	}
+	if code, _ = call("GET", "/chat-links", nil); code != 403 {
+		t.Fatalf("regular user listed every chat link: %d", code)
+	}
 	if code, _ = call("DELETE", "/channels/"+id, nil); code != 200 {
 		t.Fatalf("delete %d", code)
 	}
 	if code, _ = call("DELETE", "/channels/"+id, nil); code != 404 {
 		t.Fatalf("delete twice %d", code)
+	}
+}
+
+// An administrator's own session lists the chat accounts linked on every
+// channel; the page's AI agent tools and link-opened windows cannot.
+func TestAllChatLinks(t *testing.T) {
+	e := newEnv(t)
+	srv := api.New(e.m, e.au, t.TempDir(), "test")
+	srv.DevUser = "admin"
+	e.s.routes(srv)
+	c := e.channel(t, "alice", "telegram", map[string]string{}, map[string]string{"bot_token": "x"})
+	e.s.db.X(`INSERT INTO chat_links (channel_id, chat_user, qts_user, scopes, created_at) VALUES (?, '42', 'alice', '["tasks:read"]', 1)`, c.ID)
+	get := func(via string) (int, map[string]any) {
+		req := httptest.NewRequest("GET", api.APIBase+"/chat-links", nil)
+		req.RemoteAddr = "127.0.0.1:5555"
+		if via != "" {
+			req.Header.Set("X-DC-Via", via)
+		}
+		w := httptest.NewRecorder()
+		srv.ServeHTTP(w, req)
+		var out map[string]any
+		json.Unmarshal(w.Body.Bytes(), &out)
+		return w.Code, out
+	}
+	code, out := get("")
+	if code != 200 {
+		t.Fatalf("%d %v", code, out)
+	}
+	links, _ := out["links"].([]any)
+	if len(links) != 1 {
+		t.Fatalf("links %v", out)
+	}
+	l := links[0].(map[string]any)
+	if l["channel_id"] != c.ID || l["owner"] != "alice" || l["service"] != "telegram" || l["chat_user"] != "42" || l["qts_user"] != "alice" {
+		t.Fatalf("link %v", l)
+	}
+	for _, via := range []string{"webmcp", "link"} {
+		if code, _ := get(via); code != 403 {
+			t.Errorf("%s: %d", via, code)
+		}
+	}
+}
+
+// Notifications and chat replies follow the channel's language, else the
+// language its account uses Download Center in, else Traditional Chinese
+// as before; a command names its own with locale.
+func TestLanguages(t *testing.T) {
+	e := newEnv(t)
+	e.au.FromQTS("bob", false)
+	c := e.channel(t, "bob", "webhook", map[string]string{"url": "https://hook.example/x"}, nil)
+	ev := core.Event{Type: "task.completed", Owner: "bob", Task: &core.EventTask{ID: "x", Name: "a.iso", Size: 1536, Duration: 125, Folder: "Download"}}
+	if m := e.s.message(c, ev); m.Title != "下載完成：a.iso" || m.Body != "1.5 KB，花了 2 分 5 秒\n位置：Download\n擁有者：bob" {
+		t.Fatalf("unknown language: %q %q", m.Title, m.Body)
+	}
+	e.au.SetPrefs("bob", map[string]any{"lang": "ENG"})
+	if m := e.s.message(c, ev); m.Title != "Download complete: a.iso" || m.Body != "1.5 KB, took 2 min 5 sec\nLocation: Download\nOwner: bob" || m.Vars["event.title"] != m.Title {
+		t.Fatalf("English account: %q %q", m.Title, m.Body)
+	}
+	c.Lang = "TCH"
+	if m := e.s.message(c, ev); m.Title != "下載完成：a.iso" {
+		t.Fatalf("channel language: %q", m.Title)
+	}
+	c.Lang = "JPN"
+	if m := e.s.message(c, ev); m.Title != i18n.F("JPN", "Download complete: {0}", "a.iso") || m.Title == "Download complete: a.iso" || !strings.Contains(m.Title, "a.iso") {
+		t.Fatalf("Japanese channel: %q", m.Title)
+	}
+	if r := e.s.RunIn("JPN", &auth.Principal{User: "bob", Via: "session"}, "c", "/nonsense"); r.Reply == "Unknown command. Send /help to see the commands." || r.Reply == "" {
+		t.Fatalf("Japanese reply %q", r.Reply)
+	}
+	p := &auth.Principal{User: "bob", Via: "session"}
+	if r := e.s.Run(p, "c", "/nonsense"); r.Reply != "Unknown command. Send /help to see the commands." {
+		t.Fatalf("English reply %q", r.Reply)
+	}
+	if r := e.s.RunIn("TCH", p, "c", "/nonsense"); r.Reply != "看不懂這個指令。傳送 /help 看說明。" {
+		t.Fatalf("TCH reply %q", r.Reply)
+	}
+	if h := helpText("TCH"); !strings.HasPrefix(h, "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n") || strings.Count(h, "\n") != 7 {
+		t.Fatalf("help %q", h)
+	}
+	for _, x := range []struct{ locale, header, want string }{{"ja-JP", "TCH", "JPN"}, {"", "GER", "GER"}, {"", "", "ENG"}, {"xx", "", "ENG"}, {"zh-TW", "", "TCH"}} {
+		if got := e.s.commandLang(x.locale, x.header, "bob"); got != x.want {
+			t.Errorf("commandLang(%q, %q) = %q, want %q", x.locale, x.header, got, x.want)
+		}
+	}
+	if got := e.s.commandLang("", "", "nobody"); got != "TCH" {
+		t.Errorf("unknown account: %q", got)
+	}
+	// Chat: the linked account's language unless the channel has its own
+	c.Lang = ""
+	e.au.FromQTS("carol", false)
+	if got := e.s.chatLang(c, "carol"); got != "TCH" {
+		t.Errorf("carol: %q", got)
+	}
+	if got := e.s.chatLang(c, ""); got != "ENG" {
+		t.Errorf("unlinked: %q", got)
+	}
+}
+
+// A channel's language is stored with its settings, read back, refused
+// when unknown, and never shown among the service's fields.
+func TestChannelLanguageField(t *testing.T) {
+	e := newEnv(t)
+	srv := api.New(e.m, e.au, t.TempDir(), "test")
+	srv.DevUser = "alice"
+	e.s.routes(srv)
+	call := func(method, path string, body any) (int, map[string]any) {
+		b, _ := json.Marshal(body)
+		req := httptest.NewRequest(method, api.APIBase+path, bytes.NewReader(b))
+		req.RemoteAddr = "127.0.0.1:5555"
+		req.Header.Set("X-Requested-With", "XMLHttpRequest")
+		w := httptest.NewRecorder()
+		srv.ServeHTTP(w, req)
+		var out map[string]any
+		json.Unmarshal(w.Body.Bytes(), &out)
+		return w.Code, out
+	}
+	code, out := call("POST", "/webhooks", map[string]any{"url": "https://example.com/hook", "lang": "jpn"})
+	if code != 200 {
+		t.Fatalf("create %d %v", code, out)
+	}
+	ch := out["channel"].(map[string]any)
+	id := ch["id"].(string)
+	if ch["lang"] != "JPN" {
+		t.Fatalf("lang %v", ch["lang"])
+	}
+	if _, has := ch["config"].(map[string]any)["lang"]; has {
+		t.Fatal("lang among the fields")
+	}
+	if c := e.s.channel(id); c == nil || c.Lang != "JPN" || c.Config["lang"] != "" || c.Config["url"] != "https://example.com/hook" {
+		t.Fatalf("stored %+v", c)
+	}
+	if code, _ := call("PATCH", "/channels/"+id, map[string]any{"lang": "XX"}); code != 400 {
+		t.Fatalf("unknown language: %d", code)
+	}
+	if code, _ := call("PATCH", "/channels/"+id, map[string]any{"name": "x"}); code != 200 || e.s.channel(id).Lang != "JPN" {
+		t.Fatal("an edit without lang changed it")
+	}
+	if code, _ := call("PATCH", "/channels/"+id, map[string]any{"lang": ""}); code != 200 || e.s.channel(id).Lang != "" {
+		t.Fatal("not set back to the account's")
 	}
 }
 
@@ -622,19 +765,19 @@ func TestCommandFlow(t *testing.T) {
 // inside them (English, or Chinese when 1.0.x stored them) come out in it too.
 func TestEmbeddedMessagesInChinese(t *testing.T) {
 	tk := &core.Task{State: core.StError, ErrorMsg: "Connection timed out (timeout after 30s)"}
-	if got := progressLine(tk); got != "錯誤：連線逾時（timeout after 30s）" {
+	if got := progressLine("TCH", tk); got != "錯誤：連線逾時（timeout after 30s）" {
 		t.Errorf("progress line %q", got)
 	}
 	tk.ErrorMsg = "連線逾時"
-	if got := progressLine(tk); got != "錯誤：連線逾時" {
+	if got := progressLine("TCH", tk); got != "錯誤：連線逾時" {
 		t.Errorf("progress line of a 1.0.x error %q", got)
 	}
 	e := core.Event{Type: "task.failed", Task: &core.EventTask{ID: "x", Name: "a.iso"},
 		Data: map[string]any{"error": map[string]any{"message": "Not enough disk space (No space left on device)"}}}
-	if got := Body(e); !strings.Contains(got, "磁碟空間不足（No space left on device）") {
+	if got := Body("TCH", e); !strings.Contains(got, "磁碟空間不足（No space left on device）") {
 		t.Errorf("failure notification %q", got)
 	}
-	if got := addError(core.ErrProxyRequired); got != "系統管理者要求一般使用者必須使用代理，這個任務沒有可用的代理" {
+	if got := addError("TCH", core.ErrProxyRequired); got != "系統管理者要求一般使用者必須使用代理，這個任務沒有可用的代理" {
 		t.Errorf("add error %q", got)
 	}
 }
@@ -707,10 +850,10 @@ func TestCommandCounts(t *testing.T) {
 func TestLikelyDeadNotification(t *testing.T) {
 	e := core.Event{Type: "task.likely_dead", Owner: "alice", Task: &core.EventTask{ID: "x", Name: "Sintel"},
 		Data: map[string]any{"waiting_secs": float64(3*86400 + 2*3600), "ever_connected": false, "reason": "unregistered"}}
-	if got := Title(e); got != "可能已失效：Sintel" {
+	if got := Title("TCH", e); got != "可能已失效：Sintel" {
 		t.Errorf("title %q", got)
 	}
-	body := Body(e)
+	body := Body("TCH", e)
 	for _, want := range []string{"已等待 3 天 2 小時，加入後從未連上任何使用者", "tracker 回報這個種子已經不存在", "不會自動刪除", "擁有者：alice"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("body %q lacks %q", body, want)

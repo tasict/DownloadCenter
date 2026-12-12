@@ -5,7 +5,6 @@ package notify
 
 import (
 	"encoding/json"
-	"fmt"
 	"log"
 	"net/http"
 	"strconv"
@@ -16,6 +15,7 @@ import (
 	"downloadcenter/internal/api"
 	"downloadcenter/internal/auth"
 	"downloadcenter/internal/core"
+	"downloadcenter/internal/i18n"
 	"downloadcenter/internal/netutil"
 	"downloadcenter/internal/qts"
 	"downloadcenter/internal/store"
@@ -170,6 +170,39 @@ func (s *Service) wake() {
 }
 
 // ownerAdmin reports whether a channel owner is an administrator.
+// userLang is the language account user uses Download Center in (recorded
+// from its web sessions), or Traditional Chinese, the language of every
+// notification up to 1.5.0, while it is unknown.
+func (s *Service) userLang(user string) string {
+	if s.au != nil && user != "" {
+		if u, _ := s.au.GetUser(user); u != nil {
+			if l, _ := u.Prefs["lang"].(string); l != "" {
+				return i18n.Norm(l)
+			}
+		}
+	}
+	return legacyLang
+}
+
+// channelLang is the language of a channel's notifications: its own, or
+// its owner's.
+func (s *Service) channelLang(c *Channel) string {
+	if c.Lang != "" {
+		return c.Lang
+	}
+	return s.userLang(c.Owner)
+}
+
+// chatLang is the language of a reply on a channel to a chat account
+// linked to user ("" = not linked): the channel's, the linked account's,
+// else its owner's.
+func (s *Service) chatLang(c *Channel, user string) string {
+	if c.Lang != "" || user == "" {
+		return s.channelLang(c)
+	}
+	return s.userLang(user)
+}
+
 func (s *Service) ownerAdmin(user string) bool {
 	return auth.IsAdmin(user)
 }
@@ -509,20 +542,22 @@ func (s *Service) digestMessage(ch *Channel, d string) *Message {
 	if len(events) == 0 {
 		return nil
 	}
+	lang := s.channelLang(ch)
 	lines := make([]string, 0, len(events))
 	for i, e := range events {
 		if i >= 30 {
-			lines = append(lines, fmt.Sprintf("…還有 %d 則", len(events)-30))
+			lines = append(lines, tr(lang, "…and {0} more", strconv.Itoa(len(events)-30)))
 			break
 		}
-		lines = append(lines, "• "+Title(e))
+		lines = append(lines, "• "+Title(lang, e))
 	}
+	title := tr(lang, "Download Center digest: {0} notifications", strconv.Itoa(len(events)))
 	return &Message{
 		Type:   "digest",
-		Title:  fmt.Sprintf("Download Center 彙整：%d 則通知", len(events)),
+		Title:  title,
 		Body:   strings.Join(lines, "\n"),
 		Events: events,
-		Vars:   Vars{"event.type": "digest", "event.title": fmt.Sprintf("Download Center 彙整：%d 則通知", len(events)), "event.body": strings.Join(lines, "\n"), "nas.name": qts.Hostname(), "ui_url": s.uiURL(), "owner": ch.Owner},
+		Vars:   Vars{"event.type": "digest", "event.title": title, "event.body": strings.Join(lines, "\n"), "nas.name": qts.Hostname(), "ui_url": s.uiURL(), "owner": ch.Owner},
 	}
 }
 
@@ -553,7 +588,8 @@ func (m *Message) Text() string {
 }
 
 func (s *Service) message(ch *Channel, e core.Event) *Message {
-	msg := &Message{Type: e.Type, Title: Title(e), Body: Body(e), Event: &e, Vars: EventVars(e, s.uiURL(), nil)}
+	lang := s.channelLang(ch)
+	msg := &Message{Type: e.Type, Title: Title(lang, e), Body: Body(lang, e), Event: &e, Vars: EventVars(lang, e, s.uiURL(), nil)}
 	if ch.Template != "" {
 		msg.Body = Render(ch.Template, msg.Vars, nil)
 	}
@@ -564,11 +600,11 @@ func (s *Service) message(ch *Channel, e core.Event) *Message {
 		}
 		switch e.Type {
 		case "task.failed":
-			msg.Buttons = []Button{{"重試", "/retry " + short}}
+			msg.Buttons = []Button{{tr(lang, "Retry"), "/retry " + short}}
 		case "task.added", "task.started", "task.resumed":
-			msg.Buttons = []Button{{"暫停", "/pause " + short}}
+			msg.Buttons = []Button{{tr(lang, "Pause"), "/pause " + short}}
 		case "task.paused":
-			msg.Buttons = []Button{{"繼續", "/resume " + short}}
+			msg.Buttons = []Button{{tr(lang, "Resume"), "/resume " + short}}
 		}
 	}
 	return msg

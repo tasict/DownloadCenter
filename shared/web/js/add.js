@@ -187,7 +187,7 @@
 	function parentOf(p){ return p && p.indexOf('/') >= 0 ? p.replace(/\/[^\/]*$/, '') : ''; }
 	function folderPicker(id, initial, allowNone, onChange, opts){
 		opts = opts || {};
-		var fp = {value:initial || ''}, gen = 0, cur = null, busyT = null;
+		var fp = {value:initial || ''}, gen = 0, cur = null, busyT = null, api = opts.api || DC.api;
 		var noneLabel = opts.noneLabel || DC.t('Don\'t move (keep in temporary location)');
 		var label = h('span', {'class':'fp-path'});
 		var trigger = h('button', {'class':'ib fpick-btn', type:'button', id:id, 'aria-expanded':'false', 'aria-controls':id + 'Panel',
@@ -248,7 +248,7 @@
 				clear(list).appendChild(h('div', {'class':'loading'}, [icon('check'), DC.t('Loading…')]));
 			}
 			panel.setAttribute('aria-busy', 'true');
-			DC.api.get('folders', path ? {path:path} : null).then(function(r){
+			api.get('folders', path ? {path:path} : null).then(function(r){
 				if(my === gen) render(path, r, focusPath, missing);
 			}, function(e){
 				if(my !== gen) return;
@@ -336,7 +336,7 @@
 			var name = newIn.value.replace(/^\s+|\s+$/g, '');
 			if(!name || !cur || !cur.path){ newIn.focus(); return; }
 			DC.busy(createB, true);
-			DC.api.post('folders', {path:cur.path, name:name}).then(function(res){ DC.busy(createB, false); set(res.path); },
+			api.post('folders', {path:cur.path, name:name}).then(function(res){ DC.busy(createB, false); set(res.path); },
 				function(e){ DC.busy(createB, false); DC.toast(DC.errText(e)); newIn.focus(); });
 		}
 		/* Escape closes (and leaves the dialog open); arrows move between rows, → opens a folder, ← goes up */
@@ -431,17 +431,19 @@
 	/* The add dialog. With opts.compose it is the whole add flow in one window: the paste field sits on top and the files,
 	   links and options below follow what is pasted (re-rendered in place, no second window); one line of words there turns
 	   the main button into Search. Without it (dropped .torrent files, page links, search results) it opens straight on the
-	   given items. opts.stay keeps the page shown after adding (the search page), opts.onAdded(results) hears what was added. */
+	   given items. opts.stay keeps the page shown after adding (the search page), opts.onAdded(results) hears what was added.
+	   opts.via 'link' (a window a link opened) sends every request of the window with X-DC-Via: link until it closes, edited
+	   or not, so the server treats them as a program's. */
 	function openAdd(items, pageUrl, opts){
 		opts = opts || {};
-		var compose = !!opts.compose;
+		var compose = !!opts.compose, api = opts.via === 'link' ? DC.api.as('link') : DC.api;
 		var me = DC.S.me, admin = DC.isAdmin(), defs = me.defaults || {};
 		var one = null, single = null, files = null, picks = null, meta = null, free = -1, closed = false, contentOf = '', probeTimer = null, dupNote = false, privSame = '', waitProbe = false;
 		var hasBt = false, hasUrl = false, hasLink = false, gen = 0, title = '', start = null, typing = null;
 		var body = h('div', {'class':'addbody'}), sum = h('div', {'class':'sum num'}), leadEl = h('p', {'class':'lead'});
 		var lastFolder = DC.pref('last_folder') || defs.folder || '';
-		var folder = admin ? folderPicker('addFolder', lastFolder, false, function(){ refreshFree(); }, {noFree:true}) : null;
-		var move = admin ? folderPicker('addMove', defs.move_to || '', true, function(){ refreshFree(); }) : null;
+		var folder = admin ? folderPicker('addFolder', lastFolder, false, function(){ refreshFree(); }, {noFree:true, api:api}) : null;
+		var move = admin ? folderPicker('addMove', defs.move_to || '', true, function(){ refreshFree(); }, {api:api}) : null;
 		var moveLabel = h('label', {'for':'addMove', text:DC.t('Move to when finished')});
 		/* Site account for URL downloads, as in the official dialog: automatic by host, none, a saved account, or typed in for this task only. */
 		var manualOpt = h('option', {value:'manual', text:DC.t('Enter manually…')}), acctLoaded = false;
@@ -457,7 +459,7 @@
 		function loadProxies(){
 			if(pxInfo) return;
 			pxInfo = {profiles:[], can_direct:true, loading:true};
-			DC.api.get('proxies', null, {quiet:true}).then(function(r){
+			api.get('proxies', null, {quiet:true}).then(function(r){
 				var k, autoText;
 				pxInfo = r;
 				if(r.by_site) autoText = r['default'] ? DC.t('Automatic (by site, otherwise {name})', {name:r['default']}) : DC.t('Automatic (by site, otherwise no proxy)');
@@ -481,7 +483,7 @@
 		function loadAccounts(){
 			if(acctLoaded) return;
 			acctLoaded = true;
-			DC.api.get('accounts', null, {quiet:true}).then(function(r){
+			api.get('accounts', null, {quiet:true}).then(function(r){
 				var a, k;
 				for(k = 0; k < (r.accounts || []).length; k++){
 					a = r.accounts[k];
@@ -504,12 +506,12 @@
 		function freeText(){ return free >= 0 ? DC.t('{folder} has {size} available.', {folder:where(), size:DC.fsize(free)}) : ''; }
 		function refreshFree(){
 			if(!admin){
-				DC.api.get('stats', null, {quiet:true}).then(function(r){ if(r.folders && r.folders[0]){ free = r.folders[0].free; total(); } }, function(){});
+				api.get('stats', null, {quiet:true}).then(function(r){ if(r.folders && r.folders[0]){ free = r.folders[0].free; total(); } }, function(){});
 				return;
 			}
 			var d = dest();
 			if(!d) return;
-			DC.api.get('folders', {path:d, free_only:'1'}, {quiet:true}).then(function(r){ if(r.free !== undefined && d === dest()){ free = r.free; total(); } }, function(e){
+			api.get('folders', {path:d, free_only:'1'}, {quiet:true}).then(function(r){ if(r.free !== undefined && d === dest()){ free = r.free; total(); } }, function(e){
 				/* The folder used last time is gone: back to the default one */
 				if(e.code === 'folder_not_found' && d === folder.value && defs.folder && folder.value !== defs.folder){ folder.set(defs.folder); refreshFree(); }
 			});
@@ -561,7 +563,7 @@
 		}
 		function cancelProbe(){
 			clearTimeout(probeTimer);
-			if(one && one.kind === 'magnet' && !meta && probeTimer !== null) DC.api.post('tasks/probe', {magnet:one.text, cancel:true}, {quiet:true}).then(null, function(){});
+			if(one && one.kind === 'magnet' && !meta && probeTimer !== null) api.post('tasks/probe', {magnet:one.text, cancel:true}, {quiet:true}).then(null, function(){});
 			probeTimer = null;
 		}
 		function magnetWaiting(){
@@ -573,7 +575,7 @@
 		function probeMagnet(my){
 			var q = {magnet:one.text, folder:admin ? folder.value : ''};
 			if(admin) q.move_to = move.value;
-			DC.api.post('tasks/probe', q).then(function(r){
+			api.post('tasks/probe', q).then(function(r){
 				if(closed || my !== gen) return;
 				if(r.state === 'ready'){ useMeta(r); return; }
 				if(waitProbe){ waitProbe = false; magnetWaiting(); }
@@ -609,18 +611,18 @@
 				form = new FormData();
 				for(j = 0; j < list.length; j++) form.append('file', list[j].file);
 				if(admin && folder.value) form.append('folder', folder.value);
-				DC.api.upload('tasks/check', form, {quiet:true}).then(function(r){ done(r.items || []); }, function(){ done(null); });
+				api.upload('tasks/check', form, {quiet:true}).then(function(r){ done(r.items || []); }, function(){ done(null); });
 				return;
 			}
 			for(j = 0; j < list.length; j++) srcs.push(list[j].text);
-			DC.api.post('tasks/check', {sources:srcs, folder:admin ? folder.value : ''}, {quiet:true}).then(function(r){ done(r.items || []); }, function(){ done(null); });
+			api.post('tasks/check', {sources:srcs, folder:admin ? folder.value : ''}, {quiet:true}).then(function(r){ done(r.items || []); }, function(){ done(null); });
 		}
 		function loadTorrentFiles(my){
 			if(tooBig(one.file)){ clear(body); body.appendChild(h('p', {'class':'note warn', text:tooLargeText()})); return; }
 			var form = torrentForm([one.file]);
 			if(admin && folder.value) form.append('folder', folder.value);
 			if(admin) form.append('move_to', move.value || '');
-			DC.api.upload('tasks/probe', form).then(function(r){ if(!closed && my === gen) useMeta(r); }, function(e){ if(closed || my !== gen) return; clear(body); body.appendChild(h('p', {'class':'note warn', text:upErr(e)})); });
+			api.upload('tasks/probe', form).then(function(r){ if(!closed && my === gen) useMeta(r); }, function(e){ if(closed || my !== gen) return; clear(body); body.appendChild(h('p', {'class':'note warn', text:upErr(e)})); });
 		}
 		/* The title is the heading's last span; the first one is its icon */
 		function setTitle(t){ var sp = box && box.querySelector('.mhead h2 > span:last-child'); if(sp) sp.textContent = t; if(box) box.setAttribute('aria-label', t); }
@@ -653,7 +655,7 @@
 			if(!n && !pageUrl){ total(); return; }
 			if(pageUrl){
 				body.appendChild(loading(DC.t('Reading links on the page…')));
-				DC.api.post('tasks/extract', {url:pageUrl}).then(function(r){
+				api.post('tasks/extract', {url:pageUrl}).then(function(r){
 					if(closed || my !== gen) return;
 					var list2 = [], k, l;
 					for(k = 0; k < (r.links || []).length; k++){ l = r.links[k]; list2.push({kind:l.kind, text:l.url, name:l.name || nameFrom(l.url), host:l.hoster ? hosterById(l.hoster) : null}); }
@@ -670,7 +672,7 @@
 						closeBox();
 						openMerge(it, s0.task_name, function(closeMerge){
 							DC.track('add_merge');
-							var p = it.kind === 'magnet' ? DC.api.post('tasks', {source:it.text}) : DC.api.upload('tasks/torrent', torrentForm([it.file]));
+							var p = it.kind === 'magnet' ? api.post('tasks', {source:it.text}) : api.upload('tasks/torrent', torrentForm([it.file]));
 							p.then(function(){ closeMerge(); DC.toast(DC.t('Merged into “{task}”', {task:s0.task_name || DC.t('Existing task')})); DC.pollNow(); }, function(e){ closeMerge(); DC.toast(DC.errText(e)); });
 						}, !!s0.private);
 						return;
@@ -715,7 +717,7 @@
 			if(d.loose && d.items.length > 1){
 				/* Pasted text: let the server classify the links (file hosts, pages) */
 				var my = gen;
-				DC.api.post('tasks/extract', {text:text}).then(function(r){
+				api.post('tasks/extract', {text:text}).then(function(r){
 					if(closed || my !== gen || pb.input.value !== text) return;
 					var list = [], i, l;
 					for(i = 0; i < (r.links || []).length; i++){
@@ -847,7 +849,7 @@
 					o.source = one.text;
 					/* Without the file list yet the whole torrent is queued; files can be picked in the task detail once the metadata arrives */
 					if(files && sel.length < files.length) o.files = sel;
-					DC.api.post('tasks', o).then(function(r){ finished(r, 1); }, failed);
+					api.post('tasks', o).then(function(r){ finished(r, 1); }, failed);
 				}else{
 					if(tooBig(one.file)){ failed({code:'too_large'}); return; }
 					var fd = torrentForm([one.file]);
@@ -856,7 +858,7 @@
 					fd.append('auto_remove', o.auto_remove || '');
 					if(files && sel.length < files.length) fd.append('files', sel.join(','));
 					if(contentOf) fd.append('content_of', contentOf);
-					DC.api.upload('tasks/torrent', fd).then(function(r){ finished(r, 1); }, failed);
+					api.upload('tasks/torrent', fd).then(function(r){ finished(r, 1); }, failed);
 				}
 				return;
 			}
@@ -870,7 +872,7 @@
 			function part(r){ var k, res = r.results || (r.id ? [{id:r.id, name:r.name, merged:r.merged}] : []); for(k = 0; k < res.length; k++) results.results.push(res[k]); }
 			function partErr(e){ results.results.push({error:{code:e.code, message:upErr(e)}}); }
 			function step(){ if(--pending === 0) finished(results, list.length + tfiles.length); }
-			if(list.length){ pending++; o.sources = list; DC.api.post('tasks', o).then(function(r){ part(r); step(); }, function(e){ if(e.body && e.body.error && e.code === 'duplicate') results.results.push({error:{code:'duplicate', message:e.message}}); else partErr(e); step(); }); }
+			if(list.length){ pending++; o.sources = list; api.post('tasks', o).then(function(r){ part(r); step(); }, function(e){ if(e.body && e.body.error && e.code === 'duplicate') results.results.push({error:{code:'duplicate', message:e.message}}); else partErr(e); step(); }); }
 			/* Torrent files go up in requests the NAS accepts; one that is too large on its own is refused here */
 			uploadBatches(tfiles).forEach(function(batch){
 				if(batch.length === 1 && tooBig(batch[0])){ partErr({code:'too_large'}); return; }
@@ -879,7 +881,7 @@
 				if(o.folder) form.append('folder', o.folder);
 				if(admin) form.append('move_to', o.move_to || '');
 				form.append('auto_remove', o.auto_remove || '');
-				DC.api.upload('tasks/torrent', form).then(function(r){ part(r); step(); }, function(e){ partErr(e); step(); });
+				api.upload('tasks/torrent', form).then(function(r){ part(r); step(); }, function(e){ partErr(e); step(); });
 			});
 			if(!pending && results.results.length){ finished(results, list.length + tfiles.length); return; }
 			if(!pending){ DC.busy(start, false); DC.toast(DC.t('Select at least one item')); }
@@ -893,6 +895,9 @@
 	}
 	/* Opens the add window (desktop launcher, '/', the phone "+" and pasting a link on the task list all land here). */
 	function compose(text){ openAdd([], null, {compose:true, sheet:DC.phone(), text:text || ''}); }
+	/* The add window a link opened (#add/<text>: the bookmarklet, a magnet link the browser hands over): filled in, never sent
+	   by itself, and guarded on the server like a program's request */
+	function fromLink(text){ openAdd([], null, {compose:true, sheet:DC.phone(), text:text, via:'link'}); }
 	function openPaste(){ compose(''); }
 	/* A search result: its magnet link as if pasted, or its .torrent (bytes fetched through the NAS) as if chosen */
 	function openMagnet(magnet, name, opts){ openAdd([{kind:'magnet', text:magnet, name:name || nameFrom(magnet)}], null, opts); }
@@ -935,6 +940,6 @@
 		anim.onfinish = end; setTimeout(end, 800);
 	}
 
-	DC.addFlow = {pasteBox:pasteBox, onInput:onInput, submit:submit, openPaste:openPaste, compose:compose, openTorrents:openTorrents, openAdd:openAdd, detect:detect,
+	DC.addFlow = {pasteBox:pasteBox, onInput:onInput, submit:submit, openPaste:openPaste, compose:compose, fromLink:fromLink, openTorrents:openTorrents, openAdd:openAdd, detect:detect,
 		openMagnet:openMagnet, openTorrentData:openTorrentData};
 })();

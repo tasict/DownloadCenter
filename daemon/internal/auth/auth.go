@@ -57,6 +57,9 @@ type Principal struct {
 	// Agent: a session request sent by the page's tools for an AI agent in
 	// the browser (X-DC-Via: webmcp). It acts like a program, not a person.
 	Agent bool
+	// Link: a session request from an add window that a link opened
+	// (#add/…, X-DC-Via: link): what it adds came from another website.
+	Link bool
 }
 
 // Can reports whether the caller has a scope (sessions have every scope).
@@ -94,9 +97,10 @@ func (p *Principal) SeesAll() bool { return p.Admin && p.AllTasks }
 
 // Interactive reports a person signed in with a QTS session (the web UI,
 // the Deskpane widget), as opposed to a program holding a token or a chat
-// link, or the AI agent in the browser: only an administrator's session
-// adds downloads that may reach the NAS itself.
-func (p *Principal) Interactive() bool { return p.Via == "session" && !p.Agent }
+// link, the AI agent in the browser or an add window that another website's
+// link opened: only an administrator's session adds downloads that may
+// reach the NAS itself.
+func (p *Principal) Interactive() bool { return p.Via == "session" && !p.Agent && !p.Link }
 
 // SourceAllowed applies the token's source restriction.
 func (p *Principal) SourceAllowed(kind string) bool {

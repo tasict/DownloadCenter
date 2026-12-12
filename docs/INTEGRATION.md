@@ -65,6 +65,20 @@ Tokens are never accepted in the query string or in cookies (they would land in 
 
 Every token request is written to the audit log (time, token id, owner, IP, method, path, status). Failed authentication is rate-limited per IP.
 
+### 1.5 Other accounts' tokens
+
+Administrators see every account's tokens in Settings › Access tokens › All accounts and can revoke them there (never see their values, edit or regenerate them). The web UI uses `GET /tokens?all=1` (every account's tokens, each with its `owner`) and `DELETE /tokens/{id}`, which for an administrator's QTS session also takes another account's token; that revocation is written to the token audit log and to Download Center's log. Both only work for an administrator's own web session: with a token, for an AI agent through WebMCP or from an add window opened by a link they act on the caller's own tokens.
+
+### 1.6 Opening the add window from a link
+
+The web UI opens its add window with text filled in when its address ends in `#add/` and the text, encoded with `encodeURIComponent` (several lines allowed, at most 65536 characters once decoded):
+
+```
+https://<nas>:8081/DownloadCenter/#add/magnet%3A%3Fxt%3Durn%3Abtih%3A…
+```
+
+The text sits after `#`, so it never reaches the NAS's web server logs, and the page removes it from the address at once. Nothing is added until the person clicks Start download, after signing in if needed. This is what the bookmarklet in Settings › Access tokens › Add from other apps opens (the selected text, else the page's magnet links, else the page's address), and what the browser opens for magnet links once Download Center is set up to open them there (`navigator.registerProtocolHandler('magnet', '<address>#add/%s')`; needs HTTPS and the page outside the QTS desktop). Every request of such a window carries `X-DC-Via: link`, which makes the server treat it like a program's (see 2): it never reaches the NAS's own addresses, whoever signed in, and the tasks it adds have the caller `Link`. The header has no effect on token requests.
+
 ## 2. REST API
 
 Errors: HTTP status + `{"error": {"code": "folder_not_allowed", "message": "…"}}`. Messages are English unless the request sends `X-DC-Lang` with a QTS language code (`TCH`, `SCH`, `JPN`, `KOR`, `GER`, `FRE`, `SPA`, `ITA`, `POR`, `RUS`, `DUT`, `THA`, `HUN`); the codes never change.
@@ -73,7 +87,7 @@ Errors: HTTP status + `{"error": {"code": "folder_not_allowed", "message": "…"
 
 - A multipart request (`POST /tasks/torrent`, and `POST /tasks/check` or `POST /tasks/probe` with files) may be at most 32 MiB: `413 too_large`. Of each `.torrent` file only the first 16 MiB are read, so a larger file fails as an invalid torrent; the same 16 MiB limit applies to `.torrent` links and files sent to a Telegram channel.
 - An account looks up at most 3 magnet links at once (`POST /tasks/probe`): `429 probe_limit`; ask again when one has finished.
-- Tasks added with a token, from a chat channel or by an AI agent through the page's WebMCP tools (requests with `X-DC-Via: webmcp`) never connect to the NAS's own, loopback or link-local addresses (for torrents: trackers, web seeds and peers), whoever the account is, administrators included; neither does such a magnet look-up. Regular users' tasks are always limited this way. Only what an administrator adds with a QTS session is not: in the web UI or with the Deskpane widget.
+- Tasks added with a token, from a chat channel, by an AI agent through the page's WebMCP tools (requests with `X-DC-Via: webmcp`) or from an add window a link opened (requests with `X-DC-Via: link`, see 1.6) never connect to the NAS's own, loopback or link-local addresses (for torrents: trackers, web seeds and peers), whoever the account is, administrators included; neither does such a magnet look-up. Regular users' tasks are always limited this way. Only what an administrator adds with a QTS session is not: in the web UI or with the Deskpane widget.
 - A token limited to some kinds of sources cannot add a link that turns out to be a `.torrent` file unless torrent files are among them: `403 source_not_allowed`.
 - A token that sees only its owner's tasks gets `409 duplicate_other_owner` for a torrent that another account is downloading, as a regular user does, even when its owner is an administrator.
 - A password inside a task's address is never shown: `source`, and the addresses in a task's merged `sources`, carry it as `***` (`ftp://user:%2A%2A%2A@host/…`), so such a task cannot be added again from that value.
@@ -108,7 +122,7 @@ Errors: HTTP status + `{"error": {"code": "folder_not_allowed", "message": "…"
 | `GET /search/sources`, `POST /search`, `GET /search/{id}`, `DELETE /search/{id}`, `GET /search/{id}/torrent/{ref}` | `search:use` | See 2.1 |
 | `/search/plugins…` | web UI, administrators | See 2.1 |
 
-`GET /me` also answers `search` (`{"available": true}` when at least one search source is enabled and set up and the caller may use it), for every caller.
+`GET /me` also answers `search` (`{"available": true}` when at least one search source is enabled and set up and the caller may use it), for every caller. For an administrator it has `v4_removed: true` when this NAS had let Download Center answer Download Station's apps before 1.5.0 (the web UI then explains once what replaces them). A web session's `GET /me` with `X-DC-Lang` records that language as the account's (`prefs.lang`), which its notifications and chat replies follow (see 5).
 
 ### 2.1 Torrent search
 
@@ -215,16 +229,16 @@ Target restrictions: non-admin owners cannot target loopback, link-local, or the
 
 ## 5. Chat commands
 
-`POST /commands` takes the text a person typed in a chat and returns a reply, so a bot for any chat service is a thin forwarder. Replies, like the notification texts of the built-in channels, are in Traditional Chinese for now; `locale` is accepted but not used yet.
+`POST /commands` takes the text a person typed in a chat and returns a reply, so a bot for any chat service is a thin forwarder. The reply's language is `locale` (a language tag such as `ja-JP` or `zh-TW`, or a code such as `JPN`), else `X-DC-Lang`, else the language the token's owner uses Download Center in; an account that has not opened the web UI since 1.5.0 gets Traditional Chinese, as before.
 
 ```json
-→ {"text": "/add magnet:?xt=urn:btih:…", "locale": "zh-TW"}
-← {"ok": true, "reply": "已加入：Big Buck Bunny（等待中，第 2 位）", "task": {"id": "dd82…"}, "buttons": [{"label": "暫停", "command": "/pause dd82"}]}
+→ {"text": "/add magnet:?xt=urn:btih:…", "locale": "en"}
+← {"ok": true, "reply": "Added: Big Buck Bunny (Waiting, #2)", "task": {"id": "dd82…"}, "buttons": [{"label": "Pause", "command": "/pause dd82"}]}
 ```
 
 | Command | Scope |
 |---|---|
-| `/list [下載中\|已完成\|錯誤]` | `tasks:read` (numbered list; numbers stay valid for 10 minutes) |
+| `/list [downloading\|done\|error]` (also `下載中\|已完成\|錯誤`) | `tasks:read` (numbered list; numbers stay valid for 10 minutes) |
 | `/add <url or magnet>` (several lines allowed) | `tasks:add` |
 | `/pause <n\|all>`, `/resume <n\|all>`, `/retry <n>` | `tasks:control` |
 | `/del <n>` | `tasks:remove`, asks for `/del <n> confirm` |
@@ -254,7 +268,9 @@ Channels with `operate` on map a chat user to a QTS account by pairing, per chan
 | QTS Notification Center | ✓ (email, SMS, push via QTS) | — | Nothing |
 | Generic webhook | ✓ | via `/commands` | See 4 |
 
-Per channel: event selection (none chosen means no notifications), the `operate` switch, own tasks vs all (admins), quiet hours, and digest mode (one summary every N minutes instead of one message per event). Through the API a channel can also have a message `template` for the text of chat services; webhooks and declarative adapters send their own format.
+Per channel: event selection (none chosen means no notifications), the `operate` switch, own tasks vs all (admins), quiet hours, digest mode (one summary every N minutes instead of one message per event) and `lang`, the language of its notifications and command replies: a code from 2 (`ENG`, `TCH`, `JPN` …; another value is `400 invalid`) or empty for the owner's language (for command replies, the linked chat account's). Through the API a channel can also have a message `template` for the text of chat services; webhooks and declarative adapters send their own format.
+
+Administrators see every linked chat account in Settings › Access tokens › All accounts: the web UI reads `GET /chat-links` (`{"links": [{"chat_user", "qts_user", "scopes", "created_at", "channel_id", "channel_name", "service", "owner"}]}`, administrators' web sessions only) and unlinks with `DELETE /channels/{id}/links/{chat_user}`.
 
 ## 7. Declarative adapters
 

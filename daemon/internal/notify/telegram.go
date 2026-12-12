@@ -16,7 +16,7 @@ import (
 	"downloadcenter/internal/core"
 )
 
-const unlinkedText = "這個聊天帳號還沒有連結 Download Center。請在 Download Center 的「設定 › 通知與整合」按「連結我的帳號」，再把 /link 與 6 位數配對碼傳給我。"
+const unlinkedText = "This chat account is not linked to Download Center yet. In Download Center, open Settings › Notifications & integrations, click “Link my account”, then send me /link and the 6-digit pairing code."
 
 // tgCall calls a Bot API method.
 func tgCall(cl *http.Client, token, method string, body any, out any) error {
@@ -267,46 +267,47 @@ func (s *Service) chatCommand(ch *Channel, kind, chatUser, text string) Reply {
 	if cmd, rest, _ := strings.Cut(text, " "); strings.EqualFold(strings.Split(cmd, "@")[0], "/link") {
 		user, err := s.Link(ch.ID, chatUser, rest)
 		if err != nil {
-			return Reply{Reply: zh(err.Error())}
+			return Reply{Reply: errIn(s.chatLang(ch, ""), err)}
 		}
-		return Reply{OK: true, Reply: "已連結 Download Center 帳號 " + user + "。傳送 /help 看可以用的指令。"}
+		return Reply{OK: true, Reply: tr(s.chatLang(ch, user), "Linked to the Download Center account {0}. Send /help to see the commands you can use.", user)}
 	}
 	p := s.linked(ch.ID, chatUser)
 	if p == nil {
-		return Reply{Reply: unlinkedText}
+		return Reply{Reply: tr(s.chatLang(ch, ""), unlinkedText)}
 	}
-	return s.Run(p, kind+":"+ch.ID+":"+chatUser, text)
+	return s.RunIn(s.chatLang(ch, p.User), p, kind+":"+ch.ID+":"+chatUser, text)
 }
 
 func (s *Service) telegramTorrent(ch *Channel, cl *http.Client, token, user, fileID string, size int64) string {
 	p := s.linked(ch.ID, user)
 	if p == nil {
-		return unlinkedText
+		return tr(s.chatLang(ch, ""), unlinkedText)
 	}
+	lang := s.chatLang(ch, p.User)
 	if !p.Can("tasks:add") || !p.SourceAllowed("torrent") {
-		return "沒有權限加入種子。"
+		return tr(lang, "You may not add torrents.")
 	}
 	if size > 16<<20 {
-		return "種子檔太大。"
+		return tr(lang, "The torrent file is too large.")
 	}
 	var f struct {
 		FilePath string `json:"file_path"`
 	}
 	if err := tgCall(cl, token, "getFile", map[string]any{"file_id": fileID}, &f); err != nil {
-		return "無法取得檔案：" + zh(err.Error())
+		return tr(lang, "Could not get the file: {0}", msgIn(lang, err.Error()))
 	}
 	resp, err := cl.Get(telegramAPI + "/file/bot" + token + "/" + (&url.URL{Path: f.FilePath}).EscapedPath())
 	if err != nil {
-		return "無法下載檔案"
+		return tr(lang, "Could not download the file")
 	}
 	defer resp.Body.Close()
 	data, _ := io.ReadAll(io.LimitReader(resp.Body, 16<<20))
 	res, err := s.m.AddTorrent(data, core.AddOptions{Owner: p.User, Admin: p.Admin, AllTasks: p.SeesAll(), Guard: !p.Interactive(), AutoRemove: "default", Caller: "Chat"})
 	if err != nil {
-		return "無法加入：" + addError(err)
+		return tr(lang, "Could not add: {0}", addError(lang, err))
 	}
 	if res.Merged {
-		return "已併入既有任務：" + res.Name
+		return tr(lang, "Merged into an existing task: {0}", res.Name)
 	}
-	return "已加入：" + res.Name + "（" + s.queuePos(res.ID) + "）"
+	return tr(lang, "Added: {0} ({1})", res.Name, s.queuePos(lang, res.ID))
 }

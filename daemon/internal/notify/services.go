@@ -332,7 +332,8 @@ func checkURL(raw string) error {
 // TestChannel sends a test message synchronously and records it.
 func (s *Service) TestChannel(ch *Channel) (bool, string) {
 	e := core.Event{ID: 0, Type: "test", Time: s.now().Format(time.RFC3339), Owner: ch.Owner}
-	msg := &Message{Type: "test", Title: Title(e), Body: Body(e), Event: &e, Vars: EventVars(e, s.uiURL(), nil), Delivery: "test-" + newDeliveryID()}
+	lang := s.channelLang(ch)
+	msg := &Message{Type: "test", Title: Title(lang, e), Body: Body(lang, e), Event: &e, Vars: EventVars(lang, e, s.uiURL(), nil), Delivery: "test-" + newDeliveryID()}
 	if ch.Template != "" {
 		msg.Body = Render(ch.Template, msg.Vars, nil)
 	}

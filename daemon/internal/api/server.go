@@ -132,6 +132,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, key, scope str
 		return
 	}
 	markAgent(p, r)
+	markLink(p, r)
 	if p.Via == "token" {
 		Count(key)
 		Count("api_client_" + clientOf(r.UserAgent()))
@@ -442,5 +443,15 @@ func (s *Server) routes() {
 func markAgent(p *auth.Principal, r *http.Request) {
 	if p != nil && p.Via == "session" && r.Header.Get("X-DC-Via") == "webmcp" {
 		p.Agent = true
+	}
+}
+
+// markLink marks a session request from an add window opened by a link
+// (#add/…, X-DC-Via: link): its text came from another website, so what it
+// adds is checked like a program's, an administrator's too. Tokens are
+// checked that way already.
+func markLink(p *auth.Principal, r *http.Request) {
+	if p != nil && p.Via == "session" && r.Header.Get("X-DC-Via") == "link" {
+		p.Link = true
 	}
 }

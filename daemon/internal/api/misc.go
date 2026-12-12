@@ -11,6 +11,7 @@ import (
 	"downloadcenter/internal/auth"
 	"downloadcenter/internal/core"
 	"downloadcenter/internal/engine"
+	"downloadcenter/internal/i18n"
 	"downloadcenter/internal/qts"
 )
 
@@ -73,6 +74,13 @@ func (s *Server) me(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
 	prefs := map[string]any{}
 	if u != nil {
 		prefs = u.Prefs
+		// The language the account uses Download Center in: its notifications
+		// and chat replies follow it. Written only when it changed.
+		if h := r.Header.Get("X-DC-Lang"); h != "" && p.Interactive() {
+			if l := i18n.Norm(h); prefs["lang"] != l && s.Auth.SetPrefs(p.User, map[string]any{"lang": l}) == nil {
+				prefs["lang"] = l
+			}
+		}
 	}
 	st := s.M.Settings()
 	home := ""
@@ -413,8 +421,14 @@ func (s *Server) miscRoutes() {
 	})
 
 	// Personal access tokens (created in the UI only)
+	// An administrator's own session lists every account's tokens with all=1
+	// (never their values); everyone else gets their own
 	s.Route("GET /tokens", "", Session, func(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
-		list := s.Auth.Tokens(p.User)
+		owner := p.User
+		if p.Admin && p.Interactive() && r.URL.Query().Get("all") == "1" {
+			owner = ""
+		}
+		list := s.Auth.Tokens(owner)
 		if list == nil {
 			list = []*auth.Token{}
 		}
@@ -528,11 +542,23 @@ func (s *Server) miscRoutes() {
 		Count("tok_regenerated")
 		OK(w, map[string]any{"value": value})
 	})
+	// An administrator's own session may revoke any account's token; that is
+	// written to the token owner's audit log and to dcd's log
 	s.Route("DELETE /tokens/{id}", "", Session, func(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
 		id := r.PathValue("id")
-		had := s.Auth.TokenOf(id, p.User) != nil
-		if s.Auth.RevokeToken(id, p.User) == nil && had {
+		owner := p.User
+		had := s.Auth.TokenOf(id, owner) != nil
+		if !had && p.Admin && p.Interactive() {
+			if t := s.Auth.TokenOf(id, ""); t != nil {
+				owner, had = t.Owner, true
+			}
+		}
+		if s.Auth.RevokeToken(id, owner) == nil && had {
 			Count("tok_revoked")
+			if owner != p.User {
+				s.Auth.Audit(id, owner, ClientIP(r), r.Method, r.URL.Path, 200)
+				log.Printf("token %s of %s revoked by administrator %s", id, owner, p.User)
+			}
 		}
 		OK(w, map[string]any{"ok": true})
 	})

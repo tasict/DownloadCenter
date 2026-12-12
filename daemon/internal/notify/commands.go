@@ -12,6 +12,7 @@ import (
 	"downloadcenter/internal/api"
 	"downloadcenter/internal/auth"
 	"downloadcenter/internal/core"
+	"downloadcenter/internal/i18n"
 )
 
 // Reply is the answer of a chat command.
@@ -28,23 +29,57 @@ type listCtx struct {
 }
 
 var stateNames = map[string]string{
-	core.StQueued: "等待中", core.StDownloading: "下載中", core.StMetadata: "取得檔案清單", core.StChecking: "檢查中",
-	core.StPaused: "已暫停", core.StSeeding: "做種中", core.StMoving: "搬移中", core.StDone: "已完成", core.StError: "錯誤",
+	core.StQueued: "Waiting", core.StDownloading: "Downloading", core.StMetadata: "Fetching the file list", core.StChecking: "Checking",
+	core.StPaused: "Paused", core.StSeeding: "Seeding", core.StMoving: "Moving", core.StDone: "Completed", core.StError: "Error",
 }
 
-const helpText = `可以用的指令：
-/list [下載中|已完成|錯誤] 列出任務
-/add <網址或磁力連結> 加入下載（可以多行）
-/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試
-/del <編號> 從清單移除（檔案保留）
-/speed 目前速度、/disk 剩餘空間
-/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關
-/help 這份說明`
+// helpLines are the lines of /help, each a text of its own.
+var helpLines = []string{
+	"Commands you can use:",
+	"/list [downloading|done|error] List tasks",
+	"/add <URL or magnet link> Add downloads (several lines allowed)",
+	"/pause <number|all>, /resume <number|all>, /retry <number> Pause, resume, retry",
+	"/del <number> Remove from the list (the files are kept)",
+	"/speed Current speed, /disk Free space",
+	"/limit <2M|500K|off> Download speed limit, /sched on|off Schedule on or off",
+	"/help This help",
+}
+
+func helpText(lang string) string {
+	l := make([]string, len(helpLines))
+	for i, k := range helpLines {
+		l[i] = tr(lang, k)
+	}
+	return strings.Join(l, "\n")
+}
 
 var linkLineRe = regexp.MustCompile(`(?i)(?:https?|s?ftps?|scp|thunder|flashget|qqdl)://\S+|magnet:\?\S+`)
 
-func deny(scope string) Reply {
-	return Reply{Reply: "沒有權限執行這個指令（需要 " + scope + "）。"}
+func deny(lang, scope string) Reply {
+	return Reply{Reply: tr(lang, "You do not have permission for this command (it needs {0}).", scope)}
+}
+
+// Errors of the commands, written as their texts' keys
+var (
+	errNoNumber   = errors.New("Give a task number (list them with /list first)")
+	errListGone   = errors.New("The numbers have expired; send /list again")
+	errBadNumber  = errors.New("There is no such number")
+	errTaskGone   = errors.New("This task is no longer on the list")
+	errAmbiguous  = errors.New("More than one task matches; type a few more characters")
+	errNoTask     = errors.New("Task not found")
+	errBadRate    = errors.New("Invalid speed; for example 2M, 500K or off")
+	errBadPairing = errors.New("The pairing code is wrong or has expired. Create a new one in Download Center.")
+)
+
+// errIn gives an error of the commands in lang: a key of their own, or a
+// backend message.
+func errIn(lang string, err error) string {
+	for _, k := range []error{errNoNumber, errListGone, errBadNumber, errTaskGone, errAmbiguous, errNoTask, errBadRate, errBadPairing} {
+		if err == k {
+			return tr(lang, k.Error())
+		}
+	}
+	return msgIn(lang, err.Error())
 }
 
 // commandKeys name the commands in the usage statistics (aliases together).
@@ -55,12 +90,18 @@ var commandKeys = map[string]string{
 	"/speed": "speed", "/disk": "disk", "/limit": "limit", "/sched": "sched", "/link": "link",
 }
 
-// Run executes one chat command for principal p. caller identifies the
+// Run executes one chat command for principal p in the language of its
+// account. caller identifies the
 // conversation (list numbers are kept per caller for 10 minutes).
 func (s *Service) Run(p *auth.Principal, caller, text string) Reply {
+	return s.RunIn(s.userLang(p.User), p, caller, text)
+}
+
+// RunIn executes one chat command, replying in lang.
+func (s *Service) RunIn(lang string, p *auth.Principal, caller, text string) Reply {
 	text = strings.TrimSpace(text)
 	if text == "" {
-		return Reply{Reply: helpText}
+		return Reply{Reply: helpText(lang)}
 	}
 	cmd, rest, _ := strings.Cut(text, " ")
 	if i := strings.IndexByte(cmd, '\n'); i >= 0 {
@@ -83,51 +124,51 @@ func (s *Service) Run(p *auth.Principal, caller, text string) Reply {
 	}
 	switch cmd {
 	case "/help", "/start":
-		return Reply{OK: true, Reply: helpText}
+		return Reply{OK: true, Reply: helpText(lang)}
 	case "/list":
 		if !p.Can("tasks:read") {
-			return deny("tasks:read")
+			return deny(lang, "tasks:read")
 		}
-		return s.cmdList(p, caller, rest)
+		return s.cmdList(lang, p, caller, rest)
 	case "/add":
 		if !p.Can("tasks:add") {
-			return deny("tasks:add")
+			return deny(lang, "tasks:add")
 		}
-		return s.cmdAdd(p, rest)
+		return s.cmdAdd(lang, p, rest)
 	case "/pause", "/resume", "/retry":
 		if !p.Can("tasks:control") {
-			return deny("tasks:control")
+			return deny(lang, "tasks:control")
 		}
-		return s.cmdControl(p, caller, cmd, rest)
+		return s.cmdControl(lang, p, caller, cmd, rest)
 	case "/del", "/delete", "/rm":
 		if !p.Can("tasks:remove") {
-			return deny("tasks:remove")
+			return deny(lang, "tasks:remove")
 		}
-		return s.cmdDel(p, caller, rest)
+		return s.cmdDel(lang, p, caller, rest)
 	case "/speed":
 		if !p.Can("stats:read") {
-			return deny("stats:read")
+			return deny(lang, "stats:read")
 		}
-		return s.cmdSpeed(p)
+		return s.cmdSpeed(lang, p)
 	case "/disk":
 		if !p.Can("stats:read") {
-			return deny("stats:read")
+			return deny(lang, "stats:read")
 		}
-		return s.cmdDisk(p)
+		return s.cmdDisk(lang, p)
 	case "/limit":
 		if !p.Can("settings:write") {
-			return deny("settings:write")
+			return deny(lang, "settings:write")
 		}
-		return s.cmdLimit(rest)
+		return s.cmdLimit(lang, rest)
 	case "/sched":
 		if !p.Can("settings:write") {
-			return deny("settings:write")
+			return deny(lang, "settings:write")
 		}
-		return s.cmdSched(rest)
+		return s.cmdSched(lang, rest)
 	case "/link":
-		return Reply{Reply: "這個帳號已經連結。"}
+		return Reply{Reply: tr(lang, "This account is already linked.")}
 	}
-	return Reply{Reply: "看不懂這個指令。傳送 /help 看說明。"}
+	return Reply{Reply: tr(lang, "Unknown command. Send /help to see the commands.")}
 }
 
 func (s *Service) visible(p *auth.Principal) []*core.Task {
@@ -140,22 +181,25 @@ func (s *Service) visible(p *auth.Principal) []*core.Task {
 	return out
 }
 
-func progressLine(t *core.Task) string {
+func progressLine(lang string, t *core.Task) string {
 	st := stateNames[t.State]
 	if t.UserPaused && t.State != core.StError && t.State != core.StDone {
-		st = "已暫停"
+		st = "Paused"
+	}
+	if st != "" {
+		st = tr(lang, st)
 	}
 	switch t.State {
 	case core.StDownloading:
 		line := fmt.Sprintf("%.0f%% %s", t.Progress(), SpeedH(t.DownRate))
 		if eta := t.ETA(); eta >= 0 {
-			line += "，剩 " + DurationH(eta)
+			line = tr(lang, "{0}, {1} left", line, DurationH(lang, eta))
 		}
 		return line
 	case core.StSeeding:
-		return fmt.Sprintf("做種中 ↑%s，分享率 %.2f", SpeedH(t.UpRate), t.Ratio())
+		return tr(lang, "Seeding ↑{0}, ratio {1}", SpeedH(t.UpRate), fmt.Sprintf("%.2f", t.Ratio()))
 	case core.StError:
-		return "錯誤：" + zh(t.ErrorMsg)
+		return tr(lang, "Error: {0}", msgIn(lang, t.ErrorMsg))
 	}
 	if t.State != core.StDone && t.Size > 0 {
 		return fmt.Sprintf("%s %.0f%%", st, t.Progress())
@@ -163,11 +207,11 @@ func progressLine(t *core.Task) string {
 	return st
 }
 
-func (s *Service) cmdList(p *auth.Principal, caller, filter string) Reply {
+func (s *Service) cmdList(lang string, p *auth.Principal, caller, filter string) Reply {
 	var list []*core.Task
 	for _, t := range s.visible(p) {
 		switch filter {
-		case "下載中", "downloading":
+		case "下載中", "下载中", "downloading":
 			if t.State == core.StDone || t.State == core.StError || t.State == core.StSeeding {
 				continue
 			}
@@ -175,7 +219,7 @@ func (s *Service) cmdList(p *auth.Principal, caller, filter string) Reply {
 			if t.State != core.StDone && t.State != core.StSeeding {
 				continue
 			}
-		case "錯誤", "error", "failed":
+		case "錯誤", "错误", "error", "failed":
 			if t.State != core.StError {
 				continue
 			}
@@ -183,17 +227,17 @@ func (s *Service) cmdList(p *auth.Principal, caller, filter string) Reply {
 		list = append(list, t)
 	}
 	if len(list) == 0 {
-		return Reply{OK: true, Reply: "沒有符合的任務。"}
+		return Reply{OK: true, Reply: tr(lang, "No matching tasks.")}
 	}
 	var b strings.Builder
 	ids := make([]string, 0, len(list))
 	for i, t := range list {
 		if i >= 30 {
-			fmt.Fprintf(&b, "…還有 %d 個任務\n", len(list)-30)
+			b.WriteString(tr(lang, "…and {0} more tasks", strconv.Itoa(len(list)-30)) + "\n")
 			break
 		}
 		ids = append(ids, t.Hash)
-		fmt.Fprintf(&b, "%d. %s — %s\n", i+1, t.Name, progressLine(t))
+		fmt.Fprintf(&b, "%d. %s — %s\n", i+1, t.Name, progressLine(lang, t))
 	}
 	s.mu.Lock()
 	s.lists[caller] = listCtx{ids: ids, expires: s.now().Add(10 * time.Minute)}
@@ -205,21 +249,21 @@ func (s *Service) cmdList(p *auth.Principal, caller, filter string) Reply {
 func (s *Service) resolve(p *auth.Principal, caller, arg string) (*core.Task, error) {
 	arg = strings.TrimSpace(arg)
 	if arg == "" {
-		return nil, errors.New("請指定任務編號（先用 /list 列出）")
+		return nil, errNoNumber
 	}
 	if n, err := strconv.Atoi(arg); err == nil && len(arg) < 4 {
 		s.mu.Lock()
 		ctx, ok := s.lists[caller]
 		s.mu.Unlock()
 		if !ok || s.now().After(ctx.expires) {
-			return nil, errors.New("編號已過期，請重新 /list")
+			return nil, errListGone
 		}
 		if n < 1 || n > len(ctx.ids) {
-			return nil, errors.New("沒有這個編號")
+			return nil, errBadNumber
 		}
 		t := s.m.Live(ctx.ids[n-1])
 		if t == nil || !p.SeesOwner(t.Owner) {
-			return nil, errors.New("這個任務已不在清單中")
+			return nil, errTaskGone
 		}
 		return t, nil
 	}
@@ -229,7 +273,7 @@ func (s *Service) resolve(p *auth.Principal, caller, arg string) (*core.Task, er
 		for _, t := range s.visible(p) {
 			if strings.HasPrefix(t.Hash, arg) {
 				if found != nil {
-					return nil, errors.New("符合的任務不只一個，請多打幾個字")
+					return nil, errAmbiguous
 				}
 				found = t
 			}
@@ -238,7 +282,7 @@ func (s *Service) resolve(p *auth.Principal, caller, arg string) (*core.Task, er
 			return found, nil
 		}
 	}
-	return nil, errors.New("找不到這個任務")
+	return nil, errNoTask
 }
 
 func taskRef(t *core.Task) map[string]any {
@@ -252,10 +296,10 @@ func short(id string) string {
 	return id
 }
 
-func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
+func (s *Service) cmdAdd(lang string, p *auth.Principal, text string) Reply {
 	links := linkLineRe.FindAllString(text, 50)
 	if len(links) == 0 {
-		return Reply{Reply: "沒有找到網址或磁力連結。用法：/add <網址>"}
+		return Reply{Reply: tr(lang, "No URL or magnet link found. Usage: /add <URL>")}
 	}
 	o := core.AddOptions{Owner: p.User, Admin: p.Admin, AllTasks: p.SeesAll(), Guard: !p.Interactive(), AutoRemove: "default", Caller: "Chat"}
 	if p.Via == "token" && p.Token != nil {
@@ -265,7 +309,7 @@ func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
 		o.TempDir = p.Folders[0]
 		// The default destination must be on the list too
 		if s.folders == nil || !s.folders(p, &o) {
-			return Reply{Reply: "這個權杖不允許下載到預設資料夾"}
+			return Reply{Reply: tr(lang, "This token may not download to the default folder")}
 		}
 	}
 	var lines []string
@@ -277,18 +321,18 @@ func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
 		l = core.UnwrapLink(l)
 		if strings.HasPrefix(strings.ToLower(l), "magnet:") {
 			if !p.SourceAllowed("magnet") {
-				lines = append(lines, "不允許加入磁力連結")
+				lines = append(lines, tr(lang, "Magnet links are not allowed"))
 				continue
 			}
 			res, err = s.m.AddMagnet(l, o)
 		} else {
 			if !p.SourceAllowed("url") {
-				lines = append(lines, "不允許加入網址")
+				lines = append(lines, tr(lang, "URLs are not allowed"))
 				continue
 			}
 			if b := s.m.FetchTorrentLink(l, o.Proxy, p.Admin && !o.Guard); b != nil {
 				if !p.SourceAllowed("torrent") {
-					lines = append(lines, "不允許加入 .torrent 檔")
+					lines = append(lines, tr(lang, ".torrent files are not allowed"))
 					continue
 				}
 				res, err = s.m.AddTorrent(b, o)
@@ -302,14 +346,14 @@ func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
 			if res != nil && res.Name != "" {
 				name = res.Name
 			}
-			lines = append(lines, "已在清單中："+name)
+			lines = append(lines, tr(lang, "Already on the list: {0}", name))
 		case err != nil:
-			lines = append(lines, "無法加入："+addError(err))
+			lines = append(lines, tr(lang, "Could not add: {0}", addError(lang, err)))
 		case res.Merged:
-			lines = append(lines, "已併入既有任務："+res.Name)
+			lines = append(lines, tr(lang, "Merged into an existing task: {0}", res.Name))
 			last = res
 		default:
-			lines = append(lines, "已加入："+firstNonEmpty(res.Name, l)+"（"+s.queuePos(res.ID)+"）")
+			lines = append(lines, tr(lang, "Added: {0} ({1})", firstNonEmpty(res.Name, l), s.queuePos(lang, res.ID)))
 			last = res
 		}
 	}
@@ -317,7 +361,7 @@ func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
 	if last != nil {
 		if t := s.m.Live(last.ID); t != nil {
 			r.Task = taskRef(t)
-			r.Buttons = []Button{{"暫停", "/pause " + short(t.Hash)}}
+			r.Buttons = []Button{{tr(lang, "Pause"), "/pause " + short(t.Hash)}}
 		} else {
 			r.Task = map[string]any{"id": last.ID, "name": last.Name}
 		}
@@ -325,29 +369,29 @@ func (s *Service) cmdAdd(p *auth.Principal, text string) Reply {
 	return r
 }
 
-func addError(err error) string {
+func addError(lang string, err error) string {
 	switch {
 	case errors.Is(err, core.ErrBadURL):
-		return "不支援這種網址"
+		return tr(lang, "This kind of URL is not supported")
 	case errors.Is(err, core.ErrBadMagnet):
-		return "磁力連結格式不正確"
+		return tr(lang, "The magnet link is not valid")
 	case errors.Is(err, core.ErrFolder):
-		return "不能使用這個資料夾"
+		return tr(lang, "This folder cannot be used")
 	case errors.Is(err, core.ErrBadTorrent):
-		return "種子檔格式不正確"
+		return tr(lang, "The torrent file is not valid")
 	case errors.Is(err, core.ErrNoURL):
-		return "這台 NAS 無法下載這種網址（下載元件 dc-dl 無法使用）"
+		return tr(lang, "This NAS cannot download this kind of URL (the download component dc-dl is not available)")
 	case errors.Is(err, core.ErrNoBT):
-		return "這台 NAS 無法下載種子（缺少 BT 引擎）"
+		return tr(lang, "This NAS cannot download torrents (it has no torrent engine)")
 	}
-	return zh(err.Error())
+	return msgIn(lang, err.Error())
 }
 
-// queuePos describes where a new task waits ("等待中，第 2 位").
-func (s *Service) queuePos(id string) string {
+// queuePos describes where a new task waits ("Waiting, #2").
+func (s *Service) queuePos(lang, id string) string {
 	t := s.m.Live(id)
 	if t == nil {
-		return "等待中"
+		return tr(lang, "Waiting")
 	}
 	n := 0
 	for _, o := range s.m.List() {
@@ -359,13 +403,14 @@ func (s *Service) queuePos(id string) string {
 		}
 	}
 	if t.UserPaused {
-		return "已暫停"
+		return tr(lang, "Paused")
 	}
-	return fmt.Sprintf("等待中，第 %d 位", n)
+	return tr(lang, "Waiting, #{0}", strconv.Itoa(n))
 }
 
-func (s *Service) cmdControl(p *auth.Principal, caller, cmd, arg string) Reply {
-	verb := map[string]string{"/pause": "已暫停", "/resume": "已繼續", "/retry": "已重試"}[cmd]
+func (s *Service) cmdControl(lang string, p *auth.Principal, caller, cmd, arg string) Reply {
+	done := map[string]string{"/pause": "Paused: {0}", "/resume": "Resumed: {0}", "/retry": "Retried: {0}"}[cmd]
+	count := map[string]string{"/pause": "Paused {0} tasks", "/resume": "Resumed {0} tasks"}[cmd]
 	do := func(t *core.Task) error {
 		switch cmd {
 		case "/pause":
@@ -377,7 +422,7 @@ func (s *Service) cmdControl(p *auth.Principal, caller, cmd, arg string) Reply {
 	}
 	if strings.EqualFold(strings.TrimSpace(arg), "all") {
 		if cmd == "/retry" {
-			return Reply{Reply: "/retry 要指定一個任務編號。"}
+			return Reply{Reply: tr(lang, "/retry needs one task number.")}
 		}
 		n := 0
 		for _, t := range s.visible(p) {
@@ -391,33 +436,33 @@ func (s *Service) cmdControl(p *auth.Principal, caller, cmd, arg string) Reply {
 				n++
 			}
 		}
-		return Reply{OK: true, Reply: fmt.Sprintf("%s %d 個任務", verb, n)}
+		return Reply{OK: true, Reply: tr(lang, count, strconv.Itoa(n))}
 	}
 	t, err := s.resolve(p, caller, arg)
 	if err != nil {
-		return Reply{Reply: zh(err.Error())}
+		return Reply{Reply: errIn(lang, err)}
 	}
 	if err := do(t); err != nil {
-		return Reply{Reply: "失敗：" + zh(api.ErrorText(err))}
+		return Reply{Reply: tr(lang, "Failed: {0}", msgIn(lang, api.ErrorText(err)))}
 	}
-	r := Reply{OK: true, Reply: verb + "：" + t.Name, Task: taskRef(t)}
+	r := Reply{OK: true, Reply: tr(lang, done, t.Name), Task: taskRef(t)}
 	if cmd == "/pause" {
-		r.Buttons = []Button{{"繼續", "/resume " + short(t.Hash)}}
+		r.Buttons = []Button{{tr(lang, "Resume"), "/resume " + short(t.Hash)}}
 	} else {
-		r.Buttons = []Button{{"暫停", "/pause " + short(t.Hash)}}
+		r.Buttons = []Button{{tr(lang, "Pause"), "/pause " + short(t.Hash)}}
 	}
 	return r
 }
 
-func (s *Service) cmdDel(p *auth.Principal, caller, arg string) Reply {
+func (s *Service) cmdDel(lang string, p *auth.Principal, caller, arg string) Reply {
 	fields := strings.Fields(arg)
 	if len(fields) == 0 {
-		return Reply{Reply: "用法：/del <編號>"}
+		return Reply{Reply: tr(lang, "Usage: /del <number>")}
 	}
 	confirm := len(fields) > 1 && strings.EqualFold(fields[1], "confirm")
 	t, err := s.resolve(p, caller, fields[0])
 	if err != nil {
-		return Reply{Reply: zh(err.Error())}
+		return Reply{Reply: errIn(lang, err)}
 	}
 	key := caller + ":" + t.Hash
 	if !confirm {
@@ -425,19 +470,19 @@ func (s *Service) cmdDel(p *auth.Principal, caller, arg string) Reply {
 		s.confirm[key] = t.Hash
 		s.mu.Unlock()
 		cmd := "/del " + fields[0] + " confirm"
-		return Reply{OK: true, Reply: "要從清單移除「" + t.Name + "」嗎？檔案會保留。確認請傳送 " + cmd, Task: taskRef(t),
-			Buttons: []Button{{"確認移除", "/del " + short(t.Hash) + " confirm"}}}
+		return Reply{OK: true, Reply: tr(lang, "Remove “{0}” from the list? The files are kept. To confirm, send {1}", t.Name, cmd), Task: taskRef(t),
+			Buttons: []Button{{tr(lang, "Confirm removal"), "/del " + short(t.Hash) + " confirm"}}}
 	}
 	if err := s.m.Remove(t.Hash, false, false); err != nil {
-		return Reply{Reply: "失敗：" + zh(api.ErrorText(err))}
+		return Reply{Reply: tr(lang, "Failed: {0}", msgIn(lang, api.ErrorText(err)))}
 	}
 	s.mu.Lock()
 	delete(s.confirm, key)
 	s.mu.Unlock()
-	return Reply{OK: true, Reply: "已從清單移除：" + t.Name + "（檔案保留）"}
+	return Reply{OK: true, Reply: tr(lang, "Removed from the list: {0} (the files are kept)", t.Name)}
 }
 
-func (s *Service) cmdSpeed(p *auth.Principal) Reply {
+func (s *Service) cmdSpeed(lang string, p *auth.Principal) Reply {
 	var down, up int64
 	active := 0
 	for _, t := range s.visible(p) {
@@ -448,14 +493,15 @@ func (s *Service) cmdSpeed(p *auth.Principal) Reply {
 		}
 	}
 	mode, next, nextMode := s.m.ScheduleState()
-	line := fmt.Sprintf("↓ %s  ↑ %s，%d 個下載中\n排程：%s", SpeedH(down), SpeedH(up), active, modeNames[mode])
+	sched := tr(lang, "Schedule: {0}", modeName(lang, mode))
 	if !next.IsZero() {
-		line += fmt.Sprintf("，%s 起%s", next.Format("01/02 15:04"), modeNames[nextMode])
+		sched = tr(lang, "Schedule: {0}, {1} from {2}", modeName(lang, mode), modeName(lang, nextMode), next.Format("01/02 15:04"))
 	}
+	line := tr(lang, "↓ {0}  ↑ {1}, {2} downloading", SpeedH(down), SpeedH(up), strconv.Itoa(active)) + "\n" + sched
 	return Reply{OK: true, Reply: line}
 }
 
-func (s *Service) cmdDisk(p *auth.Principal) Reply {
+func (s *Service) cmdDisk(lang string, p *auth.Principal) Reply {
 	st := s.m.Settings()
 	var dirs []string
 	if p.Admin {
@@ -472,10 +518,10 @@ func (s *Service) cmdDisk(p *auth.Principal) Reply {
 		if free < 0 {
 			continue
 		}
-		lines = append(lines, s.m.DisplayPath(p.User, d)+"：剩 "+SizeH(free))
+		lines = append(lines, tr(lang, "{0}: {1} free", s.m.DisplayPath(p.User, d), SizeH(free)))
 	}
 	if len(lines) == 0 {
-		return Reply{Reply: "無法取得剩餘空間。"}
+		return Reply{Reply: tr(lang, "Could not get the free space.")}
 	}
 	return Reply{OK: true, Reply: strings.Join(lines, "\n")}
 }
@@ -498,28 +544,28 @@ func ParseRate(s string) (int, error) {
 	}
 	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
 	if err != nil || f <= 0 {
-		return 0, errors.New("速度格式不正確，例如 2M、500K 或 off")
+		return 0, errBadRate
 	}
 	return int(f*mult + 0.5), nil
 }
 
-func (s *Service) cmdLimit(arg string) Reply {
+func (s *Service) cmdLimit(lang, arg string) Reply {
 	kb, err := ParseRate(arg)
 	if err != nil {
-		return Reply{Reply: zh(err.Error())}
+		return Reply{Reply: errIn(lang, err)}
 	}
 	st := s.m.Settings()
 	st.HTTP.MaxDown, st.FTP.MaxDown, st.BT.MaxDown = kb, kb, kb
 	if err := s.m.SaveSettings(st); err != nil {
-		return Reply{Reply: "失敗：" + zh(api.ErrorText(err))}
+		return Reply{Reply: tr(lang, "Failed: {0}", msgIn(lang, api.ErrorText(err)))}
 	}
 	if kb == 0 {
-		return Reply{OK: true, Reply: "已取消下載速度上限"}
+		return Reply{OK: true, Reply: tr(lang, "Download speed limit removed")}
 	}
-	return Reply{OK: true, Reply: "下載速度上限（網址、FTP、種子各自）：" + SpeedH(int64(kb)*1024)}
+	return Reply{OK: true, Reply: tr(lang, "Download speed limit (for URLs, FTP and torrents each): {0}", SpeedH(int64(kb)*1024))}
 }
 
-func (s *Service) cmdSched(arg string) Reply {
+func (s *Service) cmdSched(lang, arg string) Reply {
 	st := s.m.Settings()
 	switch strings.ToLower(strings.TrimSpace(arg)) {
 	case "on", "開":
@@ -527,19 +573,30 @@ func (s *Service) cmdSched(arg string) Reply {
 	case "off", "關":
 		st.Schedule.Enabled = false
 	default:
-		state := "關閉"
 		if st.Schedule.Enabled {
-			state = "開啟"
+			return Reply{OK: true, Reply: tr(lang, "The schedule is on. Usage: /sched on|off")}
 		}
-		return Reply{OK: true, Reply: "排程目前" + state + "。用法：/sched on|off"}
+		return Reply{OK: true, Reply: tr(lang, "The schedule is off. Usage: /sched on|off")}
 	}
 	if err := s.m.SaveSettings(st); err != nil {
-		return Reply{Reply: "失敗：" + zh(api.ErrorText(err))}
+		return Reply{Reply: tr(lang, "Failed: {0}", msgIn(lang, api.ErrorText(err)))}
 	}
 	if st.Schedule.Enabled {
-		return Reply{OK: true, Reply: "已開啟排程"}
+		return Reply{OK: true, Reply: tr(lang, "Schedule turned on")}
 	}
-	return Reply{OK: true, Reply: "已關閉排程，一律全速"}
+	return Reply{OK: true, Reply: tr(lang, "Schedule turned off; always full speed")}
+}
+
+// commandLang is the language of a reply to POST /commands: the locale
+// the request names, else its X-DC-Lang, else the account's.
+func (s *Service) commandLang(locale, header, user string) string {
+	if l := i18n.Code(locale); l != "" {
+		return l
+	}
+	if strings.TrimSpace(header) != "" {
+		return i18n.Norm(header)
+	}
+	return s.userLang(user)
 }
 
 func callerKey(p *auth.Principal) string {
@@ -563,7 +620,7 @@ func (s *Service) commandRoutes(srv *api.Server) {
 			api.Error(w, 400, "bad_request", "text is required")
 			return
 		}
-		api.OK(w, s.Run(p, callerKey(p), b.Text))
+		api.OK(w, s.RunIn(s.commandLang(b.Locale, r.Header.Get("X-DC-Lang"), p.User), p, callerKey(p), b.Text))
 	})
 }
 

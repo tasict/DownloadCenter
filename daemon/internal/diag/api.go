@@ -27,9 +27,10 @@ type handlers struct {
 }
 
 // person: the route already wants an administrator's session; a request
-// sent by the page's tools for an AI agent is refused as well.
+// sent by the page's tools for an AI agent, or from an add window that a
+// link opened, is refused as well.
 func person(w http.ResponseWriter, p *auth.Principal) bool {
-	if p == nil || !p.Admin || p.Via != "session" || p.Agent {
+	if p == nil || !p.Admin || !p.Interactive() {
 		api.Error(w, 403, "session_required", "This endpoint is available to the web UI only")
 		return false
 	}

@@ -254,6 +254,9 @@ func serve(args []string) {
 	if err != nil {
 		log.Fatalf("database: %v", err)
 	}
+	// Before the settings load (a save drops the field): did the version
+	// this one replaces serve Download Station's apps?
+	tookOver := v4TakeoverWasOn(db)
 	m := core.New(db, data)
 	// A development instance shares the NAS with the installed package: it
 	// never sweeps the NAS's shared folders
@@ -267,8 +270,9 @@ func serve(args []string) {
 	removeAria2(*root, data)
 	// /downloadstation goes back to the firmware (never from a development
 	// instance: the link belongs to the installed package)
+	removedLink := false
 	if *devUser == "" {
-		dropV4Takeover(*root)
+		removedLink = dropV4Takeover(*root)
 	}
 	ue := dl.New(filepath.Join(*root, "bin", "dc-dl"), data)
 	ue.Logf = m.Log
@@ -293,6 +297,11 @@ func serve(args []string) {
 	api.SetOfficialCheck(func() (bool, bool) { return qts.QPKGInstalled("DownloadStation") })
 	srv.DevUser = *devUser
 	srv.Public = public
+	// Administrators are told once that Download Station's apps no longer
+	// connect, when this NAS served them before
+	if noteV4Removal(db, tookOver || removedLink) {
+		srv.Extra["v4_removed"] = true
+	}
 	if *devUser != "" {
 		log.Printf("WARNING: development mode, loopback requests act as %s", *devUser)
 	}

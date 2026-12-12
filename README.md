@@ -18,6 +18,7 @@ Download Center is not affiliated with, endorsed by or supported by QNAP Systems
 - **Notifications and integration.** Telegram, LINE, Discord, Slack, ntfy, Gotify, Bark, QTS notifications and signed webhooks; a REST API with personal access tokens and an event stream ([docs/INTEGRATION.md](docs/INTEGRATION.md)).
 - **AI agents.** Claude Code, Codex, Gemini CLI and other agents that read skill files can add and manage downloads for you, with a token of their own and a skill file served by your NAS. In a browser with WebMCP, the agent in the browser can use the open Download Center page directly, as you, and asks before deleting anything ([docs/AI-AGENT.md](docs/AI-AGENT.md)).
 - **Import from Download Station.** Settings, unfinished tasks, history and site accounts. The import only reads the official data and can be run again.
+- **Add from anywhere.** A bookmarklet sends the selected text, the magnet links on a page or the page itself to Download Center's add window, and your browser can open magnet links there. Filter the task list by name; notifications and chat replies come in your language.
 - **Runs anywhere you open it.** Inside the QTS desktop, in its own browser tab, or on a phone; light and dark themes; 14 languages.
 - **Deskpane widgets.** With Deskpane installed, a download queue widget shows the speed, what is in progress and anything that needs a look, and an Add download widget takes links and `.torrent` files dropped on it, on the desktop and on the phone home screen.
 
@@ -33,6 +34,15 @@ Download Center is not affiliated with, endorsed by or supported by QNAP Systems
 3. Open Download Center from the QTS desktop or at `https://<your NAS>/DownloadCenter/`.
 
 QTS administrators can use Download Center right away and are its administrators. Allow other accounts in QTS: **Control Panel → Privilege → Users → Edit Application Privilege → Download Center**. **Settings → Users** lists who has access. On first start Download Center grants the accounts that could use the official Download Station.
+
+### Coming from Download Station
+
+Download Station has reached the end of its life. Download Center installs next to it under its own name, and **Settings → Import from official version** brings over its settings, unfinished tasks, history and site accounts without changing them. Since 1.5.0, Download Center no longer answers Download Station's apps: Qget, Qfile's downloads and browser extensions made for Download Station cannot add downloads to it. Instead:
+
+- Open `https://<your NAS>/DownloadCenter/` in any browser, also on a phone; it works without the QTS desktop.
+- In **Settings → Access tokens → Add from other apps**, drag the "Add to Download Center" bookmarklet to your bookmarks bar, or let your browser open magnet links with Download Center (over HTTPS).
+- Add a Telegram or LINE bot in **Settings → Notifications & integrations** and send it links.
+- Scripts and other programs can use the REST API with an access token ([docs/INTEGRATION.md](docs/INTEGRATION.md)).
 
 ## Build
 

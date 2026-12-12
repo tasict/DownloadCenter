@@ -359,6 +359,9 @@ func callerOf(p *auth.Principal, r *http.Request) string {
 	if p.Agent {
 		return "AI agent"
 	}
+	if p.Link {
+		return "Link"
+	}
 	if r != nil && r.Header.Get("X-DC-Via") == "widget" {
 		return "Deskpane"
 	}
@@ -735,7 +738,7 @@ func (s *Server) taskRoutes() {
 			return
 		}
 		j := s.taskJSON(p, t, true)
-		if p.Admin && p.Via == "session" && !p.Agent {
+		if p.Admin && p.Interactive() {
 			j.DiagCode = s.M.DiagCode(t.Hash)
 		}
 		j.QueueRank = s.M.QueueRanks()[t.Hash]

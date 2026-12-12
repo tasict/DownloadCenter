@@ -29,8 +29,9 @@
 			x.setRequestHeader('Accept', 'application/json');
 			if(method !== 'GET') x.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 			x.setRequestHeader('X-DC-Lang', DC.lang || 'ENG');
-			/* Requests made for an AI agent through WebMCP say so (the only value the page sends) */
-			if(opts.via === 'webmcp') x.setRequestHeader('X-DC-Via', 'webmcp');
+			/* Requests made for an AI agent through WebMCP, and those of an add window a link opened, say so (the server then
+			   treats them as a program's) */
+			if(opts.via === 'webmcp' || opts.via === 'link') x.setRequestHeader('X-DC-Via', opts.via);
 			x.timeout = opts.timeout || 120000;
 			x.onreadystatechange = function(){
 				if(x.readyState !== 4) return;
@@ -60,6 +61,18 @@
 		patch:function(path, body, opts){ return request('PATCH', path, body, opts); },
 		del:function(path, q, opts){ return request('DELETE', path + qs(q), null, opts); },
 		upload:function(path, form, opts){ return request('POST', path, form, opts); },
+		/* The same calls, each sent with X-DC-Via: via */
+		as:function(via){
+			function o(opts){ var r = {}, k; for(k in opts || {}) if(opts.hasOwnProperty(k)) r[k] = opts[k]; r.via = via; return r; }
+			return {
+				get:function(path, q, opts){ return request('GET', path + qs(q), null, o(opts)); },
+				post:function(path, body, opts){ return request('POST', path, body === undefined ? {} : body, o(opts)); },
+				put:function(path, body, opts){ return request('PUT', path, body, o(opts)); },
+				patch:function(path, body, opts){ return request('PATCH', path, body, o(opts)); },
+				del:function(path, q, opts){ return request('DELETE', path + qs(q), null, o(opts)); },
+				upload:function(path, form, opts){ return request('POST', path, form, o(opts)); }
+			};
+		},
 		url:function(path, q){ return BASE + path + qs(q); },
 		/* Text body (preview of text files). */
 		text:function(path, limit){

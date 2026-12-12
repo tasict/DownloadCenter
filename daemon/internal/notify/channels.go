@@ -14,6 +14,7 @@ import (
 
 	"downloadcenter/internal/api"
 	"downloadcenter/internal/auth"
+	"downloadcenter/internal/i18n"
 )
 
 // Channel is a notification channel.
@@ -35,7 +36,10 @@ type Channel struct {
 	Linked     int               `json:"linked"`
 	CreatedAt  int64             `json:"created_at"`
 	InboundURL string            `json:"inbound_url,omitempty"`
-	State      map[string]any    `json:"-"`
+	// Lang is the language of the channel's notifications and chat replies
+	// ("" = its account's); stored in the config column as "lang"
+	Lang  string         `json:"lang"`
+	State map[string]any `json:"-"`
 }
 
 const chanCols = `id, owner, service, name, config, events, operate, scope, quiet, digest, template, enabled, fail_count, state, created_at`
@@ -70,6 +74,8 @@ func (s *Service) loadChannels(where string, args ...any) []*Channel {
 		if c.Config == nil {
 			c.Config = map[string]string{}
 		}
+		c.Lang = c.Config["lang"]
+		delete(c.Config, "lang")
 		if c.State == nil {
 			c.State = map[string]any{}
 		}
@@ -90,7 +96,15 @@ func (s *Service) channel(id string) *Channel {
 }
 
 func (s *Service) saveChannel(c *Channel) error {
-	cfg, _ := json.Marshal(c.Config)
+	stored := c.Config
+	if c.Lang != "" {
+		stored = make(map[string]string, len(c.Config)+1)
+		for k, v := range c.Config {
+			stored[k] = v
+		}
+		stored["lang"] = c.Lang
+	}
+	cfg, _ := json.Marshal(stored)
 	ev, _ := json.Marshal(c.Events)
 	st, _ := json.Marshal(c.State)
 	_, err := s.db.X(`INSERT INTO channels (`+chanCols+`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -139,6 +153,7 @@ type channelInput struct {
 	Template *string           `json:"template"`
 	Enabled  *bool             `json:"enabled"`
 	URL      *string           `json:"url"` // webhook alias
+	Lang     *string           `json:"lang"`
 	extra    map[string]string // secrets to store
 }
 
@@ -153,6 +168,13 @@ func randomSecret() string {
 func (s *Service) apply(c *Channel, in *channelInput, p *auth.Principal, isNew bool) (map[string]string, error) {
 	if in.Name != nil {
 		c.Name = strings.TrimSpace(*in.Name)
+	}
+	if in.Lang != nil {
+		l := strings.ToUpper(strings.TrimSpace(*in.Lang))
+		if l != "" && !i18n.Supported(l) {
+			return nil, errors.New("This language is not supported")
+		}
+		c.Lang = l
 	}
 	fields := s.fields(c.Service)
 	if fields == nil && serviceDef(c.Service) == nil {
@@ -529,7 +551,7 @@ func (s *Service) Link(channelID, chatUser, code string) (string, error) {
 		if drop {
 			s.db.X(`DELETE FROM pair_codes WHERE channel_id = ?`, channelID)
 		}
-		return "", errors.New("配對碼不正確或已過期。請在 Download Center 重新產生。")
+		return "", errBadPairing
 	}
 	s.db.X(`DELETE FROM pair_codes WHERE code = ?`, code)
 	_, err = s.db.X(`INSERT INTO chat_links (channel_id, chat_user, qts_user, scopes, created_at) VALUES (?,?,?,?,?)
@@ -573,6 +595,26 @@ func (s *Service) links(channelID string) []linkRow {
 		rows.Scan(&l.ChatUser, &l.QTSUser, &sc, &l.CreatedAt)
 		json.Unmarshal([]byte(sc), &l.Scopes)
 		out = append(out, l)
+	}
+	return out
+}
+
+// chatLinkRow is a linked chat account with the channel it is linked on.
+type chatLinkRow struct {
+	linkRow
+	ChannelID   string `json:"channel_id"`
+	ChannelName string `json:"channel_name"`
+	Service     string `json:"service"`
+	Owner       string `json:"owner"`
+}
+
+// allLinks lists the chat accounts linked on every channel.
+func (s *Service) allLinks() []chatLinkRow {
+	out := []chatLinkRow{}
+	for _, c := range s.loadChannels(`1 = 1`) {
+		for _, l := range s.links(c.ID) {
+			out = append(out, chatLinkRow{linkRow: l, ChannelID: c.ID, ChannelName: c.Name, Service: c.Service, Owner: c.Owner})
+		}
 	}
 	return out
 }
@@ -680,6 +722,15 @@ func (s *Service) channelRoutes(srv *api.Server) {
 			return
 		}
 		api.OK(w, map[string]any{"links": s.links(c.ID)})
+	})
+	// Every chat account linked on any channel, for an administrator's own
+	// session (they unlink with the route below)
+	srv.Route("GET /chat-links", "", api.AdminOnly|api.Session, func(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
+		if !p.Interactive() {
+			api.Error(w, 403, "session_required", "This endpoint is available to the web UI only")
+			return
+		}
+		api.OK(w, map[string]any{"links": s.allLinks()})
 	})
 	srv.Route("DELETE /channels/{id}/links/{chat_user}", "notify:manage", 0, func(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
 		c := s.ownChannel(w, p, r.PathValue("id"), "")

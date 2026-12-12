@@ -267,7 +267,9 @@
 	function httpsAddress(port){
 		port = String(port || '');
 		if(!/^[0-9]{1,5}$/.test(port) || +port < 1 || +port > 65535) port = '443';
-		return 'https://' + location.hostname + (port === '443' ? '' : ':' + port) + location.pathname;
+		/* An add window a link asked for (#add/…, already taken out of this address) comes along */
+		var l = DC.S && DC.S.addLink, hash = l && l.text ? '#add/' + encodeURIComponent(l.text) : '';
+		return 'https://' + location.hostname + (port === '443' ? '' : ':' + port) + location.pathname + hash;
 	}
 	/* Plain http (not localhost): warn and offer the https address QTS publishes. */
 	function httpWarning(el){

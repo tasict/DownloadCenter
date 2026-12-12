@@ -13,7 +13,8 @@
 // Only the backend's own messages (backend-keys.json) are looked up: the
 // UI strings in the same dictionaries are for the browser, and their short
 // templates could match unrelated messages. The texts of the Deskpane widget
-// (widget-keys.json) are built from their keys with F and never matched as
+// (widget-keys.json) and of the notifications and chat replies
+// (notify-keys.json) are built from their keys with F and never matched as
 // templates, for the same reason.
 package i18n
 
@@ -28,7 +29,7 @@ import (
 	"unicode"
 )
 
-//go:embed lang/*.json backend-keys.json widget-keys.json
+//go:embed lang/*.json backend-keys.json widget-keys.json notify-keys.json
 var files embed.FS
 
 // Source is the language the messages are written in.
@@ -211,6 +212,40 @@ func Norm(lang string) string {
 	return lang
 }
 
+// Supported reports a language code with a dictionary, or English.
+func Supported(code string) bool {
+	if code == Source {
+		return true
+	}
+	for _, c := range code {
+		if c < 'A' || c > 'Z' {
+			return false
+		}
+	}
+	return code != "" && known(code)
+}
+
+// Code turns a BCP 47 language tag ("zh-TW", "en", "ja-JP") or a language
+// code of QTS ("TCH") into a supported language code: English for a
+// language without a dictionary, "" when tag names no language.
+func Code(tag string) string {
+	tag = strings.TrimSpace(tag)
+	up := strings.ToUpper(tag)
+	if Supported(up) {
+		return up
+	}
+	if a, ok := aliases[up]; ok {
+		return a
+	}
+	if c := FromTag(tag); c != "" {
+		return Norm(c)
+	}
+	if l := strings.ToLower(tag); l == "en" || strings.HasPrefix(l, "en-") {
+		return Source
+	}
+	return ""
+}
+
 // T translates a message. Variable parts of a template are translated too
 // when they are messages themselves (e.g. an error inside "Error: {0}").
 func T(lang, msg string) string {
@@ -241,7 +276,8 @@ func T(lang, msg string) string {
 }
 
 // F translates a message given by its key, a template with {0}, {1}...
-// for the parts that vary (backend-keys.json, widget-keys.json), and fills
+// for the parts that vary (backend-keys.json, widget-keys.json,
+// notify-keys.json), and fills
 // in args. Without a translation the English key is filled in.
 func F(lang, key string, args ...string) string {
 	out := key
