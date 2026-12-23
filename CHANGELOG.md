@@ -2,6 +2,16 @@
 
 Each release has a section here; `tools/release.sh` refuses to release a version without one, and the section becomes the GitHub release notes. Versions follow semantic versioning; a version with a suffix such as `1.1.0-beta.1` is published as a pre-release.
 
+## 1.5.1
+
+A security update for every version up to 1.5.0. Please install it soon.
+
+- A specially made magnet link could make Download Center delete folders on the NAS that have nothing to do with a download. Opening or pasting such a link was enough, and so was any account or access token that may add magnet links. Download Center now only accepts magnet links with a valid info hash, and passes the torrent engine a link it has written itself from what it checked.
+- A specially made link or torrent could tie one account's task to a torrent that belongs to another account. A torrent now belongs to one task only.
+- Importing from Download Station only reads the official package's own data on a volume. A folder of the same name in a shared folder is no longer taken for it, and task entries with an invalid id are left out.
+- A damaged torrent file could stop a request with an internal error; it is now refused as invalid.
+- Asking for the file list of a magnet link that is already downloading, but has no file list yet, no longer interrupts that download.
+
 ## 1.5.0
 
 - Download Station has reached the end of its life, and Download Center no longer offers the Download Station compatible connection (`/downloadstation/V4/`). Qget, Qfile and browser extensions that connected to Download Center through it can no longer add or manage downloads. Use the Download Center page instead (it works on phones too), or for programs and scripts the REST API with an access token (Settings › Access tokens).
