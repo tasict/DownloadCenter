@@ -448,6 +448,9 @@ func (m *Manager) AddMagnet(link string, o AddOptions) (*AddResult, error) {
 	pub := m.autoPublic()
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if ex := m.sourceInUse(mg.InfoHash, mg.InfoHash); ex != nil {
+		return refuseInUse(ex, o)
+	}
 	if ex, ok := m.live[mg.InfoHash]; ok {
 		if ex.Owner != o.Owner && !o.AllTasks {
 			return nil, ErrOtherOwner
@@ -507,6 +510,9 @@ func (m *Manager) addTorrentBytes(b []byte, magnet string, o AddOptions) (*AddRe
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if ex := m.sourceInUse(meta.InfoHash, meta.InfoHash); ex != nil {
+		return refuseInUse(ex, o)
+	}
 	if ex, ok := m.live[meta.InfoHash]; ok {
 		if ex.Owner != o.Owner && !o.AllTasks {
 			return nil, ErrOtherOwner
@@ -853,7 +859,9 @@ var (
 	probes  = map[string]*probe{}
 )
 
-func (m *Manager) probeDir(hash string) string { return filepath.Join(m.DataDir, "probe", hash) }
+func (m *Manager) probeDir(hash string) string {
+	return idPath(filepath.Join(m.DataDir, "probe"), hash, "")
+}
 
 func (m *Manager) probeTorrent(hash string) []byte {
 	probeMu.Lock()
@@ -883,6 +891,18 @@ func (m *Manager) ProbeMagnet(link, owner string, all, guard bool) (*torrent.Met
 			meta, _ := torrent.Parse(b)
 			return meta, mg.InfoHash, nil
 		}
+		// The task still fetches it itself: a probe would share its torrent
+		// in the engine, and take it away when it ends
+		return nil, mg.InfoHash, nil
+	}
+	m.mu.Lock()
+	used := m.sourceInUse(mg.InfoHash, mg.InfoHash)
+	m.mu.Unlock()
+	if used != nil {
+		if !all && used.Owner != owner {
+			return nil, mg.InfoHash, ErrOtherOwner
+		}
+		return nil, mg.InfoHash, ErrDuplicate
 	}
 	probeMu.Lock()
 	defer probeMu.Unlock()

@@ -133,7 +133,21 @@ func (m *Manager) DB() *store.DB { return m.db }
 func (m *Manager) TorrentDir() string { return filepath.Join(m.DataDir, "torrents") }
 
 func (m *Manager) torrentPath(hash string) string {
-	return filepath.Join(m.TorrentDir(), hash+".torrent")
+	return idPath(m.TorrentDir(), hash, ".torrent")
+}
+
+// idPath is the path of a task's own file or folder in dir. An id that is
+// not a plain name (with a separator, "." or "..") gets a path below a
+// folder that does not exist, so nothing is read, written or deleted there.
+func idPath(dir, id, suffix string) string {
+	if !plainID(id) {
+		return filepath.Join(dir, ".no-such-task", "x")
+	}
+	return filepath.Join(dir, id+suffix)
+}
+
+func plainID(id string) bool {
+	return id != "" && id != "." && id != ".." && !strings.ContainsAny(id, "/\\\x00")
 }
 
 // Start loads the task table and starts the loop.

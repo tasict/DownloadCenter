@@ -10,6 +10,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
@@ -18,12 +19,15 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"downloadcenter/internal/api"
 	"downloadcenter/internal/auth"
 	"downloadcenter/internal/core"
 	"downloadcenter/internal/qts"
+	"downloadcenter/internal/safefs"
+	"downloadcenter/internal/torrent"
 
 	_ "modernc.org/sqlite"
 )
@@ -33,7 +37,13 @@ var (
 	ConfPath    = "/etc/config/ds.conf"
 	VolumeGlob  = "/share/*/.torrent/ds.db"
 	QPKGService = "/sbin/qpkg_service"
+
+	isVolume  = core.IsVolume
+	ownerUID  uint32 // whose files the official data are: root's
+	maxDBFile int64  = 256 << 20
 )
+
+const maxTorrentFile = 16 << 20
 
 // Importer reads the official data.
 type Importer struct {
@@ -106,14 +116,16 @@ func Running() bool {
 	return false
 }
 
-// volumes lists the distinct official databases.
+// volumes lists the volumes with an official database. The official package
+// keeps it at the top of a volume; every shared folder is under /share too,
+// and what lies in one of those is some user's file.
 func volumes() []string {
 	seen := map[string]bool{}
 	var out []string
 	matches, _ := filepath.Glob(VolumeGlob)
 	for _, p := range matches {
-		real, err := filepath.EvalSymlinks(p)
-		if err != nil || seen[real] {
+		real, err := filepath.EvalSymlinks(filepath.Dir(filepath.Dir(p)))
+		if err != nil || seen[real] || !isVolume(real) {
 			continue
 		}
 		seen[real] = true
@@ -123,9 +135,64 @@ func volumes() []string {
 	return out
 }
 
+var errNotOfficial = errors.New("other accounts can change it")
+
+// openOfficial opens a volume's .torrent folder. It and everything read
+// from it must be root's and not writable by anyone else.
+func openOfficial(vol string) (*safefs.Dir, error) {
+	d, err := safefs.OpenDir(filepath.Join(vol, ".torrent"))
+	if err != nil {
+		return nil, err
+	}
+	st, err := d.Stat()
+	if err == nil && !official(st) {
+		err = errNotOfficial
+	}
+	if err != nil {
+		d.Close()
+		return nil, err
+	}
+	return d, nil
+}
+
+func official(st *syscall.Stat_t) bool { return st.Uid == ownerUID && st.Mode&0022 == 0 }
+
+// copyOfficial copies the file name of d to dst, at most max bytes.
+func copyOfficial(d *safefs.Dir, name, dst string, max int64) error {
+	f, err := d.OpenFile(name, os.O_RDONLY, 0)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	var st syscall.Stat_t
+	if err := syscall.Fstat(int(f.Fd()), &st); err != nil {
+		return err
+	}
+	if !official(&st) {
+		return errNotOfficial
+	}
+	if st.Size > max {
+		return errors.New("file too large")
+	}
+	out, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return err
+	}
+	_, err = io.Copy(out, io.LimitReader(f, max))
+	if cerr := out.Close(); err == nil {
+		err = cerr
+	}
+	return err
+}
+
 // readVolume copies ds.db (and its WAL) to the scratch folder and reads it,
 // so the official files are never opened for writing.
-func (im *Importer) readVolume(dbPath string, idx int) (*Volume, error) {
+func (im *Importer) readVolume(vol string, idx int) (*Volume, error) {
+	src, err := openOfficial(vol)
+	if err != nil {
+		return nil, err
+	}
+	defer src.Close()
 	dir := filepath.Join(im.work, fmt.Sprintf("v%d", idx))
 	os.RemoveAll(dir)
 	if err := os.MkdirAll(dir, 0700); err != nil {
@@ -133,14 +200,8 @@ func (im *Importer) readVolume(dbPath string, idx int) (*Volume, error) {
 	}
 	defer os.RemoveAll(dir)
 	for _, suf := range []string{"", "-wal"} {
-		b, err := os.ReadFile(dbPath + suf)
-		if err != nil {
-			if suf == "" {
-				return nil, err
-			}
-			continue
-		}
-		if err := os.WriteFile(filepath.Join(dir, "ds.db"+suf), b, 0600); err != nil {
+		err := copyOfficial(src, "ds.db"+suf, filepath.Join(dir, "ds.db"+suf), maxDBFile)
+		if err != nil && (suf == "" || !os.IsNotExist(err)) {
 			return nil, err
 		}
 	}
@@ -149,7 +210,7 @@ func (im *Importer) readVolume(dbPath string, idx int) (*Volume, error) {
 		return nil, err
 	}
 	defer db.Close()
-	v := &Volume{Path: filepath.Dir(filepath.Dir(dbPath))}
+	v := &Volume{Path: vol}
 	rows, err := db.Query(`SELECT T.hash, COALESCE(T.type, 6), COALESCE(T.source, ''), COALESCE(T.size, 0), COALESCE(T.state, 0),
 		COALESCE(T.start_time, 0), COALESCE(T.finish_time, 0), COALESCE(T.total_files, 0),
 		COALESCE(I.username, ''), COALESCE(U.create_time, 0), COALESCE(U.temp, ''), COALESCE(U.move, ''), COALESCE(U.caller, '')
@@ -165,7 +226,10 @@ func (im *Importer) readVolume(dbPath string, idx int) (*Volume, error) {
 			continue
 		}
 		t.Size = int64(size)
-		t.Hash = strings.ToLower(t.Hash)
+		// It names files, folders and the task itself
+		if t.Hash = strings.ToLower(t.Hash); !torrent.IsHash(t.Hash, 40) {
+			t.Hash = ""
+		}
 		t.Volume = v.Path
 		v.tasks = append(v.tasks, t)
 	}
@@ -409,6 +473,9 @@ func (im *Importer) importSettings(sum *Summary) error {
 // officialTempFolder finds the official temporary folder of a task:
 // <share root>/@DownloadStationTempFiles/<user>/<name>.<hash>.
 func officialTempFolder(shareRoot, hash string) string {
+	if hash == "" {
+		return ""
+	}
 	matches, _ := filepath.Glob(filepath.Join(shareRoot, core.OfficialTempName, "*", "*."+hash))
 	for _, mt := range matches {
 		if st, err := os.Stat(mt); err == nil && st.IsDir() {
@@ -429,6 +496,27 @@ func (im *Importer) resolveFolder(owner, v string) string {
 		return ""
 	}
 	return p
+}
+
+// officialTorrent reads a torrent's official .torrent file, nil when there
+// is none or it holds another torrent, and finds its resume file.
+func officialTorrent(vol, hash string) (b []byte, resume string) {
+	d, err := openOfficial(vol)
+	if err != nil {
+		return nil, ""
+	}
+	defer d.Close()
+	if st, err := d.Lstat(hash + ".fastresume"); err == nil && st.Mode&syscall.S_IFMT == syscall.S_IFREG && official(st) {
+		resume = filepath.Join(vol, ".torrent", hash+".fastresume")
+	}
+	b, err = d.ReadFile(hash+".torrent", maxTorrentFile)
+	if err != nil {
+		return nil, resume
+	}
+	if meta, err := torrent.Parse(b); err != nil || meta.InfoHash != hash {
+		return nil, resume
+	}
+	return b, resume
 }
 
 func shareRootOf(p string) string {
@@ -469,8 +557,26 @@ func (im *Importer) importTask(t Task, sum *Summary) {
 		return
 	}
 	hash := t.Hash
+	done := t.State == 5
+	var tor []byte
+	resume := ""
 	if kind != core.KindBT {
 		hash = core.URLHash(t.Source)
+	} else if hash == "" {
+		skip("")
+		return
+	} else if tor, resume = officialTorrent(t.Volume, hash); tor == nil && !done {
+		// Still a magnet link: the task is the torrent the link names
+		if !strings.HasPrefix(strings.ToLower(t.Source), "magnet:") {
+			skip("Skipped a torrent task whose official .torrent file was not found")
+			return
+		}
+		mg, err := torrent.ParseMagnet(t.Source)
+		if err != nil {
+			skip("A task failed to import: " + core.ErrBadMagnet.Error())
+			return
+		}
+		hash = mg.InfoHash
 	}
 	if im.m.HasTask(hash) {
 		skip("")
@@ -486,22 +592,7 @@ func (im *Importer) importTask(t Task, sum *Summary) {
 	}
 	spec := core.ImportSpec{Hash: hash, Owner: t.Owner, Kind: kind, Source: t.Source, TempDir: temp, MoveDir: move,
 		Size: t.Size, Created: t.Created, Started: t.Start, Finished: t.Finish, Caller: t.Caller, Select: t.Selected}
-	done := t.State == 5
-	if kind == core.KindBT {
-		b, err := os.ReadFile(filepath.Join(t.Volume, ".torrent", t.Hash+".torrent"))
-		if err == nil {
-			spec.Torrent = b
-		} else if !strings.HasPrefix(strings.ToLower(t.Source), "magnet:") && !done {
-			skip("Skipped a torrent task whose official .torrent file was not found")
-			return
-		}
-		if fr := filepath.Join(t.Volume, ".torrent", t.Hash+".fastresume"); fileExists(fr) {
-			spec.ResumeFile = fr
-		}
-		if spec.Torrent != nil {
-			spec.Source = t.Source
-		}
-	}
+	spec.Torrent, spec.ResumeFile = tor, resume
 	if done {
 		spec.Done = true
 		dir := move
@@ -514,6 +605,7 @@ func (im *Importer) importTask(t Task, sum *Summary) {
 		} else if strings.HasSuffix(name, ".torrent") {
 			name = strings.TrimSuffix(name, ".torrent")
 		}
+		name = torrent.SafeName(name)
 		spec.Name = name
 		spec.DataPath = core.FinalPath(dir, name)
 		if err := im.m.ImportTask(spec); err != nil {
@@ -686,11 +778,6 @@ func Register(srv *api.Server, m *core.Manager, au *auth.Service) {
 		}
 		api.OK(w, map[string]any{"ok": true, "running": Running()})
 	})
-}
-
-func fileExists(p string) bool {
-	st, err := os.Stat(p)
-	return err == nil && st.Mode().IsRegular()
 }
 
 // trList translates warnings into the response's language (the stored

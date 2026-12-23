@@ -87,6 +87,9 @@ func userDest(admin bool, tempDir, moveDir string) bool {
 // that shared folder, private all the same. "" when there is no folder to
 // be had (userData: see userDest).
 func (m *Manager) workDirFor(userData bool, tempDir, moveDir, hash string) string {
+	if !plainID(hash) {
+		return ""
+	}
 	dest := moveDir
 	if dest == "" {
 		dest = tempDir
@@ -148,6 +151,22 @@ func mountRoot(p string) (string, error) {
 		p = parent
 	}
 	return "", errNoStaging
+}
+
+// IsVolume reports the top folder of a volume that no shared folder is or
+// contains: only root and the system's own programs put anything there.
+func IsVolume(dir string) bool {
+	dir = filepath.Clean(dir)
+	if !isMountRoot(dir) {
+		return false
+	}
+	for _, sh := range shareList() {
+		if inside(dir, sh.Path) {
+			return false
+		}
+	}
+	hr := homesRoot()
+	return hr == "" || !inside(dir, hr)
 }
 
 func isMountRoot(p string) bool {

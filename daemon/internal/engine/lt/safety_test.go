@@ -28,12 +28,12 @@ func TestUntrustedAdapter(t *testing.T) {
 			return map[string]any{"dcbt": dcbt, "libtorrent": "2.0.15"}, ""
 		case "add":
 			if req["save_path"] == "/home/u/Download" {
-				return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "seed_done": true, "total_wanted": 1234}, ""
+				return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "seed_done": true, "total_wanted": 1234}, ""
 			}
 			if req["save_path"] == "/elsewhere" {
 				return nil, "not a private folder: /elsewhere"
 			}
-			return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10"}, ""
+			return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831"}, ""
 		case "status", "remove":
 			return nil, "torrent not found"
 		case "status_all":
@@ -377,12 +377,12 @@ func TestAdoptAdapter(t *testing.T) {
 			return map[string]any{"dcbt": dcbt, "libtorrent": "2.0.15"}, ""
 		case "add":
 			if req["adopt_root"] == "Pending" {
-				return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "adopting": true}, ""
+				return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "adopting": true}, ""
 			}
 			if req["adopt_required"] == true {
 				return nil, "cannot take over the data: none of the torrent's files is in /d/Box"
 			}
-			return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "adopted": 2}, ""
+			return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "adopted": 2}, ""
 		case "sources":
 			return map[string]any{"trackers": []any{map[string]any{"url": "https://t/announce", "fails": 3,
 				"message": "certificate verify failed (SSL routines)"}}}, ""
@@ -417,7 +417,7 @@ func TestAdoptAdapter(t *testing.T) {
 		t.Fatalf("still checking: %v", err)
 	}
 	<-f.reqs
-	trs, err := e.Sources("08ada5a7a6183aae1e09d831df6748d566095a10")
+	trs, err := e.Sources("c06fadd1439dd2d619fec4538d69a54e614bb831")
 	<-f.reqs
 	if err != nil || len(trs) != 1 || trs[0].Message != TrackerCertificate {
 		t.Fatalf("sources %+v %v", trs, err)

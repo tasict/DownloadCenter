@@ -26,6 +26,7 @@ import (
 
 	"downloadcenter/internal/engine"
 	"downloadcenter/internal/logfiles"
+	"downloadcenter/internal/torrent"
 )
 
 // Available reports whether the dc-bt binary exists and is executable.
@@ -663,11 +664,22 @@ func (e *Engine) Add(hash string, r engine.AddRequest) (string, error) {
 		"max_up":     r.MaxUp,
 		"max_peers":  r.MaxPeers,
 	}
+	// The torrent dcd means: dc-bt gets a magnet written anew from what was
+	// read out of it, so that both read the same info hash
+	want := ""
 	switch {
 	case len(r.Torrent) > 0:
+		if meta, err := torrent.Parse(r.Torrent); err == nil {
+			want = meta.InfoHash
+		}
 		args["torrent_b64"] = base64.StdEncoding.EncodeToString(r.Torrent)
 	case r.Magnet != "":
-		args["magnet"] = r.Magnet
+		mg, err := torrent.ParseMagnet(r.Magnet)
+		if err != nil {
+			return "", err
+		}
+		want = mg.InfoHash
+		args["magnet"] = mg.Link()
 	default:
 		return "", errors.New("dc-bt: only torrents and magnet links")
 	}
@@ -726,6 +738,11 @@ func (e *Engine) Add(hash string, r engine.AddRequest) (string, error) {
 	}
 	if res.Adopting {
 		return "", engine.ErrPending
+	}
+	if want != "" && res.Infohash != want {
+		// Another torrent than the one asked for. It may be another task's,
+		// so it is left alone
+		return "", errors.New("dc-bt: the engine read another info hash")
 	}
 	e.touch(res.Infohash)
 	e.omu.Lock()

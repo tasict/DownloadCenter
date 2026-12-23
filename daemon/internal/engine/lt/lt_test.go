@@ -57,7 +57,7 @@ func newFake(t *testing.T, dir string, resp func(map[string]any) (any, string)) 
 func TestAdapter(t *testing.T) {
 	dir := t.TempDir()
 	status := map[string]any{
-		"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "name": "Sintel", "save_path": "/x",
+		"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "name": "Sintel", "save_path": "/x",
 		"state": "seeding", "paused": false, "complete": false, "has_metadata": true, "error": "",
 		"total_wanted": 1000, "total_wanted_done": 1000, "all_time_upload": 500, "all_time_download": 1000,
 		"down_rate": 0, "up_rate": 20, "peers": 3, "seeds": 1, "pieces": "f0", "num_pieces": 4, "piece_length": 256,
@@ -70,7 +70,7 @@ func TestAdapter(t *testing.T) {
 		case "version":
 			return map[string]any{"dcbt": dcbt, "libtorrent": "2.0.15"}, ""
 		case "add":
-			return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "resumed": true}, ""
+			return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "resumed": true}, ""
 		case "status_all":
 			return map[string]any{"torrents": []any{status}}, ""
 		case "pause":
@@ -110,8 +110,8 @@ func TestAdapter(t *testing.T) {
 	if s["listen_from"].(float64) != 16951 || s["proxy"].(map[string]any)["type"] != "socks5" || s["proxy"].(map[string]any)["force"] != true {
 		t.Fatalf("settings %v", s)
 	}
-	ref, err := e.Add("08ada5a7a6183aae1e09d831df6748d566095a10", engine.AddRequest{Torrent: []byte("d4:infod4:name1:xee"), Dir: "/x", Select: []int{0, 2}, Root: "x (1)", Paused: true, SeedTime: -1})
-	if err != nil || ref != "08ada5a7a6183aae1e09d831df6748d566095a10" {
+	ref, err := e.Add("c06fadd1439dd2d619fec4538d69a54e614bb831", engine.AddRequest{Torrent: []byte("d4:infod4:name1:xee"), Dir: "/x", Select: []int{0, 2}, Root: "x (1)", Paused: true, SeedTime: -1})
+	if err != nil || ref != "c06fadd1439dd2d619fec4538d69a54e614bb831" {
 		t.Fatal(ref, err)
 	}
 	r = <-f.reqs
@@ -309,7 +309,7 @@ func TestPeerFinder(t *testing.T) {
 		case "version":
 			return map[string]any{"dcbt": dcbt, "libtorrent": "2.0.15"}, ""
 		case "add":
-			return map[string]any{"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10"}, ""
+			return map[string]any{"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831"}, ""
 		case "refresh_peers":
 			return map[string]any{"refreshed": true}, ""
 		case "sources":
@@ -318,7 +318,7 @@ func TestPeerFinder(t *testing.T) {
 				"message": "unregistered torrent", "seeds": -1, "leechers": 4, "updating": false}}}, ""
 		case "status_all":
 			return map[string]any{"torrents": []any{map[string]any{
-				"infohash": "08ada5a7a6183aae1e09d831df6748d566095a10", "state": "downloading",
+				"infohash": "c06fadd1439dd2d619fec4538d69a54e614bb831", "state": "downloading",
 				"has_metadata": true, "peers": 0, "known_peers": 7, "private": true,
 				"availability": 0.82, "last_seen_complete": 1790000000, "dht_up": true,
 				"dht_peers": 5, "dht_reply_at": 1790000100}, map[string]any{
@@ -350,41 +350,41 @@ func TestPeerFinder(t *testing.T) {
 	if !e.Caps().PeerRefresh {
 		t.Fatal("dc-bt 1.4 refreshes peers")
 	}
-	ok, err := e.RefreshPeers("08ada5a7a6183aae1e09d831df6748d566095a10")
-	if r := <-f.reqs; err != nil || !ok || r["cmd"] != "refresh_peers" || r["infohash"] != "08ada5a7a6183aae1e09d831df6748d566095a10" {
+	ok, err := e.RefreshPeers("c06fadd1439dd2d619fec4538d69a54e614bb831")
+	if r := <-f.reqs; err != nil || !ok || r["cmd"] != "refresh_peers" || r["infohash"] != "c06fadd1439dd2d619fec4538d69a54e614bb831" {
 		t.Fatalf("refresh_peers %v %v %v", ok, err, r)
 	}
-	if err := e.SetTrackers("08ada5a7a6183aae1e09d831df6748d566095a10", nil); err != nil {
+	if err := e.SetTrackers("c06fadd1439dd2d619fec4538d69a54e614bb831", nil); err != nil {
 		t.Fatal(err)
 	}
 	if r := <-f.reqs; r["cmd"] != "set_trackers" || r["trackers"] == nil || len(r["trackers"].([]any)) != 0 {
 		t.Fatalf("set_trackers %v", r)
 	}
-	if err := e.SetGuard("08ada5a7a6183aae1e09d831df6748d566095a10", true); err != nil {
+	if err := e.SetGuard("c06fadd1439dd2d619fec4538d69a54e614bb831", true); err != nil {
 		t.Fatal(err)
 	}
 	if r := <-f.reqs; r["cmd"] != "set_guard" || r["on"] != true {
 		t.Fatalf("set_guard %v", r)
 	}
-	trs, err := e.Sources("08ada5a7a6183aae1e09d831df6748d566095a10")
-	if r := <-f.reqs; r["cmd"] != "sources" || r["infohash"] != "08ada5a7a6183aae1e09d831df6748d566095a10" {
+	trs, err := e.Sources("c06fadd1439dd2d619fec4538d69a54e614bb831")
+	if r := <-f.reqs; r["cmd"] != "sources" || r["infohash"] != "c06fadd1439dd2d619fec4538d69a54e614bb831" {
 		t.Fatalf("sources %v", r)
 	}
 	want := engine.TrackerState{URL: "http://t.example/announce", Tier: 1, Contacted: true, Fails: 2, Message: "unregistered torrent", Seeds: -1, Leechers: 4}
 	if err != nil || len(trs) != 1 || trs[0] != want {
 		t.Fatalf("sources %+v %v", trs, err)
 	}
-	e.Add("", engine.AddRequest{Magnet: "magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10", Dir: "/x", Guard: true, MetadataOnly: true})
+	e.Add("", engine.AddRequest{Magnet: "magnet:?xt=urn:btih:c06fadd1439dd2d619fec4538d69a54e614bb831", Dir: "/x", Guard: true, MetadataOnly: true})
 	if r := <-f.reqs; r["guard"] != true || r["metadata_only"] != true {
 		t.Fatalf("add with guard %v", r)
 	}
-	e.Add("", engine.AddRequest{Magnet: "magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10", Dir: "/x"})
+	e.Add("", engine.AddRequest{Magnet: "magnet:?xt=urn:btih:c06fadd1439dd2d619fec4538d69a54e614bb831", Dir: "/x"})
 	if r := <-f.reqs; r["guard"] != nil {
 		t.Fatalf("add without guard %v", r)
 	}
 	all, err := e.StatusAll()
 	<-f.reqs
-	st := all["08ada5a7a6183aae1e09d831df6748d566095a10"]
+	st := all["c06fadd1439dd2d619fec4538d69a54e614bb831"]
 	if err != nil || st == nil || st.KnownPeers != 7 || !st.Private || st.Connections != 0 {
 		t.Fatalf("status %+v %v", st, err)
 	}

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"time"
@@ -42,6 +43,9 @@ func (m *Manager) HasTask(hash string) bool {
 
 // ImportTask adds an imported task. Existing hashes are skipped (ErrDuplicate).
 func (m *Manager) ImportTask(s ImportSpec) error {
+	if !torrent.IsHash(s.Hash, 40) {
+		return errors.New("Invalid task id")
+	}
 	if m.HasTask(s.Hash) {
 		return &DupError{ID: s.Hash}
 	}

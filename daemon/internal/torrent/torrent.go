@@ -267,6 +267,11 @@ func (d *decoder) value() (any, error) {
 				return nil, err
 			}
 			if ks == "info" && d.depth == 1 {
+				if d.infoEnd > 0 {
+					// Two of them: another parser could take the other one,
+					// and with it another info hash
+					return nil, ErrFormat
+				}
 				d.infoStart, d.infoEnd = start, d.pos
 			}
 			out[ks] = v
@@ -282,7 +287,7 @@ func (d *decoder) value() (any, error) {
 			return nil, ErrFormat
 		}
 		n, err := strconv.Atoi(string(d.b[d.pos : d.pos+colon]))
-		if err != nil || n < 0 || d.pos+colon+1+n > len(d.b) {
+		if err != nil || n < 0 || n > len(d.b)-d.pos-colon-1 {
 			return nil, ErrFormat
 		}
 		s := string(d.b[d.pos+colon+1 : d.pos+colon+1+n])
@@ -294,10 +299,51 @@ func (d *decoder) value() (any, error) {
 
 // Magnet is a parsed magnet link.
 type Magnet struct {
-	InfoHash string // hex, lower case (v1, or truncated v2)
+	InfoHash string // 40 hex digits, lower case (v1, or truncated v2)
+	V1, V2   string // the hashes the link names (hex, lower case; "" = none)
 	Name     string
 	Trackers []string
 	WebSeeds []string
+	Peers    []string // x.pe
+	Only     string   // so: the files to download
+}
+
+// IsHash reports a string of n hex digits in lower case.
+func IsHash(s string, n int) bool {
+	if len(s) != n {
+		return false
+	}
+	for i := 0; i < n; i++ {
+		if c := s[i]; (c < '0' || c > '9') && (c < 'a' || c > 'f') {
+			return false
+		}
+	}
+	return true
+}
+
+// magnetValues are the values of a parameter, those numbered "name.1" after
+// the plain ones (libtorrent reads both).
+func magnetValues(q url.Values, name string) []string {
+	out := append([]string(nil), q[name]...)
+	type numbered struct {
+		n int
+		k string
+	}
+	var more []numbered
+	for k := range q {
+		if num, ok := strings.CutPrefix(k, name+"."); ok {
+			if n, err := strconv.ParseUint(num, 10, 31); err == nil {
+				more = append(more, numbered{int(n), k})
+			}
+		}
+	}
+	sort.Slice(more, func(i, j int) bool {
+		return more[i].n < more[j].n || more[i].n == more[j].n && more[i].k < more[j].k
+	})
+	for _, m := range more {
+		out = append(out, q[m.k]...)
+	}
+	return out
 }
 
 // ParseMagnet parses a magnet: URI.
@@ -307,32 +353,68 @@ func ParseMagnet(s string) (*Magnet, error) {
 		return nil, errors.New("magnet: invalid link")
 	}
 	q := u.Query()
-	m := &Magnet{Name: SafeName(q.Get("dn")), Trackers: q["tr"], WebSeeds: q["ws"]}
+	m := &Magnet{Name: SafeName(q.Get("dn")), Trackers: magnetValues(q, "tr"), WebSeeds: magnetValues(q, "ws"),
+		Peers: magnetValues(q, "x.pe"), Only: q.Get("so")}
 	for _, xt := range q["xt"] {
 		switch {
 		case strings.HasPrefix(xt, "urn:btih:"):
 			h := strings.TrimPrefix(xt, "urn:btih:")
 			switch len(h) {
 			case 40:
-				if _, err := hex.DecodeString(h); err == nil {
-					m.InfoHash = strings.ToLower(h)
+				if h = strings.ToLower(h); IsHash(h, 40) {
+					m.V1 = h
 				}
 			case 32:
 				if b, err := base32.StdEncoding.DecodeString(strings.ToUpper(h)); err == nil {
-					m.InfoHash = hex.EncodeToString(b)
+					m.V1 = hex.EncodeToString(b)
 				}
 			}
-		case strings.HasPrefix(xt, "urn:btmh:1220") && m.InfoHash == "":
-			h := strings.TrimPrefix(xt, "urn:btmh:1220")
-			if len(h) == 64 {
-				m.InfoHash = strings.ToLower(h[:40])
+		case strings.HasPrefix(xt, "urn:btmh:1220"):
+			if h := strings.ToLower(strings.TrimPrefix(xt, "urn:btmh:1220")); IsHash(h, 64) {
+				m.V2 = h
 			}
 		}
 	}
-	if m.InfoHash == "" {
+	// The info hash names files, folders and tasks: hex digits and nothing
+	// else, whatever the link says
+	if m.InfoHash = m.V1; m.InfoHash == "" && m.V2 != "" {
+		m.InfoHash = m.V2[:40]
+	}
+	if !IsHash(m.InfoHash, 40) {
 		return nil, errors.New("magnet: missing info hash")
 	}
 	return m, nil
+}
+
+// Link is the magnet written anew from what was read out of it. Engines get
+// this one, never the original text: they read some links differently (a
+// parameter name with an escape in it, "xt.1", "XT") and would download
+// another torrent than the one that was checked.
+func (m *Magnet) Link() string {
+	var xt []string
+	if m.V1 != "" {
+		xt = append(xt, "xt=urn:btih:"+m.V1)
+	}
+	if m.V2 != "" {
+		xt = append(xt, "xt=urn:btmh:1220"+m.V2)
+	}
+	v := url.Values{}
+	if m.Name != "" {
+		v.Set("dn", m.Name)
+	}
+	for k, l := range map[string][]string{"tr": m.Trackers, "ws": m.WebSeeds, "x.pe": m.Peers} {
+		if len(l) > 0 {
+			v[k] = l
+		}
+	}
+	if m.Only != "" {
+		v.Set("so", m.Only)
+	}
+	out := "magnet:?" + strings.Join(xt, "&")
+	if q := v.Encode(); q != "" {
+		out += "&" + q
+	}
+	return out
 }
 
 // MagnetURI builds a magnet link for an info hash.

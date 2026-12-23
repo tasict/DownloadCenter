@@ -60,6 +60,20 @@ func (m *Manager) addContentSource(taskHash string, b []byte, meta *torrent.Meta
 	if meta.Private || other.Private || m.TorrentPrivate(taskHash) {
 		return nil, ErrPrivate
 	}
+	// One info hash, one task: the engine has it only once, and its saved
+	// .torrent is that task's
+	m.mu.Lock()
+	ex := m.live[meta.InfoHash]
+	if ex == nil {
+		ex = m.sourceInUse(meta.InfoHash, taskHash)
+	}
+	if ex == nil {
+		ex = m.sourceOf(meta.InfoHash, taskHash)
+	}
+	m.mu.Unlock()
+	if ex != nil {
+		return refuseInUse(ex, o)
+	}
 	if err := os.WriteFile(m.torrentPath(meta.InfoHash), b, 0600); err != nil {
 		return nil, err
 	}
@@ -73,6 +87,42 @@ func (m *Manager) addContentSource(taskHash string, b []byte, meta *torrent.Meta
 	m.Log(taskHash, "Added another torrent with the same content as a backup source")
 	m.TaskEvent("task.merged", t, map[string]any{"source": meta.InfoHash, "content": true})
 	return &AddResult{ID: taskHash, Name: t.Name, Merged: true}, nil
+}
+
+// sourceInUse is the live torrent task other than except that runs under
+// hash in the engine: one that switched to that source. Caller holds m.mu.
+func (m *Manager) sourceInUse(hash, except string) *Task {
+	for h, t := range m.live {
+		if h != except && t.Kind == KindBT && t.EngineRef == hash {
+			return t
+		}
+	}
+	return nil
+}
+
+// sourceOf is the live task other than except that has hash among its
+// sources. Caller holds m.mu.
+func (m *Manager) sourceOf(hash, except string) *Task {
+	rows, err := m.db.Query(`SELECT task_hash FROM task_sources WHERE source_hash = ? AND task_hash <> ?`, hash, except)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var h string
+		if rows.Scan(&h) == nil && m.live[h] != nil {
+			return m.live[h]
+		}
+	}
+	return nil
+}
+
+// refuseInUse is the answer to adding a torrent that task ex has already.
+func refuseInUse(ex *Task, o AddOptions) (*AddResult, error) {
+	if ex.Owner != o.Owner && !o.AllTasks {
+		return nil, ErrOtherOwner
+	}
+	return &AddResult{ID: ex.Hash, Name: ex.Name, Duplicate: true}, &DupError{ID: ex.Hash}
 }
 
 // activeSource is the infohash whose .torrent the task currently uses.
@@ -125,6 +175,11 @@ func (m *Manager) switchSource(taskHash, from, to string) {
 	defer m.mu.Unlock()
 	t, ok := m.live[taskHash]
 	if !ok {
+		return
+	}
+	if to != taskHash && (m.live[to] != nil || m.sourceInUse(to, taskHash) != nil) {
+		// Added as a task of its own meanwhile: the engine has it once, and
+		// it is that task's
 		return
 	}
 	if e := m.engineOf(t); e != nil && t.EngineRef != "" {
