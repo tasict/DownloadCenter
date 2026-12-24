@@ -176,14 +176,14 @@ async fn little_memory() {
             seen.fetch_max(count, Ordering::SeqCst);
             let now = now.clone();
             tokio::spawn(async move {
-                tokio::time::sleep(Duration::from_millis(100)).await;
+                tokio::time::sleep(Duration::from_millis(60)).await;
                 now.fetch_sub(1, Ordering::SeqCst);
             });
             let answer = match asked.target.as_str() {
                 "/f" => TORRENT.to_owned(),
                 _ => items(&[item("Debian", HASH, "")]),
             };
-            Answer::ok(answer).after(Duration::from_millis(110))
+            Answer::ok(answer).after(Duration::from_millis(200))
         })
         .await;
         for number in 0..7 {

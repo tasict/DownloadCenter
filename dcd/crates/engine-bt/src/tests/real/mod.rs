@@ -59,10 +59,13 @@ macro_rules! dcbt {
 }
 pub(crate) use dcbt;
 
-/// A folder as the core makes them: of root, and the group of dc-bt.
+/// A folder as the core makes them: of root, and the group of dc-bt. Tests
+/// that play dc-bt themselves run as anybody.
 pub fn folder(path: &Path) -> OwnedFd {
     fs::create_dir_all(path).unwrap();
-    chown(path, Some(0), Some(USER)).unwrap();
+    if dcd_sys::is_root() {
+        chown(path, Some(0), Some(USER)).unwrap();
+    }
     fs::set_permissions(path, fs::Permissions::from_mode(0o770)).unwrap();
     opened(path)
 }

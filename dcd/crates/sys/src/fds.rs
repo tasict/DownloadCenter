@@ -145,12 +145,15 @@ mod tests {
         assert_eq!(send_fds(&a, b"x", &[one.as_fd(); MAX_FDS]).unwrap(), 1);
         assert_eq!(receive_fds(&b, &mut buf, MAX_FDS).unwrap().1.len(), MAX_FDS);
 
-        // A closed peer
+        // A closed peer. A program that another test starts has a copy of it
+        // for a moment
         drop(b);
-        assert_eq!(
-            send_fds(&a, b"x", &[]).unwrap_err().kind(),
-            io::ErrorKind::BrokenPipe
-        );
+        let refused = (0..100).find_map(|_| {
+            let sent = send_fds(&a, b"x", &[]);
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            sent.err()
+        });
+        assert_eq!(refused.unwrap().kind(), io::ErrorKind::BrokenPipe);
         assert_eq!(receive_fds(&a, &mut buf, 1).unwrap().0, 0);
         // Nothing there yet on a socket that does not wait
         let (c, _d) = UnixStream::pair().unwrap();

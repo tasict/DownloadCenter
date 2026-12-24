@@ -13,7 +13,7 @@ use tokio::net::UnixStream;
 use tokio::time::{sleep, timeout};
 
 use super::engine::{admin, request};
-use super::world::{PIECE, Scratch, random, run, torrent_with, whole, within};
+use super::world::{PIECE, Scratch, random, run, torrent_with, whole};
 use crate::Session;
 use crate::files::Passing;
 use crate::session::Around;
@@ -608,10 +608,11 @@ fn a_file_that_is_being_written() {
                 .await;
             bt.gives(&id, &info).await;
             let part = folder.join(format!("{hash}.torrent.tmp"));
-            within(Duration::from_secs(30), "it is written", async || {
-                part.exists()
-            })
-            .await;
+            // A fast disk may have all of it before this looks
+            let written = folder.join(format!("{hash}.torrent"));
+            while !part.exists() && !written.exists() {
+                sleep(Duration::from_millis(1)).await;
+            }
             let session = bt.session.clone();
             let name = hash.clone();
             let ended = tokio::spawn(async move {

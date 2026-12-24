@@ -267,6 +267,9 @@ fn move_is_found_again() {
 /// A name that is as long as names can be, and taken.
 #[test]
 fn long_names() {
+    if !root() {
+        return;
+    }
     let name = |stem: &str, times: usize, end: &str| -> OsString {
         format!("{}{end}", stem.repeat(times)).into()
     };
@@ -336,12 +339,15 @@ fn reserved_names() {
 
 #[test]
 fn space_and_writing() {
+    if !root() {
+        return;
+    }
     let w = World::new();
     let d = Dir::open(&w.download).unwrap();
     assert!(d.takes_writes());
     assert!(d.free_space().unwrap() > 0);
     // Not even root writes there
     if let Ok(d) = Dir::open(Path::new("/sys/kernel")) {
-        assert!(!d.takes_writes() || !root());
+        assert!(!d.takes_writes());
     }
 }

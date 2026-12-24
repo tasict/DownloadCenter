@@ -42,7 +42,7 @@ jobs:
         working-directory: dcd
         run: |
           cargo clippy --locked --workspace --all-targets -- -D warnings
-          cargo test --locked --workspace
+          cargo test --locked --workspace --no-fail-fast
 
   publish:
     needs: test
