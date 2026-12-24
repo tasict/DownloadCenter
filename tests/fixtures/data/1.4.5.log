@@ -1,0 +1,26 @@
+# taking over
+dcd <version> starting (root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter, port 18780)
+tls: trusting the system's certificate authorities and 113 from /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem
+memory profile: normal (set in data/memory_profile)
+removed /home/httpd/cgi-bin/Qdownload: the Download Station API is no longer served
+url engine: started dc-dl 1.5 (curl 8.22.0, pid <pid>)
+libtorrent: started dc-bt 1.8 (libtorrent 2.0.15.0, pid <pid>)
+update 1.4.5 -> <version>: ok=true
+dcd ready
+dcd stopping
+dcd stopped
+auth: sid answer elements: QDocRoot,authPassed,authSid,doQuick,groupname,isAdmin,is_booting,username
+notify: telegram ch_wpailju951: Post api.telegram.org: net/http: timeout awaiting response headers
+search: plugins from another NAS cannot run here (php_missing)
+# finishing
+dcd <version> starting (root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter, port 18780)
+tls: trusting the system's certificate authorities and 113 from /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem
+memory profile: normal (set in data/memory_profile)
+url engine: started dc-dl 1.5 (curl 8.22.0, pid <pid>)
+libtorrent: started dc-bt 1.8 (libtorrent 2.0.15.0, pid <pid>)
+dcd ready
+dcd stopping
+dcd stopped
+auth: sid answer elements: QDocRoot,authPassed,authSid,doQuick,groupname,isAdmin,is_booting,username
+notify: telegram ch_wpailju951: Post api.telegram.org: net/http: timeout awaiting response headers
+search: plugins from another NAS cannot run here (php_missing)

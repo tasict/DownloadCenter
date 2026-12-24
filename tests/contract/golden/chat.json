@@ -1,0 +1,1311 @@
+{
+ "/help": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/start": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/list": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 已暫停"
+  }
+ },
+ "/list done": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "沒有符合的任務。"
+  }
+ },
+ "/list 錯誤": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "沒有符合的任務。"
+  }
+ },
+ "/list nonsense": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 已暫停"
+  }
+ },
+ "/list a b": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 已暫停"
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已加入：chat.bin（等待中，第 1 位）",
+   "task": {
+    "id": "963cb350cd3066a80b6f4805105fbbe17f27c9f6",
+    "name": "chat.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 963cb350"
+    }
+   ]
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin #2": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "已在清單中：chat.bin"
+  }
+ },
+ "/add": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有找到網址或磁力連結。用法：/add <網址>"
+  }
+ },
+ "/add nonsense": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有找到網址或磁力連結。用法：/add <網址>"
+  }
+ },
+ "/pause 1": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已暫停：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "繼續",
+     "command": "/resume 536979df"
+    }
+   ]
+  }
+ },
+ "/resume 1": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已繼續：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 536979df"
+    }
+   ]
+  }
+ },
+ "/pause all": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已暫停 1 個任務"
+  }
+ },
+ "/resume all": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已繼續 1 個任務"
+  }
+ },
+ "/retry 1": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已重試：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 536979df"
+    }
+   ]
+  }
+ },
+ "/pause 99": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有這個編號"
+  }
+ },
+ "/pause x": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "找不到這個任務"
+  }
+ },
+ "/pause": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "請指定任務編號（先用 /list 列出）"
+  }
+ },
+ "/del 2": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有這個編號"
+  }
+ },
+ "/del": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "用法：/del <編號>"
+  }
+ },
+ "/speed": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "↓ <rate>  ↑ 0 KB/s，1 個下載中\n排程：全速"
+  }
+ },
+ "/disk": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Download：剩 <free>"
+  }
+ },
+ "/limit": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "速度格式不正確，例如 2M、500K 或 off"
+  }
+ },
+ "/limit 100": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "下載速度上限（網址、FTP、種子各自）：100 KB/s"
+  }
+ },
+ "/limit off": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已取消下載速度上限"
+  }
+ },
+ "/limit x": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "速度格式不正確，例如 2M、500K 或 off"
+  }
+ },
+ "/sched": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "排程目前關閉。用法：/sched on|off"
+  }
+ },
+ "/sched on": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已開啟排程"
+  }
+ },
+ "/sched off": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已關閉排程，一律全速"
+  }
+ },
+ "/unknown": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "看不懂這個指令。傳送 /help 看說明。"
+  }
+ },
+ "hello": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "看不懂這個指令。傳送 /help 看說明。"
+  }
+ },
+ "(empty)": {
+  "status": 400,
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "text is required"
+   }
+  }
+ },
+ "/LIST": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "/list@bot": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "  /help  ": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/help in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/start in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/list in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "/list done in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. chat.bin — 已完成"
+  }
+ },
+ "/list 錯誤 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "沒有符合的任務。"
+  }
+ },
+ "/list nonsense in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "/list a b in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "已在清單中：chat.bin"
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin in Chinese #2": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "已在清單中：chat.bin"
+  }
+ },
+ "/add in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有找到網址或磁力連結。用法：/add <網址>"
+  }
+ },
+ "/add nonsense in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有找到網址或磁力連結。用法：/add <網址>"
+  }
+ },
+ "/pause 1 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已暫停：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "繼續",
+     "command": "/resume 536979df"
+    }
+   ]
+  }
+ },
+ "/resume 1 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已繼續：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 536979df"
+    }
+   ]
+  }
+ },
+ "/pause all in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已暫停 1 個任務"
+  }
+ },
+ "/resume all in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已繼續 1 個任務"
+  }
+ },
+ "/retry 1 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已重試：film.bin",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 536979df"
+    }
+   ]
+  }
+ },
+ "/pause 99 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "沒有這個編號"
+  }
+ },
+ "/pause x in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "找不到這個任務"
+  }
+ },
+ "/pause in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "請指定任務編號（先用 /list 列出）"
+  }
+ },
+ "/del 2 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "要從清單移除「chat.bin」嗎？檔案會保留。確認請傳送 /del 2 confirm",
+   "task": {
+    "id": "963cb350cd3066a80b6f4805105fbbe17f27c9f6",
+    "name": "chat.bin",
+    "state": "<string>"
+   },
+   "buttons": [
+    {
+     "label": "確認移除",
+     "command": "/del 963cb350 confirm"
+    }
+   ]
+  }
+ },
+ "/del in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "用法：/del <編號>"
+  }
+ },
+ "/speed in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "↓ <rate>  ↑ 0 KB/s，1 個下載中\n排程：全速"
+  }
+ },
+ "/disk in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Download：剩 <free>"
+  }
+ },
+ "/limit in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "速度格式不正確，例如 2M、500K 或 off"
+  }
+ },
+ "/limit 100 in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "下載速度上限（網址、FTP、種子各自）：100 KB/s"
+  }
+ },
+ "/limit off in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已取消下載速度上限"
+  }
+ },
+ "/limit x in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "速度格式不正確，例如 2M、500K 或 off"
+  }
+ },
+ "/sched in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "排程目前關閉。用法：/sched on|off"
+  }
+ },
+ "/sched on in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已開啟排程"
+  }
+ },
+ "/sched off in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "已關閉排程，一律全速"
+  }
+ },
+ "/unknown in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "看不懂這個指令。傳送 /help 看說明。"
+  }
+ },
+ "hello in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "看不懂這個指令。傳送 /help 看說明。"
+  }
+ },
+ "(empty) in Chinese": {
+  "status": 400,
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "text is required"
+   }
+  }
+ },
+ "/LIST in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "/list@bot in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "1. film.bin — 50% <rate>，剩 <n> 秒\n2. chat.bin — 已完成"
+  }
+ },
+ "  /help   in Chinese": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "可以用的指令：\n/list [下載中|已完成|錯誤] 列出任務\n/add <網址或磁力連結> 加入下載（可以多行）\n/pause <編號|all>、/resume <編號|all>、/retry <編號> 暫停、繼續、重試\n/del <編號> 從清單移除（檔案保留）\n/speed 目前速度、/disk 剩餘空間\n/limit <2M|500K|off> 下載速度上限、/sched on|off 排程開關\n/help 這份說明"
+  }
+ },
+ "/help by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Verfügbare Befehle:\n/list [downloading|done|error] Aufgaben auflisten\n/add <URL oder Magnet-Link> Downloads hinzufügen (mehrere Zeilen möglich)\n/pause <Nummer|all>, /resume <Nummer|all>, /retry <Nummer> Anhalten, fortsetzen, wiederholen\n/del <Nummer> Aus der Liste entfernen (die Dateien bleiben erhalten)\n/speed Aktuelle Geschwindigkeit, /disk Freier Speicher\n/limit <2M|500K|off> Download-Geschwindigkeitslimit, /sched on|off Zeitplan ein- oder ausschalten\n/help Diese Hilfe"
+  }
+ },
+ "/start by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Verfügbare Befehle:\n/list [downloading|done|error] Aufgaben auflisten\n/add <URL oder Magnet-Link> Downloads hinzufügen (mehrere Zeilen möglich)\n/pause <Nummer|all>, /resume <Nummer|all>, /retry <Nummer> Anhalten, fortsetzen, wiederholen\n/del <Nummer> Aus der Liste entfernen (die Dateien bleiben erhalten)\n/speed Aktuelle Geschwindigkeit, /disk Freier Speicher\n/limit <2M|500K|off> Download-Geschwindigkeitslimit, /sched on|off Zeitplan ein- oder ausschalten\n/help Diese Hilfe"
+  }
+ },
+ "/list by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/list done by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/list 錯誤 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/list nonsense by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/list a b by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Konnte nicht hinzugefügt werden: duplicate_other_owner"
+  }
+ },
+ "/add http://files.lan/f/9/chat.bin by alice in German #2": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Konnte nicht hinzugefügt werden: duplicate_other_owner"
+  }
+ },
+ "/add by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Keine URL und kein Magnet-Link gefunden. Verwendung: /add <URL>"
+  }
+ },
+ "/add nonsense by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Keine URL und kein Magnet-Link gefunden. Verwendung: /add <URL>"
+  }
+ },
+ "/pause 1 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Die Nummern sind abgelaufen; senden Sie /list erneut"
+  }
+ },
+ "/resume 1 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Die Nummern sind abgelaufen; senden Sie /list erneut"
+  }
+ },
+ "/pause all by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "0 Aufgaben angehalten"
+  }
+ },
+ "/resume all by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "0 Aufgaben fortgesetzt"
+  }
+ },
+ "/retry 1 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Die Nummern sind abgelaufen; senden Sie /list erneut"
+  }
+ },
+ "/pause 99 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Die Nummern sind abgelaufen; senden Sie /list erneut"
+  }
+ },
+ "/pause x by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Diese Aufgabe wurde nicht gefunden"
+  }
+ },
+ "/pause by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Geben Sie eine Aufgabennummer an (zuerst mit /list auflisten)"
+  }
+ },
+ "/del 2 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Die Nummern sind abgelaufen; senden Sie /list erneut"
+  }
+ },
+ "/del by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Verwendung: /del <Nummer>"
+  }
+ },
+ "/speed by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "↓ 0 KB/s  ↑ 0 KB/s, 0 werden heruntergeladen\nZeitplan: volle Geschwindigkeit"
+  }
+ },
+ "/disk by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "home/Download: <free> frei"
+  }
+ },
+ "/limit by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/limit 100 by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/limit off by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/limit x by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/sched by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/sched on by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/sched off by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Sie haben keine Berechtigung für diesen Befehl (erforderlich: settings:write)."
+  }
+ },
+ "/unknown by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Unbekannter Befehl. Senden Sie /help, um die Befehle zu sehen."
+  }
+ },
+ "hello by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": false,
+   "reply": "Unbekannter Befehl. Senden Sie /help, um die Befehle zu sehen."
+  }
+ },
+ "(empty) by alice in German": {
+  "status": 400,
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "text is required"
+   }
+  }
+ },
+ "/LIST by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "/list@bot by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Keine passenden Aufgaben."
+  }
+ },
+ "  /help   by alice in German": {
+  "status": 200,
+  "json": {
+   "ok": true,
+   "reply": "Verfügbare Befehle:\n/list [downloading|done|error] Aufgaben auflisten\n/add <URL oder Magnet-Link> Downloads hinzufügen (mehrere Zeilen möglich)\n/pause <Nummer|all>, /resume <Nummer|all>, /retry <Nummer> Anhalten, fortsetzen, wiederholen\n/del <Nummer> Aus der Liste entfernen (die Dateien bleiben erhalten)\n/speed Aktuelle Geschwindigkeit, /disk Freier Speicher\n/limit <2M|500K|off> Download-Geschwindigkeitslimit, /sched on|off Zeitplan ein- oder ausschalten\n/help Diese Hilfe"
+  }
+ },
+ "say without the scopes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "reply": "沒有權限執行這個指令（需要 tasks:read）。"
+  }
+ },
+ "say adding without the scope": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "reply": "沒有權限執行這個指令（需要 tasks:add）。"
+  }
+ },
+ "say several links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "reply": "已加入：m1.bin（等待中，第 2 位）\n已加入：m2.bin（等待中，第 3 位）",
+   "task": {
+    "id": "0086de1514260df860e7ef47368905f01edd4b3b",
+    "name": "m2.bin",
+    "state": "queued"
+   },
+   "buttons": [
+    {
+     "label": "暫停",
+     "command": "/pause 0086de15"
+    }
+   ]
+  }
+ },
+ "telegram channel": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 1>",
+    "owner": "admin",
+    "service": "telegram",
+    "name": "Telegram",
+    "config": {},
+    "secret_fields_set": [
+     "bot_token"
+    ],
+    "events": [],
+    "operate": true,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": "ENG"
+   },
+   "pair": {
+    "code": "<string>",
+    "expires_at": "<unix time>",
+    "command": "<string>"
+   }
+  }
+ },
+ "the pairing code": {
+  "digits": true,
+  "command": true
+ },
+ "telegram not linked": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "This chat account is not linked to Download Center yet. In Download Center, open Settings › Notifications & integrations, click “Link my account”, then send me /link and the 6-digit pairing code."
+   }
+  }
+ ],
+ "telegram wrong code": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "The pairing code is wrong or has expired. Create a new one in Download Center."
+   }
+  }
+ ],
+ "telegram linking": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "Linked to the Download Center account admin. Send /help to see the commands you can use."
+   }
+  }
+ ],
+ "telegram the code again": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "78",
+    "disable_web_page_preview": true,
+    "text": "The pairing code is wrong or has expired. Create a new one in Download Center."
+   }
+  }
+ ],
+ "telegram list": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "1. film.bin — 50% 0 KB/s\n2. chat.bin — Completed\n3. m1.bin — Completed\n4. m2.bin — Completed"
+   }
+  }
+ ],
+ "telegram delete": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "callback_data": "/del 536979df confirm",
+        "text": "Confirm removal"
+       }
+      ]
+     ]
+    },
+    "text": "Remove “film.bin” from the list? The files are kept. To confirm, send /del 1 confirm"
+   }
+  }
+ ],
+ "telegram button": [
+  {
+   "url": "/bot123:abc/answerCallbackQuery",
+   "body": {
+    "callback_query_id": "q1"
+   }
+  },
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "↓ 0 KB/s  ↑ 0 KB/s, 1 downloading\nSchedule: full speed"
+   }
+  }
+ ],
+ "telegram torrent": [
+  {
+   "url": "/bot123:abc/getFile",
+   "body": {
+    "file_id": "F1"
+   }
+  },
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "Added: chat.bin (Waiting, #1)"
+   }
+  }
+ ],
+ "telegram large torrent": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "The torrent file is too large."
+   }
+  }
+ ],
+ "links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "chat_user": "77",
+     "qts_user": "admin",
+     "scopes": [
+      "tasks:read",
+      "tasks:add",
+      "tasks:control",
+      "tasks:remove",
+      "stats:read",
+      "events:read"
+     ],
+     "created_at": "<unix time>"
+    }
+   ]
+  }
+ },
+ "all links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "chat_user": "77",
+     "qts_user": "admin",
+     "scopes": [
+      "tasks:read",
+      "tasks:add",
+      "tasks:control",
+      "tasks:remove",
+      "stats:read",
+      "events:read"
+     ],
+     "created_at": "<unix time>",
+     "channel_id": "<ch 1>",
+     "channel_name": "Telegram",
+     "service": "telegram",
+     "owner": "admin"
+    }
+   ]
+  }
+ },
+ "new code": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "code",
+   "expires_at",
+   "command"
+  ]
+ },
+ "new code by carol": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_owner",
+    "message": "Only the channel owner can generate a pairing code"
+   }
+  }
+ },
+ "unlink": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "telegram unlinked": [
+  {
+   "url": "/bot123:abc/sendMessage",
+   "body": {
+    "chat_id": "77",
+    "disable_web_page_preview": true,
+    "text": "This chat account is not linked to Download Center yet. In Download Center, open Settings › Notifications & integrations, click “Link my account”, then send me /link and the 6-digit pairing code."
+   }
+  }
+ ],
+ "the film is still paused": "downloading",
+ "line channel": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 2>",
+    "owner": "admin",
+    "service": "line",
+    "name": "LINE",
+    "config": {
+     "to": "U1"
+    },
+    "secret_fields_set": [
+     "access_token",
+     "channel_secret"
+    ],
+    "events": [
+     "task.completed",
+     "task.failed",
+     "disk.low"
+    ],
+    "operate": true,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "inbound_url": "https://nas.example.com:8081/DownloadCenter/api/v1/line/<ch 2>",
+    "lang": "TCH"
+   },
+   "pair": {
+    "code": "<string>",
+    "expires_at": "<unix time>",
+    "command": "<string>"
+   }
+  }
+ },
+ "line wrong signature": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_signature",
+    "message": "signature mismatch"
+   }
+  }
+ },
+ "line unknown channel": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "not found"
+   }
+  }
+ },
+ "line link": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "line list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "line the same event again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "line an event of 2023": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "line answers": [
+  {
+   "url": "/v2/bot/message/reply",
+   "auth": "Bearer at",
+   "body": {
+    "messages": [
+     {
+      "text": "已連結 Download Center 帳號 admin。傳送 /help 看可以用的指令。",
+      "type": "text"
+     }
+    ],
+    "replyToken": "r-e1"
+   }
+  },
+  {
+   "url": "/v2/bot/message/reply",
+   "auth": "Bearer at",
+   "body": {
+    "messages": [
+     {
+      "text": "1. film.bin — 50% 0 KB/s\n2. chat.bin — 已完成\n3. m1.bin — 已完成\n4. m2.bin — 已完成\n5. chat.bin — 0% 0 KB/s",
+      "type": "text"
+     }
+    ],
+    "replyToken": "r-e2"
+   }
+  },
+  {
+   "url": "/v2/bot/message/reply",
+   "auth": "Bearer at",
+   "body": {
+    "messages": [
+     {
+      "text": "1. film.bin — 50% 0 KB/s\n2. chat.bin — 已完成\n3. m1.bin — 已完成\n4. m2.bin — 已完成\n5. chat.bin — 0% 0 KB/s",
+      "type": "text"
+     }
+    ],
+    "replyToken": "r-e3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1003 @@
+# What the service script does. Lines: > a program it called, + a new file, M a changed one, - one it removed, | its text.
+
+## 1 not in qpkg.conf
+$ DownloadCenter.sh start
+  DownloadCenter: install path not found
+exit 1
+dcd running: 0
+
+## 2 its folder is gone
+$ DownloadCenter.sh start
+  DownloadCenter: install path /share/CACHEDEV1_DATA/.qpkg/Gone not found
+exit 1
+dcd running: 0
+
+## 3 disabled
+$ DownloadCenter.sh start
+  DownloadCenter is disabled.
+exit 1
+dcd running: 0
+
+## 4 disabled: the watchdog
+$ DownloadCenter.sh watchdog
+exit 0
+dcd running: 0
+
+## 5 disabled: stop
+$ DownloadCenter.sh stop
+  DownloadCenter stopped.
+exit 0
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
+dcd running: 0
+
+## 6 the first start
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (fewer than 10 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.png
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-bt (was 0775 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dcd (was 0644 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem (was 0664 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/http_port
+      | 18780
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 1
+
+## 7 a second start
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+  /etc/config/qpkg.conf: written again, the same
+  /etc/default_config/apache/extra/apache-downloadcenter.conf: written again, the same
+  /home/httpd/RSS/images/DownloadCenter.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter.png: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_80.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_80.png: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_gray.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_gray.png: written again, the same
+dcd running: 1
+
+## 8 status
+$ DownloadCenter.sh status
+  dcd running (pid <pid>)
+exit 0
+dcd running: 1
+
+## 9 the watchdog finds everything as it should be
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
+dcd running: 1
+
+## 10 the watchdog: the pid file is gone
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+dcd running: 1
+
+## 11 the watchdog: the Apache configuration is gone
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
+dcd running: 1
+
+## 12 stop
+$ DownloadCenter.sh stop
+  DownloadCenter stopped.
+exit 0
+> crontab /etc/config/crontab
+> crond.sh restart
+> sleep 1  (fewer than 10 times)
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+- /etc/default_config/apache/extra/apache-downloadcenter.conf
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | stopping
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+dcd running: 0
+
+## 13 stop, not running
+$ DownloadCenter.sh stop
+  DownloadCenter stopped.
+exit 0
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
+dcd running: 0
+
+## 14 status, not running
+$ DownloadCenter.sh status
+  dcd not running
+exit 1
+dcd running: 0
+
+## 15 the watchdog: dcd has ended
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> log_tool -t1 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd was not running; restarting
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 0 1 <now>
+dcd running: 1
+
+## 16 the watchdog: ended again within the hour
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 1 2 <now>
+dcd running: 1
+
+## 17 the watchdog: ended again after more than an hour
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> log_tool -t1 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd was not running; restarting (5 restarts since the last message)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 0 1 <now>
+dcd running: 1
+
+## 18 the watchdog: dcd does not start
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> log_tool -t1 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd was not running; restarting; it did not start: another copy of dcd is running
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 0 1 <now>
+dcd running: 0
+
+## 19 the watchdog: a start or stop is under way
+$ DownloadCenter.sh watchdog
+exit 0
+dcd running: 0
+
+## 20 the watchdog: a start or stop has been under way for years
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 1 2 <now>
+dcd running: 1
+
+## 21 the watchdog: a lock left behind
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> log_tool -t1 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd was not running; restarting
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | first line
+      | another copy of dcd is running
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 0 1 <now>
+dcd running: 1
+
+## 22 twelve watchdogs at once and a lock left behind, ten times
+dcd running: 1
+
+## 23 the watchdog: dcd has ended, 2 restarts in a row, the last 60 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 8 3 <now>
+dcd running: 1
+
+## 24 the watchdog: dcd has ended, 3 restarts in a row, the last 60 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+dcd running: 0
+
+## 25 the watchdog: dcd has ended, 3 restarts in a row, the last 120 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 8 4 <now>
+dcd running: 1
+
+## 26 the watchdog: dcd has ended, 6 restarts in a row, the last 600 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+dcd running: 0
+
+## 27 the watchdog: dcd has ended, 6 restarts in a row, the last 900 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 8 7 <now>
+dcd running: 1
+
+## 28 the watchdog: dcd has ended, 9 restarts in a row, the last 3600 seconds ago
+$ DownloadCenter.sh watchdog
+exit 0
+> sleep 1  (fewer than 10 times)
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | serving
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | <date> dcd was not running: pid file '<pid>', ready '<pid>'
+      | serving
+      | serving
+      | serving
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 8 1 <now>
+dcd running: 1
+
+## 29 the watchdog: dcd does not answer
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/silent
+      | 1
+dcd running: 1
+
+## 30 the watchdog: it answers again
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/silent
+dcd running: 1
+
+## 31 the watchdog: dcd says for the third time that something is wrong
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz  (2 times)
+> sleep 1  (fewer than 10 times)
+> log_tool -t1 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd did not answer; restarting
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+  /etc/default_config/apache/extra/apache-downloadcenter.conf: written again, the same
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | stopping
+      | serving
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/watchdog.log
+      | <date> dcd did not answer: pid file '<pid>', ready '<pid>'
+      | <ps line of dcd>
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/silent
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/watchdog
+      | <now> 0 1 <now>
+dcd running: 1
+
+## 32 the watchdog: nothing to ask dcd with
+$ DownloadCenter.sh watchdog
+exit 0
+> curl -q -s -f -o /dev/null --noproxy * -m 10 http://127.0.0.1:18780/DownloadCenter/healthz
+dcd running: 1
+
+## 33 the watchdog: dcd is still starting
+$ DownloadCenter.sh watchdog
+exit 0
+dcd running: 1
+
+## 34 start: dcd ends at once
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (fewer than 10 times)
+> log_tool -t2 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd did not start: another copy of dcd is running
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.png
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-bt (was 0775 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dcd (was 0644 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem (was 0664 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/http_port
+      | 18780
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | first line
+      | another copy of dcd is running
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 0
+
+## 35 start: dcd takes long
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (10 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.png
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-bt (was 0775 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dcd (was 0644 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem (was 0664 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/http_port
+      | 18780
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 1
+
+## 36 start without dcd
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t2 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd binary missing
+> log_tool -t2 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] dcd did not start: 
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.png
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-bt (was 0775 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem (was 0664 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/http_port
+      | 18780
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 0
+
+## 37 start: another start or stop is under way
+$ DownloadCenter.sh start
+  DownloadCenter: another start or stop is still running.
+exit 1
+> sleep 1  (90 times)
+dcd running: 0
+
+## 38 stop: another start or stop is under way
+$ DownloadCenter.sh stop
+  DownloadCenter stopped.
+exit 0
+> sleep 1  (15 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> sleep 1  (fewer than 10 times)
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+- /etc/default_config/apache/extra/apache-downloadcenter.conf
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | stopping
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+dcd running: 0
+
+## 39 stop: dcd does not end
+$ DownloadCenter.sh stop
+  DownloadCenter stopped.
+exit 0
+> crontab /etc/config/crontab
+> crond.sh restart
+> sleep 1  (45 times)
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+- /etc/default_config/apache/extra/apache-downloadcenter.conf
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+- /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+dcd running: 0
+
+## 40 start on another port
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (fewer than 10 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18790 (umask 0077, stdin /dev/null)
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18790/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18790/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18790/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_80.png
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.gif
++ file 0644 0:0 /home/httpd/RSS/images/DownloadCenter_gray.png
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-bt (was 0775 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dcd (was 0644 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/certs/cacert.pem (was 0664 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 1
+
+## 41 restart
+$ DownloadCenter.sh restart
+  DownloadCenter stopped.
+  DownloadCenter started.
+exit 0
+> crontab /etc/config/crontab
+> crond.sh restart
+> sleep 1  (fewer than 10 times)
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] stopped
+> sleep 1  (fewer than 10 times)
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxy -k graceful -f /etc/apache-sys-proxy.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (fewer than 10 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18790 (umask 0077, stdin /dev/null)
+  /etc/config/crontab: written again, the same
+  /etc/config/qpkg.conf: written again, the same
+  /etc/default_config/apache/extra/apache-downloadcenter.conf: written again, the same
+  /home/httpd/RSS/images/DownloadCenter.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter.png: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_80.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_80.png: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_gray.gif: written again, the same
+  /home/httpd/RSS/images/DownloadCenter_gray.png: written again, the same
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
+      | stopping
+      | serving
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
+M file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+dcd running: 1
+
+## 42 proxy_auth is too short, http_port is not a number
+proxy_auth: a new one, 32 hexadecimal digits, 600; in the Apache configuration: true; http_port: 18780
+
+## 43 proxy_auth is not hexadecimal, http_port is not a number
+proxy_auth: a new one, 32 hexadecimal digits, 600; in the Apache configuration: true; http_port: 18780
+
+## 44 proxy_auth is missing, http_port is not a number
+proxy_auth: a new one, 32 hexadecimal digits, 600; in the Apache configuration: true; http_port: 18780
+
+## 45 start: no web server without TLS, no RSS images, no dc-bt, certs is a link
+$ DownloadCenter.sh start
+  DownloadCenter started.
+exit 0
+> setcfg DownloadCenter Web_Port -1 -f /etc/config/qpkg.conf
+> apache_proxys -k graceful -f /etc/apache-sys-proxy-ssl.conf
+> sleep 1  (fewer than 10 times)
+> crontab /etc/config/crontab
+> crond.sh restart
+> log_tool -t0 -uSystem -p127.0.0.1 -mlocalhost -a [DownloadCenter] started
+> dcd serve -root /share/CACHEDEV1_DATA/.qpkg/DownloadCenter -port 18780 (umask 0077, stdin /dev/null)
+M file 0644 0:0 /etc/config/crontab
+      | # before
+      | 0 3 * * * /sbin/other
+      | * * * * * /bin/sh /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh watchdog >/dev/null 2>&1
+M file 0644 0:0 /etc/config/qpkg.conf
+      | [Other]
+      | Web_Port = 5
+      | [DownloadCenter]
+      | Name = DownloadCenter
+      | Enable = TRUE
+      | Web_Port = -1
+      | Install_Path = /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
++ file 0600 0:0 /etc/default_config/apache/extra/apache-downloadcenter.conf
+      | # DownloadCenter QPKG - UI, REST API and event stream, served by dcd
+      | ProxyPass /DownloadCenter/api/v1/events/stream http://127.0.0.1:18780/DownloadCenter/api/v1/events/stream retry=0 timeout=86400 flushpackets=on
+      | ProxyPass /DownloadCenter http://127.0.0.1:18780/DownloadCenter retry=0 timeout=600 keepalive=On
+      | ProxyPassReverse /DownloadCenter http://127.0.0.1:18780/DownloadCenter
+      | <Location "/DownloadCenter">
+      |     SetEnv no-gzip 1
+      |     <IfModule headers_module>
+      |         RequestHeader set X-DC-Auth "00112233445566778899aabbccddeeff"
+      |         RequestHeader set X-DC-Scheme "expr=%{REQUEST_SCHEME}"
+      |         RequestHeader unset X-DC-Remote
+      |         RequestHeader set X-DC-Remote "expr=%{REMOTE_ADDR}"
+      |     </IfModule>
+      |     # Without these headers nothing reaches dcd (an error here would stop the
+      |     # whole QTS web server instead)
+      |     <IfModule !headers_module>
+      |         Require all denied
+      |     </IfModule>
+      | </Location>
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dc-dl (was 0644 0:0)
+M file 0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/bin/dcd (was 0644 0:0)
+M dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data (was 0755 0:0)
++ file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/http_port
+      | 18780
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+      | serving
++ dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+      | <pid>
++ file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/ready
+      | <pid>
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/index.html (was 0664 0:0)
+M file 0644 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/web/js/app.js (was 0666 1002:100)
+dcd running: 1
+
+## 46 no such command
+$ DownloadCenter.sh reload
+  Usage: /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh {start|stop|restart|status|watchdog}
+exit 1
+dcd running: 1
+
+## 47 no command
+$ DownloadCenter.sh 
+  Usage: /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/DownloadCenter.sh {start|stop|restart|status|watchdog}
+exit 1
+dcd running: 1

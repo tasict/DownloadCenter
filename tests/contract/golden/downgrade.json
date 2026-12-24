@@ -1,0 +1,1185 @@
+{
+ "stop, delivered at first": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    }
+   },
+   "staging": []
+  }
+ },
+ "stop, 1.5.1 has gone on": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "dropped": {
+   "delivered": null,
+   "staging": []
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "back": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "half": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "rests": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  }
+ },
+ "stop, links": {
+  "url": true,
+  "long": true
+ },
+ "stop, back again": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "back": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "half": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "rests": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "later": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  }
+ },
+ "stop, tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "back stop",
+    "seeding",
+    "Download/back stop",
+    null
+   ],
+   [
+    "chosen stop",
+    "seeding",
+    "Download/chosen stop",
+    null
+   ],
+   [
+    "gone stop",
+    "seeding",
+    "Download/gone stop",
+    null
+   ],
+   [
+    "half stop",
+    "seeding",
+    "Download/half stop",
+    null
+   ],
+   [
+    "kept stop",
+    "seeding",
+    "Download/kept stop",
+    null
+   ],
+   [
+    "later stop",
+    "seeding",
+    "Download/later stop",
+    null
+   ],
+   [
+    "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+    "done",
+    "Download/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+    null
+   ],
+   [
+    "rests stop",
+    "seeding",
+    "Download/rests stop",
+    null
+   ],
+   [
+    "url-stop.bin",
+    "done",
+    "Download/url-stop.bin",
+    null
+   ]
+  ]
+ },
+ "stop, kept: seeded to somebody": true,
+ "stop, half: seeded to somebody": true,
+ "stop, chosen: seeded to somebody": true,
+ "stop, left": {
+  "delivered": [],
+  "staging": []
+ },
+ "kill, delivered at first": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 1,
+     "right": true
+    }
+   },
+   "staging": []
+  }
+ },
+ "kill, 1.5.1 has gone on": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "dropped": {
+   "delivered": null,
+   "staging": []
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "back": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "half": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "rests": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  }
+ },
+ "kill, links": {
+  "url": true,
+  "long": true
+ },
+ "kill, back again": {
+  "kept": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "gone": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "back": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>"
+   ]
+  },
+  "chosen": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "half": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "rests": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  },
+  "later": {
+   "delivered": {
+    "a.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/b.bin": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    },
+    "sub/deep": {
+     "owner": "0:0",
+     "mode": "775"
+    },
+    "sub/deep/c.txt": {
+     "owner": "0:0",
+     "mode": "664",
+     "names": 2,
+     "right": true
+    }
+   },
+   "staging": [
+    "<hash>.seed"
+   ]
+  }
+ },
+ "kill, tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "back kill",
+    "seeding",
+    "Download/back kill",
+    null
+   ],
+   [
+    "chosen kill",
+    "seeding",
+    "Download/chosen kill",
+    null
+   ],
+   [
+    "gone kill",
+    "seeding",
+    "Download/gone kill",
+    null
+   ],
+   [
+    "half kill",
+    "seeding",
+    "Download/half kill",
+    null
+   ],
+   [
+    "kept kill",
+    "seeding",
+    "Download/kept kill",
+    null
+   ],
+   [
+    "later kill",
+    "seeding",
+    "Download/later kill",
+    null
+   ],
+   [
+    "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+    "done",
+    "Download/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+    null
+   ],
+   [
+    "rests kill",
+    "seeding",
+    "Download/rests kill",
+    null
+   ],
+   [
+    "url-kill.bin",
+    "done",
+    "Download/url-kill.bin",
+    null
+   ]
+  ]
+ },
+ "kill, kept: seeded to somebody": true,
+ "kill, half: seeded to somebody": true,
+ "kill, chosen: seeded to somebody": true,
+ "kill, left": {
+  "delivered": [],
+  "staging": []
+ },
+ "the log says nothing of a panic": true
+}

@@ -1,0 +1,741 @@
+{
+ "nothing chosen, no default": {
+  "state": "done",
+  "error": null,
+  "proxy": "auto",
+  "asked": []
+ },
+ "http": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/f/2000/p2.bin?close hal:p:w/d@"
+  ]
+ },
+ "http, https": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http CONNECT files.example.com:443 hal:p:w/d@"
+  ]
+ },
+ "http, a big file": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/f/9000000/p4.bin?close hal:p:w/d@"
+  ]
+ },
+ "http, FTP": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http HEAD ftp://ftp:secret@files.lan/2000/p5.bin hal:p:w/d@",
+   "http GET ftp://ftp:secret@files.lan/2000/p5.bin hal:p:w/d@"
+  ]
+ },
+ "socks5": {
+  "state": "done",
+  "error": null,
+  "proxy": "sock",
+  "proxy_name": "SOCK",
+  "asked": [
+   "socks5 CONNECT 10.77.0.2:80 sue:sesame"
+  ]
+ },
+ "socks5, https": {
+  "state": "done",
+  "error": null,
+  "proxy": "sock",
+  "proxy_name": "SOCK",
+  "asked": [
+   "socks5 CONNECT 11.22.33.44:443 sue:sesame"
+  ]
+ },
+ "socks5, FTP": {
+  "state": "done",
+  "error": null,
+  "proxy": "sock",
+  "proxy_name": "SOCK",
+  "asked": [
+   "socks5 CONNECT 10.77.0.2:21 sue:sesame",
+   "socks5 CONNECT 10.77.0.2:<port> sue:sesame"
+  ]
+ },
+ "socks5, names sent along": {
+  "state": "done",
+  "error": null,
+  "proxy": "sockdns",
+  "proxy_name": "SOCKDNS",
+  "asked": [
+   "socks5 CONNECT files.lan:80 "
+  ]
+ },
+ "socks5, the names of the world": {
+  "state": "error",
+  "error": {
+   "code": "proxy_unreachable",
+   "message": "Cannot connect to the proxy server; the task will not fall back to a direct connection. Check Settings › Downloads › Proxy server."
+  },
+  "proxy": "sockdns",
+  "proxy_name": "SOCKDNS",
+  "asked": [
+   "socks5 CONNECT nowhere.example.com:80 "
+  ]
+ },
+ "a redirect": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/r/302?to=https%3A%2F%2Ffiles.example.com%2Ff%2F2000%2Fp11.bin?close hal:p:w/d@",
+   "http CONNECT files.example.com:443 hal:p:w/d@"
+  ]
+ },
+ "none": {
+  "state": "done",
+  "error": null,
+  "proxy": "none",
+  "asked": []
+ },
+ "the profile of a site": {
+  "state": "done",
+  "error": null,
+  "proxy": "auto",
+  "proxy_name": "SITE",
+  "asked": [
+   "http GET http://www.example.com/f/2000/p13.bin?close site:"
+  ]
+ },
+ "none for a site with a profile": {
+  "state": "done",
+  "error": null,
+  "proxy": "none",
+  "asked": []
+ },
+ "one that is not there": {
+  "status": 400,
+  "json": {
+   "error": {
+    "code": "proxy_gone",
+    "message": "The proxy this task uses was deleted; choose another proxy in the task details"
+   }
+  }
+ },
+ "refuses the connection": {
+  "state": "error",
+  "error": {
+   "code": "proxy_unreachable",
+   "message": "Cannot connect to the proxy server; the task will not fall back to a direct connection. Check Settings › Downloads › Proxy server."
+  },
+  "proxy": "dead",
+  "proxy_name": "DEAD",
+  "asked": []
+ },
+ "refuses the name": {
+  "state": "error",
+  "error": {
+   "code": "dl_22",
+   "message": "Invalid server response (status=407)"
+  },
+  "proxy": "wrong",
+  "proxy_name": "WRONG",
+  "asked": []
+ },
+ "refuses the name, https": {
+  "state": "error",
+  "error": {
+   "code": "proxy_unreachable",
+   "message": "Cannot connect to the proxy server; the task will not fall back to a direct connection. Check Settings › Downloads › Proxy server."
+  },
+  "proxy": "wrong",
+  "proxy_name": "WRONG",
+  "asked": []
+ },
+ "socks5 refuses the connection": {
+  "state": "error",
+  "error": {
+   "code": "proxy_unreachable",
+   "message": "Cannot connect to the proxy server; the task will not fall back to a direct connection. Check Settings › Downloads › Proxy server."
+  },
+  "proxy": "deadsock",
+  "proxy_name": "DEADSOCK",
+  "asked": []
+ },
+ "socks5 refuses the name": {
+  "state": "error",
+  "error": {
+   "code": "proxy_unreachable",
+   "message": "Cannot connect to the proxy server; the task will not fall back to a direct connection. Check Settings › Downloads › Proxy server."
+  },
+  "proxy": "wrongsock",
+  "proxy_name": "WRONGSOCK",
+  "asked": []
+ },
+ "host on the no-proxy list": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "asked": []
+ },
+ "choices of admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": true,
+   "can_direct": true,
+   "default": "",
+   "profiles": [
+    {
+     "id": "web",
+     "name": "WEB",
+     "type": "http"
+    },
+    {
+     "id": "sock",
+     "name": "SOCK",
+     "type": "socks5"
+    },
+    {
+     "id": "sockdns",
+     "name": "SOCKDNS",
+     "type": "socks5"
+    },
+    {
+     "id": "site",
+     "name": "SITE",
+     "type": "http"
+    },
+    {
+     "id": "dead",
+     "name": "DEAD",
+     "type": "http"
+    },
+    {
+     "id": "wrong",
+     "name": "WRONG",
+     "type": "http"
+    },
+    {
+     "id": "deadsock",
+     "name": "DEADSOCK",
+     "type": "socks5"
+    },
+    {
+     "id": "wrongsock",
+     "name": "WRONGSOCK",
+     "type": "socks5"
+    }
+   ],
+   "torrents": ""
+  }
+ },
+ "choices of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": true,
+   "can_direct": true,
+   "default": "",
+   "profiles": [
+    {
+     "id": "web",
+     "name": "WEB",
+     "type": "http"
+    }
+   ],
+   "torrents": ""
+  }
+ },
+ "alice: http": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/f/2000/p22.bin?close hal:p:w/d@"
+  ]
+ },
+ "alice: not for users": {
+  "status": 403,
+  "json": {
+   "error": {
+    "code": "proxy_not_allowed",
+    "message": "This proxy cannot be used"
+   }
+  }
+ },
+ "alice: the profile of a site": {
+  "state": "done",
+  "error": null,
+  "proxy": "auto",
+  "proxy_name": "SITE",
+  "asked": [
+   "http GET http://www.example.com/f/2000/p24.bin?close site:"
+  ]
+ },
+ "alice: none": {
+  "state": "done",
+  "error": null,
+  "proxy": "none",
+  "asked": []
+ },
+ "alice: to the NAS through a proxy": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address 10.77.0.1 is not allowed)"
+  },
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": []
+ },
+ "alice: to the NAS through a proxy, by a redirect": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address 10.77.0.1 is not allowed)"
+  },
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/r/302?to=http%3A%2F%2Fnas.lan%3A8899%2Fp27.bin?close hal:p:w/d@"
+  ]
+ },
+ "alice, a proxy required: none": {
+  "status": 403,
+  "json": {
+   "error": {
+    "code": "proxy_required",
+    "message": "The administrator requires regular users to use a proxy, and none is available for this task"
+   }
+  }
+ },
+ "alice, a proxy required: no default": {
+  "status": 403,
+  "json": {
+   "error": {
+    "code": "proxy_required",
+    "message": "The administrator requires regular users to use a proxy, and none is available for this task"
+   }
+  }
+ },
+ "alice, a proxy required: on the no-proxy list": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "asked": []
+ },
+ "alice, a proxy required: http": {
+  "state": "done",
+  "error": null,
+  "proxy": "web",
+  "proxy_name": "WEB",
+  "asked": [
+   "http GET http://files.lan/f/2000/p31.bin?close hal:p:w/d@"
+  ]
+ },
+ "admin, a proxy required: none": {
+  "state": "done",
+  "error": null,
+  "proxy": "none",
+  "asked": []
+ },
+ "choices of alice, a proxy required": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": true,
+   "can_direct": false,
+   "default": "",
+   "profiles": [
+    {
+     "id": "web",
+     "name": "WEB",
+     "type": "http"
+    }
+   ],
+   "torrents": ""
+  }
+ },
+ "check by alice, a proxy required": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "http://files.lan/f/10/c.bin",
+     "kind": "url",
+     "status": "new",
+     "name": "c.bin"
+    }
+   ]
+  }
+ },
+ "page links by alice, a proxy required": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "The web page responded with 404 Not Found"
+   }
+  }
+ },
+ "page links by alice, a proxy required and none for the page": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_required",
+    "message": "The administrator requires regular users to use a proxy, and none is available for this task"
+   }
+  }
+ },
+ "alice, the default is not for users to choose": {
+  "state": "done",
+  "error": null,
+  "proxy": "auto",
+  "proxy_name": "SOCK",
+  "asked": [
+   "http CONNECT 11.22.33.44:80 site:",
+   "socks5 CONNECT 10.77.0.2:80 sue:sesame"
+  ]
+ },
+ "admin, the default": {
+  "state": "done",
+  "error": null,
+  "proxy": "auto",
+  "proxy_name": "SOCK",
+  "asked": [
+   "socks5 CONNECT 10.77.0.2:80 sue:sesame"
+  ]
+ },
+ "choices of alice, with a default": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": true,
+   "can_direct": false,
+   "default": "SOCK",
+   "profiles": [
+    {
+     "id": "web",
+     "name": "WEB",
+     "type": "http"
+    }
+   ],
+   "torrents": ""
+  }
+ },
+ "change: not for users": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_not_allowed",
+    "message": "This proxy cannot be used"
+   }
+  }
+ },
+ "change: not there": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_gone",
+    "message": "The proxy this task uses was deleted; choose another proxy in the task details"
+   }
+  }
+ },
+ "change: the same": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "proxy": "web"
+  }
+ },
+ "change: the same asks nothing": [],
+ "change: none, a proxy required": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_required",
+    "message": "The administrator requires regular users to use a proxy, and none is available for this task"
+   }
+  }
+ },
+ "change: none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "proxy": "none"
+  }
+ },
+ "changed: goes on without a proxy": {
+  "state": "done",
+  "error": null,
+  "proxy": "none",
+  "asked": []
+ },
+ "changed: the log": [
+  "Added",
+  "Proxy setting changed",
+  "Done"
+ ],
+ "a task whose profile is gone": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "proxy": "web",
+   "proxy_error": "The proxy this task uses was deleted; choose another proxy in the task details"
+  }
+ },
+ "a task whose profile is gone: started": {
+  "state": "error",
+  "error": {
+   "code": "add",
+   "message": "The proxy this task uses was deleted; choose another proxy in the task details"
+  },
+  "proxy": "web"
+ },
+ "test: http": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7"
+  }
+ },
+ "test: socks5": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7",
+   "udp": true
+  }
+ },
+ "test: a saved one": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7"
+  }
+ },
+ "test: a saved one, another password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7"
+  }
+ },
+ "test: a saved one, an empty password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7",
+   "udp": true
+  }
+ },
+ "test: a saved one, another name: its password stays here": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "ip": "198.51.100.7"
+  }
+ },
+ "test: what the proxies were asked": [
+  "http CONNECT api.ipify.org:443 ",
+  "socks5 CONNECT api.ipify.org:443 ",
+  "socks5 UDP 0.0.0.0:0 ",
+  "http CONNECT api.ipify.org:443 hal:p:w/d@",
+  "http CONNECT api.ipify.org:443 hal:x",
+  "socks5 CONNECT api.ipify.org:443 sue:sesame",
+  "socks5 UDP 0.0.0.0:0 sue:sesame",
+  "http CONNECT api.ipify.org:443 eve:"
+ ],
+ "test: refuses the name": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "Get \"https://api.ipify.org\": Proxy Authentication Required"
+  }
+ },
+ "test: socks5 refuses the name": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "socks5: authentication failed"
+  }
+ },
+ "test: refuses the connection": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "Get \"https://api.ipify.org\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused"
+  }
+ },
+ "test: socks5 refuses the connection": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "socks5: server connection failed"
+  }
+ },
+ "test: a name that is not there": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "Get \"https://api.ipify.org\": proxyconnect tcp: dial tcp: lookup nowhere.lan on 10.77.0.2:53: no such host"
+  }
+ },
+ "test: port too high": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Enter the proxy server and port"
+   }
+  }
+ },
+ "test: no JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "messages": [
+  "socks5 CONNECT www.example.com:443 sue:sesame"
+ ]
+}

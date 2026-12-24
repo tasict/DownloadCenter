@@ -1,0 +1,681 @@
+{
+ "other case": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "a79e6a5925b48a2a7797ccfe83037e30a27ce1f0",
+   "merged": false,
+   "name": "0.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/0.bin",
+     "id": "a79e6a5925b48a2a7797ccfe83037e30a27ce1f0",
+     "name": "0.bin"
+    }
+   ]
+  }
+ },
+ "repeated key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "e25d2677e3ba7f576d3beb967e2279d6cba91026",
+   "merged": false,
+   "name": "1.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/1.bin",
+     "id": "e25d2677e3ba7f576d3beb967e2279d6cba91026",
+     "name": "1.bin"
+    }
+   ]
+  }
+ },
+ "unknown keys": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "08e353fe010b80f92eca196abc1093a9ece132f7",
+   "merged": false,
+   "name": "2.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/2.bin",
+     "id": "08e353fe010b80f92eca196abc1093a9ece132f7",
+     "name": "2.bin"
+    }
+   ]
+  }
+ },
+ "null values": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "3e8ac4434166ccab24f2ae68213be67bde4973f3",
+   "merged": false,
+   "name": "3.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/3.bin",
+     "id": "3e8ac4434166ccab24f2ae68213be67bde4973f3",
+     "name": "3.bin"
+    }
+   ]
+  }
+ },
+ "no content type": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "7eccf8e7f97264ad004943bb4a3cd0ac5816dd49",
+   "merged": false,
+   "name": "4.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/4.bin",
+     "id": "7eccf8e7f97264ad004943bb4a3cd0ac5816dd49",
+     "name": "4.bin"
+    }
+   ]
+  }
+ },
+ "form content type": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "bfd9ab748202513188a7789c11335612d9a76b46",
+   "merged": false,
+   "name": "5.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/5.bin",
+     "id": "bfd9ab748202513188a7789c11335612d9a76b46",
+     "name": "5.bin"
+    }
+   ]
+  }
+ },
+ "number for text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "text for list": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "text for boolean": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "list as body": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "null as body": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No links to add"
+   }
+  }
+ },
+ "text as body": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "empty body": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No links to add"
+   }
+  }
+ },
+ "spaces": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "text after it": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "two bodies": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "cut off": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "escapes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "28c54fcb0c76fedb0acc61d8e6170a6c5af7c0f1",
+   "merged": false,
+   "name": "é😀.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/é😀.bin",
+     "id": "28c54fcb0c76fedb0acc61d8e6170a6c5af7c0f1",
+     "name": "é😀.bin"
+    }
+   ]
+  }
+ },
+ "invalid UTF-8": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "03113a944a167c731efa5b4b5e84416e281824aa",
+   "merged": false,
+   "name": "aÿþb.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/bad.bin",
+     "id": "03113a944a167c731efa5b4b5e84416e281824aa",
+     "name": "aÿþb.bin"
+    }
+   ]
+  }
+ },
+ "invalid UTF-8 bytes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "c315233df72cce161666d7250c6f8c84c469362b",
+   "merged": false,
+   "name": "a��b.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/bytes.bin",
+     "id": "c315233df72cce161666d7250c6f8c84c469362b",
+     "name": "a��b.bin"
+    }
+   ]
+  }
+ },
+ "control characters": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "85e861431f4470dfa01837a50127e1e2c77190dc",
+   "merged": false,
+   "name": "a\u0007b\nc d<&>\"e.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/control.bin",
+     "id": "85e861431f4470dfa01837a50127e1e2c77190dc",
+     "name": "a\u0007b\nc d<&>\"e.bin"
+    }
+   ]
+  },
+  "raw": "{\"id\":\"85e861431f4470dfa01837a50127e1e2c77190dc\",\"merged\":false,\"name\":\"a\\u0007b\\nc\\u2028d\\u003c\\u0026\\u003e\\\"e.bin\",\"results\":[{\"source\":\"http://files.lan/f/1/control.bin\",\"id\":\"85e861431f4470dfa01837a50127e1e2c77190dc\",\"name\":\"a\\u0007b\\nc\\u2028d\\u003c\\u0026\\u003e\\\"e.bin\"}]}\n"
+ },
+ "names": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "0.bin",
+   "1.bin",
+   "2.bin",
+   "3.bin",
+   "4.bin",
+   "5.bin",
+   "é😀.bin",
+   "aÿþb.bin",
+   "a��b.bin",
+   "a\u0007b\nc d<&>\"e.bin"
+  ]
+ },
+ "4 MiB body": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "d570a4a790cc9e449e58cebb5db62fd28ce294f5",
+   "merged": false,
+   "name": "big.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/big.bin",
+     "id": "d570a4a790cc9e449e58cebb5db62fd28ce294f5",
+     "name": "big.bin"
+    }
+   ]
+  }
+ },
+ "a byte more": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "deep body": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "2bbc9e8f36b65a0f4cff5646db6bc89d81d3a157",
+   "merged": false,
+   "name": "deep.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/1/deep.bin",
+     "id": "2bbc9e8f36b65a0f4cff5646db6bc89d81d3a157",
+     "name": "deep.bin"
+    }
+   ]
+  }
+ },
+ "too deep body": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch fraction": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch exponent": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch whole fraction": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch huge": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch largest": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "patch negative": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "patch text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "patch position fraction": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "patch position negative": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "patch position null": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "patch position list": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "pause not json": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "state": "paused",
+   "wake": 0
+  }
+ },
+ "pause fraction": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "state": "paused",
+   "wake": 0
+  }
+ },
+ "pause minutes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "state": "paused",
+   "wake": "<unix time>"
+  }
+ },
+ "pause negative": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "state": "paused",
+   "wake": 0
+  }
+ },
+ "pause empty": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "state": "paused",
+   "wake": 0
+  }
+ },
+ "token null lists": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "scopes": [
+    "tasks:read"
+   ],
+   "folders": null
+  }
+ },
+ "token repeated scope": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "scopes": [
+    "tasks:read",
+    "tasks:read"
+   ],
+   "folders": null
+  }
+ }
+}

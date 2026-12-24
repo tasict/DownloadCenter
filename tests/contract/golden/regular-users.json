@@ -1,0 +1,817 @@
+{
+ "add by alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "6b7d69e6ce0e83f79cb50a332393fe97055a9b26",
+   "merged": false,
+   "name": "alice.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/100/alice.bin",
+     "id": "6b7d69e6ce0e83f79cb50a332393fe97055a9b26",
+     "name": "alice.bin"
+    }
+   ]
+  }
+ },
+ "as alice sees it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<alice task>",
+    "name": "alice.bin",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/100/alice.bin",
+    "owner": "alice",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 100,
+    "done": 100,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "home/Download",
+    "move_to": "",
+    "location": "home/Download/alice.bin",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false,
+    "bitfield": "80",
+    "pieces": 1
+   },
+   "trackers": null
+  }
+ },
+ "as admin sees it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<alice task>",
+    "name": "alice.bin",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/100/alice.bin",
+    "owner": "alice",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 100,
+    "done": 100,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "homes/alice/Download",
+    "move_to": "",
+    "location": "homes/alice/Download/alice.bin",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "proxy": "auto",
+    "skip_cert_check": false,
+    "bitfield": "80",
+    "pieces": 1
+   },
+   "trackers": null
+  }
+ },
+ "folder for alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "file": "alice.bin",
+   "path": "home/Download"
+  }
+ },
+ "folder for admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "file": "alice.bin",
+   "path": "homes/alice/Download"
+  }
+ },
+ "files of alice": {
+  "folder": {
+   "uid": 1002,
+   "gid": 100,
+   "mode": "755",
+   "size": 60
+  },
+  "file": {
+   "uid": 1002,
+   "gid": 100,
+   "mode": "664",
+   "size": 100
+  }
+ },
+ "add with folder \"\"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "0f7d17f40962ca4e4c83a20b38524844f270795b",
+   "merged": false,
+   "name": "folder-.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/folder-.bin",
+     "id": "0f7d17f40962ca4e4c83a20b38524844f270795b",
+     "name": "folder-.bin"
+    }
+   ]
+  }
+ },
+ "add with folder \"list\"": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add with folder \"Download\"": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add with folder \"home/Download\"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "50e5c2fa2f28f33db379d6e64833b3d39a1248a5",
+   "merged": false,
+   "name": "Download.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/folder-home%2FDownload.bin",
+     "id": "50e5c2fa2f28f33db379d6e64833b3d39a1248a5",
+     "name": "Download.bin"
+    }
+   ]
+  }
+ },
+ "add with folder \"/home/Download\"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "38485f4a2f46d6d9bf2df3d263c082469fe571c1",
+   "merged": false,
+   "name": "Download.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/folder-%2Fhome%2FDownload.bin",
+     "id": "38485f4a2f46d6d9bf2df3d263c082469fe571c1",
+     "name": "Download.bin"
+    }
+   ]
+  }
+ },
+ "add with folder \"Public\"": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add with folder \"homes/alice/Download\"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "032631c29c42d155f5ae81379b7639ead821be30",
+   "merged": false,
+   "name": "Download.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/folder-homes%2Falice%2FDownload.bin",
+     "id": "032631c29c42d155f5ae81379b7639ead821be30",
+     "name": "Download.bin"
+    }
+   ]
+  }
+ },
+ "add with folder \"homes/bob\"": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add with folder \"/share/homes/alice/Download\"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "faafe9069c1c95ff5d6440f357dc0b254b0a9cf9",
+   "merged": false,
+   "name": "Download.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/folder-%2Fshare%2Fhomes%2Falice%2FDownload.bin",
+     "id": "faafe9069c1c95ff5d6440f357dc0b254b0a9cf9",
+     "name": "Download.bin"
+    }
+   ]
+  }
+ },
+ "add with a move": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add with an empty move": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "954544601811aa3e8953c07c798e13a45d0db565",
+   "merged": false,
+   "name": "nomove.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/nomove.bin",
+     "id": "954544601811aa3e8953c07c798e13a45d0db565",
+     "name": "nomove.bin"
+    }
+   ]
+  }
+ },
+ "add with headers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "6d25488d5e325ee0f0cca1d2185bb875572ad3d3",
+   "merged": false,
+   "name": "headers.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/3/headers.bin",
+     "id": "6d25488d5e325ee0f0cca1d2185bb875572ad3d3",
+     "name": "headers.bin"
+    }
+   ]
+  }
+ },
+ "add by bob": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "e3a2029071cc4b82efa65d2da2874c6aee4eb36d",
+   "merged": false,
+   "name": "bob.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/101/bob.bin",
+     "id": "e3a2029071cc4b82efa65d2da2874c6aee4eb36d",
+     "name": "bob.bin"
+    }
+   ]
+  }
+ },
+ "as bob sees it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<bob task>",
+    "name": "bob.bin",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/101/bob.bin",
+    "owner": "bob",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 9,
+    "size": 101,
+    "done": 101,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Public",
+    "move_to": "",
+    "location": "Public/bob.bin",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false,
+    "bitfield": "80",
+    "pieces": 1
+   },
+   "trackers": null
+  }
+ },
+ "files of bob": {
+  "file": {
+   "uid": 1003,
+   "gid": 100,
+   "mode": "664",
+   "size": 101
+  }
+ },
+ "add the same address by another account": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "duplicate_other_owner",
+    "message": "Another user is already downloading this torrent"
+   }
+  }
+ },
+ "alice asks for /tasks/bob": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "alice asks for /tasks/bob/files": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "alice asks for /tasks/bob/preview": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "alice removes bob's": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "alice filters by owner": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": []
+ },
+ "admin filters by owner": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "bob.bin"
+  ]
+ },
+ "reach the address, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach the address, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach the address, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach loopback, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach loopback, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach loopback, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach a name, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach a name, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach a name, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach a number, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach a number, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach a number, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach IPv6 loopback, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach IPv6 loopback, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach IPv6 loopback, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach mapped IPv4, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach mapped IPv4, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach mapped IPv4, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach a redirect, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach a redirect, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach a redirect, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach localhost, alice": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Download Center"
+ },
+ "reach localhost, admin": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "reach localhost, token of admin": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "API: test"
+ },
+ "reach via webmcp": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "AI agent"
+ },
+ "reach via link": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (address is not allowed)"
+  },
+  "caller": "Link"
+ },
+ "reach via widget": {
+  "state": "done",
+  "error": null,
+  "caller": "Deskpane"
+ },
+ "reach via nonsense": {
+  "state": "done",
+  "error": null,
+  "caller": "Download Center"
+ },
+ "extract from the NAS, alice": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "code": "fetch_failed",
+   "message": "Cannot read this web page: Get \"http://10.77.0.1:8899/\": address 10.77.0.1 is not allowed: address not allowed"
+  }
+ },
+ "extract from the NAS, admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "links",
+   "page"
+  ]
+ },
+ "extract from the NAS, token": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "code": "fetch_failed",
+   "message": "Cannot read this web page: Get \"http://10.77.0.1:8899/\": address 10.77.0.1 is not allowed: address not allowed"
+  }
+ }
+}

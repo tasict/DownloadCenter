@@ -1,0 +1,619 @@
+{
+ "alice: what is bob's": {
+  "PATCH /accounts/{id}": "404 not_found",
+  "DELETE /accounts/{id}": "404 not_found",
+  "POST /accounts/{id}/verify": "404 not_found",
+  "PATCH /tokens/{id}": "404 not_found",
+  "POST /tokens/{id}/regenerate": "404 not_found",
+  "DELETE /tokens/{id}": "200",
+  "GET /tasks/{id}/preview-info": "404 not_found",
+  "GET /tasks/{id}/preview": "404 not_found",
+  "GET /tasks/{id}/archive": "404 not_found",
+  "GET /tasks/{id}": "404 not_found",
+  "GET /tasks/{id}/files": "404 not_found",
+  "GET /tasks/{id}/peers": "404 not_found",
+  "GET /tasks/{id}/folder": "404 not_found",
+  "GET /tasks/{id}/log": "404 not_found",
+  "GET /tasks/{id}/torrent": "404 not_found",
+  "POST /tasks/{id}/pause": "404 not_found",
+  "POST /tasks/{id}/resume": "404 not_found",
+  "POST /tasks/{id}/retry": "404 not_found",
+  "PATCH /tasks/{id}": "404 not_found",
+  "DELETE /tasks/{id}": "404 not_found",
+  "POST /tasks/{id}/undo": "404 not_found",
+  "POST /tasks/{id}/trackers": "404 not_found",
+  "POST /tasks/{id}/find-peers": "404 not_found",
+  "PATCH /channels/{id}": "404 not_found",
+  "PATCH /webhooks/{id}": "404 not_found",
+  "DELETE /channels/{id}": "404 not_found",
+  "DELETE /webhooks/{id}": "404 not_found",
+  "POST /channels/{id}/test": "404 not_found",
+  "POST /webhooks/{id}/test": "404 not_found",
+  "GET /channels/{id}/deliveries": "404 not_found",
+  "GET /webhooks/{id}/deliveries": "404 not_found",
+  "POST /channels/{id}/pair": "404 not_found",
+  "GET /channels/{id}/links": "404 not_found",
+  "DELETE /channels/{id}/links/{chat_user}": "404 not_found",
+  "GET /search/{id}": "404 not_found",
+  "DELETE /search/{id}": "404 not_found",
+  "GET /search/{id}/torrent/{ref}": "404 not_found"
+ },
+ "alice's token: what is bob's": {
+  "PATCH /accounts/{id}": "403 session_required",
+  "DELETE /accounts/{id}": "403 session_required",
+  "POST /accounts/{id}/verify": "403 session_required",
+  "PATCH /tokens/{id}": "403 session_required",
+  "POST /tokens/{id}/regenerate": "403 session_required",
+  "DELETE /tokens/{id}": "403 session_required",
+  "GET /tasks/{id}/preview-info": "404 not_found",
+  "GET /tasks/{id}/preview": "404 not_found",
+  "GET /tasks/{id}/archive": "404 not_found",
+  "GET /tasks/{id}": "404 not_found",
+  "GET /tasks/{id}/files": "404 not_found",
+  "GET /tasks/{id}/peers": "404 not_found",
+  "GET /tasks/{id}/folder": "404 not_found",
+  "GET /tasks/{id}/log": "404 not_found",
+  "GET /tasks/{id}/torrent": "404 not_found",
+  "POST /tasks/{id}/pause": "404 not_found",
+  "POST /tasks/{id}/resume": "404 not_found",
+  "POST /tasks/{id}/retry": "404 not_found",
+  "PATCH /tasks/{id}": "404 not_found",
+  "DELETE /tasks/{id}": "404 not_found",
+  "POST /tasks/{id}/undo": "403 session_required",
+  "POST /tasks/{id}/trackers": "404 not_found",
+  "POST /tasks/{id}/find-peers": "404 not_found",
+  "PATCH /channels/{id}": "404 not_found",
+  "PATCH /webhooks/{id}": "404 not_found",
+  "DELETE /channels/{id}": "404 not_found",
+  "DELETE /webhooks/{id}": "404 not_found",
+  "POST /channels/{id}/test": "404 not_found",
+  "POST /webhooks/{id}/test": "404 not_found",
+  "GET /channels/{id}/deliveries": "404 not_found",
+  "GET /webhooks/{id}/deliveries": "404 not_found",
+  "POST /channels/{id}/pair": "403 session_required",
+  "GET /channels/{id}/links": "404 not_found",
+  "DELETE /channels/{id}/links/{chat_user}": "404 not_found",
+  "GET /search/{id}": "404 not_found",
+  "DELETE /search/{id}": "404 not_found",
+  "GET /search/{id}/torrent/{ref}": "404 not_found"
+ },
+ "an administrator's token, own tasks: what is bob's": {
+  "PATCH /accounts/{id}": "403 session_required",
+  "DELETE /accounts/{id}": "403 session_required",
+  "POST /accounts/{id}/verify": "403 session_required",
+  "PATCH /tokens/{id}": "403 session_required",
+  "POST /tokens/{id}/regenerate": "403 session_required",
+  "DELETE /tokens/{id}": "403 session_required",
+  "GET /tasks/{id}/preview-info": "404 not_found",
+  "GET /tasks/{id}/preview": "404 not_found",
+  "GET /tasks/{id}/archive": "404 not_found",
+  "GET /tasks/{id}": "404 not_found",
+  "GET /tasks/{id}/files": "404 not_found",
+  "GET /tasks/{id}/peers": "404 not_found",
+  "GET /tasks/{id}/folder": "404 not_found",
+  "GET /tasks/{id}/log": "404 not_found",
+  "GET /tasks/{id}/torrent": "404 not_found",
+  "POST /tasks/{id}/pause": "404 not_found",
+  "POST /tasks/{id}/resume": "404 not_found",
+  "POST /tasks/{id}/retry": "404 not_found",
+  "PATCH /tasks/{id}": "404 not_found",
+  "DELETE /tasks/{id}": "404 not_found",
+  "POST /tasks/{id}/undo": "403 session_required",
+  "POST /tasks/{id}/trackers": "404 not_found",
+  "POST /tasks/{id}/find-peers": "404 not_found",
+  "PATCH /channels/{id}": "404 not_found",
+  "PATCH /webhooks/{id}": "404 not_found",
+  "DELETE /channels/{id}": "404 not_found",
+  "DELETE /webhooks/{id}": "404 not_found",
+  "POST /channels/{id}/test": "404 not_found",
+  "POST /webhooks/{id}/test": "404 not_found",
+  "GET /channels/{id}/deliveries": "404 not_found",
+  "GET /webhooks/{id}/deliveries": "404 not_found",
+  "POST /channels/{id}/pair": "403 session_required",
+  "GET /channels/{id}/links": "404 not_found",
+  "DELETE /channels/{id}/links/{chat_user}": "404 not_found",
+  "GET /search/{id}": "404 not_found",
+  "DELETE /search/{id}": "404 not_found",
+  "GET /search/{id}/torrent/{ref}": "404 not_found"
+ },
+ "bob's is as it was": {
+  "/tasks/{id}": true,
+  "/tasks": true,
+  "/history": true,
+  "/accounts": true,
+  "/tokens": true,
+  "/channels": true,
+  "/webhooks": true
+ },
+ "an administrator: may read": {
+  "GET /tasks/{id}/preview-info": "200",
+  "GET /tasks/{id}/preview": "404 not_found",
+  "GET /tasks/{id}/archive": "404 not_found",
+  "GET /tasks/{id}": "200",
+  "GET /tasks/{id}/files": "200",
+  "GET /tasks/{id}/peers": "200",
+  "GET /tasks/{id}/folder": "200",
+  "GET /tasks/{id}/log": "200",
+  "GET /tasks/{id}/torrent": "404 not_found",
+  "GET /channels/{id}/deliveries": "200",
+  "GET /webhooks/{id}/deliveries": "200",
+  "GET /channels/{id}/links": "200",
+  "GET /search/{id}": "404 not_found",
+  "GET /search/{id}/torrent/{ref}": "404 not_found"
+ },
+ "an administrator's token, all tasks: may read": {
+  "GET /tasks/{id}/preview-info": "200",
+  "GET /tasks/{id}/preview": "404 not_found",
+  "GET /tasks/{id}/archive": "404 not_found",
+  "GET /tasks/{id}": "200",
+  "GET /tasks/{id}/files": "200",
+  "GET /tasks/{id}/peers": "200",
+  "GET /tasks/{id}/folder": "200",
+  "GET /tasks/{id}/log": "200",
+  "GET /tasks/{id}/torrent": "404 not_found",
+  "GET /channels/{id}/deliveries": "404 not_found",
+  "GET /webhooks/{id}/deliveries": "404 not_found",
+  "GET /channels/{id}/links": "404 not_found",
+  "GET /search/{id}": "404 not_found",
+  "GET /search/{id}/torrent/{ref}": "404 not_found"
+ },
+ "alice: lists": {
+  "/tasks": [
+   "alices.bin"
+  ],
+  "/tasks?owner=bob": [],
+  "/tasks?q=bobs": [],
+  "/history": [],
+  "/history?owner=bob": [],
+  "/events?limit=200": [
+   "queue.idle",
+   "task.added"
+  ],
+  "/channels": [],
+  "/channels?all=1": [],
+  "/webhooks?all=1": [],
+  "/tokens?all=1": [
+   "alice"
+  ],
+  "/tokens/audit?all=1": [
+   "alice"
+  ],
+  "/accounts?all=1": [],
+  "/widget/queue?size=l&show=all": [
+   "alices.bin: Paused"
+  ]
+ },
+ "alice's token: lists": {
+  "/tasks": [
+   "alices.bin"
+  ],
+  "/tasks?owner=bob": [],
+  "/tasks?q=bobs": [],
+  "/history": [],
+  "/history?owner=bob": [],
+  "/events?limit=200": [
+   "queue.idle",
+   "task.added"
+  ],
+  "/channels": [],
+  "/channels?all=1": [],
+  "/webhooks?all=1": [],
+  "/tokens?all=1": "403 session_required",
+  "/tokens/audit?all=1": "403 session_required",
+  "/accounts?all=1": "403 session_required",
+  "/widget/queue?size=l&show=all": "403 session_required"
+ },
+ "an administrator's token, own tasks: lists": {
+  "/tasks": [
+   "admins.bin"
+  ],
+  "/tasks?owner=bob": [],
+  "/tasks?q=bobs": [],
+  "/history": [],
+  "/history?owner=bob": [],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": "403 session_required",
+  "/tokens/audit?all=1": "403 session_required",
+  "/accounts?all=1": "403 session_required",
+  "/widget/queue?size=l&show=all": "403 session_required"
+ },
+ "an administrator: lists": {
+  "/tasks": [
+   "admins.bin",
+   "alices.bin",
+   "bobs.bin"
+  ],
+  "/tasks?owner=bob": [
+   "bobs.bin"
+  ],
+  "/tasks?q=bobs": [
+   "bobs.bin"
+  ],
+  "/history": [
+   "bobs-old.bin"
+  ],
+  "/history?owner=bob": [
+   "bobs-old.bin"
+  ],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added",
+   "task.completed",
+   "task.removed"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": [
+   "admin",
+   "alice",
+   "bob"
+  ],
+  "/tokens/audit?all=1": [
+   "admin",
+   "alice"
+  ],
+  "/accounts?all=1": [],
+  "/widget/queue?size=l&show=all": [
+   "admins.bin: Paused",
+   "alices.bin: alice: Paused",
+   "bobs.bin: bob: Paused"
+  ]
+ },
+ "an administrator's token, all tasks: lists": {
+  "/tasks": [
+   "admins.bin",
+   "alices.bin",
+   "bobs.bin"
+  ],
+  "/tasks?owner=bob": [
+   "bobs.bin"
+  ],
+  "/tasks?q=bobs": [
+   "bobs.bin"
+  ],
+  "/history": [
+   "bobs-old.bin"
+  ],
+  "/history?owner=bob": [
+   "bobs-old.bin"
+  ],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added",
+   "task.completed",
+   "task.removed"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": "403 session_required",
+  "/tokens/audit?all=1": "403 session_required",
+  "/accounts?all=1": "403 session_required",
+  "/widget/queue?size=l&show=all": "403 session_required"
+ },
+ "an administrator, by a tool of the page: lists": {
+  "/tasks": [
+   "admins.bin",
+   "alices.bin",
+   "bobs.bin"
+  ],
+  "/tasks?owner=bob": [
+   "bobs.bin"
+  ],
+  "/tasks?q=bobs": [
+   "bobs.bin"
+  ],
+  "/history": [
+   "bobs-old.bin"
+  ],
+  "/history?owner=bob": [
+   "bobs-old.bin"
+  ],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added",
+   "task.completed",
+   "task.removed"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": [
+   "admin"
+  ],
+  "/tokens/audit?all=1": [
+   "admin",
+   "alice"
+  ],
+  "/accounts?all=1": [],
+  "/widget/queue?size=l&show=all": [
+   "admins.bin: Paused",
+   "alices.bin: alice: Paused",
+   "bobs.bin: bob: Paused"
+  ]
+ },
+ "an administrator, from a link: lists": {
+  "/tasks": [
+   "admins.bin",
+   "alices.bin",
+   "bobs.bin"
+  ],
+  "/tasks?owner=bob": [
+   "bobs.bin"
+  ],
+  "/tasks?q=bobs": [
+   "bobs.bin"
+  ],
+  "/history": [
+   "bobs-old.bin"
+  ],
+  "/history?owner=bob": [
+   "bobs-old.bin"
+  ],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added",
+   "task.completed",
+   "task.removed"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": [
+   "admin"
+  ],
+  "/tokens/audit?all=1": [
+   "admin",
+   "alice"
+  ],
+  "/accounts?all=1": [],
+  "/widget/queue?size=l&show=all": [
+   "admins.bin: Paused",
+   "alices.bin: alice: Paused",
+   "bobs.bin: bob: Paused"
+  ]
+ },
+ "an administrator, from the widget: lists": {
+  "/tasks": [
+   "admins.bin",
+   "alices.bin",
+   "bobs.bin"
+  ],
+  "/tasks?owner=bob": [
+   "bobs.bin"
+  ],
+  "/tasks?q=bobs": [
+   "bobs.bin"
+  ],
+  "/history": [
+   "bobs-old.bin"
+  ],
+  "/history?owner=bob": [
+   "bobs-old.bin"
+  ],
+  "/events?limit=200": [
+   "queue.idle",
+   "security.token_created",
+   "task.added",
+   "task.completed",
+   "task.removed"
+  ],
+  "/channels": [
+   "admin's"
+  ],
+  "/channels?all=1": [
+   "admin's",
+   "bob's",
+   "bob's"
+  ],
+  "/webhooks?all=1": [
+   "bob's"
+  ],
+  "/tokens?all=1": [
+   "admin",
+   "alice",
+   "bob"
+  ],
+  "/tokens/audit?all=1": [
+   "admin",
+   "alice"
+  ],
+  "/accounts?all=1": [],
+  "/widget/queue?size=l&show=all": [
+   "admins.bin: Paused",
+   "alices.bin: alice: Paused",
+   "bobs.bin: bob: Paused"
+  ]
+ },
+ "alice types /list": {
+  "ok": true,
+  "reply": "1. alices.bin — Paused"
+ },
+ "alice types /status": {
+  "ok": false,
+  "reply": "Unknown command. Send /help to see the commands."
+ },
+ "alice types /info 1": {
+  "ok": false,
+  "reply": "Unknown command. Send /help to see the commands."
+ },
+ "alice types /pause all": {
+  "ok": true,
+  "reply": "Paused 0 tasks"
+ },
+ "bob's task after that": "paused",
+ "numbers": {
+  "alice": {
+   "all": 1,
+   "done": 0,
+   "downloading": 0,
+   "error": 0,
+   "paused": 1,
+   "seeding": 0,
+   "waiting": 0
+  },
+  "admin": {
+   "all": 3,
+   "done": 0,
+   "downloading": 0,
+   "error": 0,
+   "paused": 3,
+   "seeding": 0,
+   "waiting": 0
+  }
+ },
+ "revoked by alice": {
+  "status": 200,
+  "json": {
+   "ok": true
+  },
+  "left": 1
+ },
+ "revoked by a tool of the page": {
+  "status": 200,
+  "json": {
+   "ok": true
+  },
+  "left": 1
+ },
+ "revoked by a link": {
+  "status": 200,
+  "json": {
+   "ok": true
+  },
+  "left": 1
+ },
+ "revoked by the widget": {
+  "status": 200,
+  "json": {
+   "ok": true
+  },
+  "left": 0
+ },
+ "bob's audit log": [
+  {
+   "time": "<unix time>",
+   "token_id": true,
+   "owner": "bob",
+   "ip": "10.77.0.9",
+   "method": "DELETE",
+   "path": "/DownloadCenter/api/v1/tokens/<bob's tokens>",
+   "status": 200
+  }
+ ],
+ "an administrator changes it": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Token not found"
+   }
+  }
+ },
+ "an administrator renews it": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Token not found"
+   }
+  }
+ },
+ "an administrator changes the task": {
+  "status": 200
+ },
+ "an administrator changes the account": {
+  "status": 404,
+  "error": {
+   "code": "not_found",
+   "message": "Account not found"
+  }
+ },
+ "an administrator changes the channel": {
+  "status": 200
+ },
+ "an administrator changes the webhook": {
+  "status": 200
+ },
+ "an administrator changes the task, away": {
+  "status": 200
+ },
+ "what is left of bob's": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": []
+ },
+ "language of the account": {
+  "the page": "JPN",
+  "a tool": "JPN",
+  "a link": "JPN",
+  "a token": "JPN",
+  "an unknown one": "ENG"
+ }
+}

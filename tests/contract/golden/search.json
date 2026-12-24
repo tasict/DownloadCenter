@@ -1,0 +1,1500 @@
+{
+ "sources": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": [
+    {
+     "id": "archlinux",
+     "name": "Arch Linux",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "fedora",
+     "name": "Fedora",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "internet-archive",
+     "name": "Internet Archive",
+     "builtin": true,
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books"
+     ]
+    },
+    {
+     "id": "kiwix",
+     "name": "Kiwix",
+     "builtin": true,
+     "categories": [
+      "books",
+      "other"
+     ]
+    }
+   ]
+  }
+ },
+ "sources of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": [
+    {
+     "id": "archlinux",
+     "name": "Arch Linux",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "fedora",
+     "name": "Fedora",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "internet-archive",
+     "name": "Internet Archive",
+     "builtin": true,
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books"
+     ]
+    },
+    {
+     "id": "kiwix",
+     "name": "Kiwix",
+     "builtin": true,
+     "categories": [
+      "books",
+      "other"
+     ]
+    }
+   ]
+  }
+ },
+ "plugins": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "limit": 50,
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   },
+   "sources": [
+    {
+     "id": "archlinux",
+     "name": "Arch Linux",
+     "version": "1.0",
+     "description": "Official Arch Linux installation images that are still offered.",
+     "homepage": "https://archlinux.org/download/",
+     "type": "json",
+     "kind": "builtin",
+     "builtin": true,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "archlinux.org",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "software"
+     ],
+     "match": "local",
+     "test_query": "arch linux",
+     "audience": "all",
+     "secret_bearing": false,
+     "runs_code": false
+    },
+    {
+     "id": "fedora",
+     "name": "Fedora",
+     "version": "1.0",
+     "description": "Official Fedora releases from the Fedora torrent server.",
+     "homepage": "https://torrent.fedoraproject.org/",
+     "type": "rss",
+     "kind": "builtin",
+     "builtin": true,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "torrent.fedoraproject.org",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "software"
+     ],
+     "match": "local",
+     "test_query": "fedora",
+     "audience": "all",
+     "secret_bearing": false,
+     "runs_code": false
+    },
+    {
+     "id": "fosstorrents",
+     "name": "FOSS Torrents",
+     "version": "1.0",
+     "description": "Free and open-source software: Linux distributions and applications.",
+     "homepage": "https://fosstorrents.com/",
+     "type": "rss",
+     "kind": "builtin",
+     "builtin": true,
+     "enabled": false,
+     "needs_setup": false,
+     "host": "fosstorrents.com",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "software"
+     ],
+     "match": "local",
+     "test_query": "ubuntu",
+     "audience": "all",
+     "secret_bearing": false,
+     "runs_code": false
+    },
+    {
+     "id": "internet-archive",
+     "name": "Internet Archive",
+     "version": "1.0",
+     "description": "Items of the Internet Archive that their uploaders marked with a license (Creative Commons, public domain). The license is the uploader's statement.",
+     "homepage": "https://archive.org/",
+     "type": "json",
+     "kind": "builtin",
+     "builtin": true,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "archive.org",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books"
+     ],
+     "webseed": true,
+     "test_query": "night of the living dead",
+     "audience": "all",
+     "secret_bearing": false,
+     "runs_code": false
+    },
+    {
+     "id": "kiwix",
+     "name": "Kiwix",
+     "version": "1.0",
+     "description": "Offline copies of Wikipedia, Stack Exchange, Project Gutenberg, TED and other open content, from the Kiwix library.",
+     "homepage": "https://library.kiwix.org/",
+     "type": "rss",
+     "kind": "builtin",
+     "builtin": true,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "opds.library.kiwix.org",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "books",
+      "other"
+     ],
+     "webseed": true,
+     "test_query": "wikipedia",
+     "audience": "all",
+     "secret_bearing": false,
+     "runs_code": false
+    }
+   ]
+  }
+ },
+ "inspect": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "description": "",
+   "exists": false,
+   "headers": [
+    "X-Key"
+   ],
+   "homepage": "",
+   "hosts": [
+    "www.example.com"
+   ],
+   "id": "example",
+   "keeps_settings": false,
+   "match": "",
+   "name": "Example",
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": false
+    }
+   ],
+   "sha256": "",
+   "type": "json",
+   "version": "2"
+  }
+ },
+ "inspect garbage": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "code": "search_plugin_invalid"
+  }
+ },
+ "inspect nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Give the plugin as JSON or as an https address"
+   }
+  }
+ },
+ "inspect bad type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field type has an unsupported value: x"
+   }
+  }
+ },
+ "inspect bad http": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address must use https"
+   }
+  }
+ },
+ "inspect bad id": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The id must be 2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit"
+   }
+  }
+ },
+ "inspect bad fields": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field mapping must give a title"
+   }
+  }
+ },
+ "inspect bad on the NAS": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address must name a host, not an IP address or localhost"
+   }
+  }
+ },
+ "inspect bad unknown": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown field \"nonsense\""
+   }
+  }
+ },
+ "test": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 4,
+   "ms": "<integer>",
+   "ok": true
+  }
+ },
+ "test without the key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "Fill in the settings of this source first",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "install": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example",
+   "name": "Example",
+   "version": "2",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": true,
+   "host": "www.example.com",
+   "headers": [
+    "X-Key"
+   ],
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": false
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "test_query": "x",
+   "audience": "admins",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "install again": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_exists",
+    "message": "A search source with this id already exists"
+   }
+  }
+ },
+ "replace": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example",
+   "name": "Example",
+   "version": "2",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "X-Key"
+   ],
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": true
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "test_query": "x",
+   "audience": "admins",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "replace a built-in": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_exists",
+    "message": "A search source with this id already exists"
+   }
+  }
+ },
+ "inspect again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "description": "",
+   "exists": true,
+   "headers": [
+    "X-Key"
+   ],
+   "homepage": "",
+   "hosts": [
+    "www.example.com"
+   ],
+   "id": "example",
+   "keeps_settings": true,
+   "match": "",
+   "name": "Example",
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": false
+    }
+   ],
+   "sha256": "",
+   "type": "json",
+   "version": "2"
+  }
+ },
+ "install by address without a check": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "Check the plugin at this address first, then install it with the sha256 that the check returned"
+   }
+  }
+ },
+ "inspect an address": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "description": "",
+   "exists": false,
+   "headers": [
+    "X-Key"
+   ],
+   "homepage": "",
+   "hosts": [
+    "www.example.com"
+   ],
+   "id": "byaddress",
+   "keeps_settings": false,
+   "match": "",
+   "name": "Example",
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": false
+    }
+   ],
+   "sha256": "2954288c2ac9d9d91564efdfcd9eea37939cf92d64e1677de734d9f5285f52db",
+   "type": "json",
+   "version": "2"
+  }
+ },
+ "install another file": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_changed",
+    "message": "The plugin at this address is not the one that was checked. Check it again."
+   }
+  }
+ },
+ "install the checked file": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "byaddress",
+   "name": "Example",
+   "version": "2",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": true,
+   "host": "www.example.com",
+   "headers": [
+    "X-Key"
+   ],
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": false
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "test_query": "x",
+   "audience": "admins",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "dlm": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "This is not a search module or add-on file"
+   }
+  }
+ },
+ "switch on": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example",
+   "name": "Example",
+   "version": "2",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "X-Key"
+   ],
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true,
+     "set": true
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "test_query": "x",
+   "audience": "all",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "a wrong audience": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "The field audience has an unsupported value: x"
+   }
+  }
+ },
+ "a missing source": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search source not found"
+   }
+  }
+ },
+ "switch off a built-in": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "kiwix",
+   "name": "Kiwix",
+   "version": "1.0",
+   "description": "Offline copies of Wikipedia, Stack Exchange, Project Gutenberg, TED and other open content, from the Kiwix library.",
+   "homepage": "https://library.kiwix.org/",
+   "type": "rss",
+   "kind": "builtin",
+   "builtin": true,
+   "enabled": false,
+   "needs_setup": false,
+   "host": "opds.library.kiwix.org",
+   "headers": [],
+   "settings": [],
+   "categories": [
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "wikipedia",
+   "audience": "all",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "export": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"example.json\"",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "schema": 1,
+   "id": "example",
+   "name": "Example",
+   "version": "2",
+   "type": "json",
+   "request": {
+    "url": "https://www.example.com/search?q={query}&n={limit}",
+    "headers": {
+     "X-Key": "{setting:key}"
+    }
+   },
+   "settings": [
+    {
+     "id": "key",
+     "label": "Key",
+     "secret": true,
+     "required": true
+    }
+   ],
+   "test_query": "x",
+   "response": {
+    "items": "list",
+    "fields": {
+     "title": "name",
+     "size": "bytes",
+     "infohash": "hash",
+     "torrent": "url",
+     "page": "link",
+     "date": "when",
+     "seeders": "seeds",
+     "leechers": "leech"
+    }
+   }
+  }
+ },
+ "test installed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 4,
+   "ms": "<integer>",
+   "ok": true
+  }
+ },
+ "verify without an account": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "This source has no account to check"
+   }
+  }
+ },
+ "search example": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<string>"
+  }
+ },
+ "results example": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search example>",
+   "q": "two   words",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "example",
+     "name": "Example",
+     "state": "done",
+     "count": 4
+    }
+   ],
+   "results": [
+    {
+     "title": "First <b>result</b>",
+     "size": 1048576,
+     "seeders": 5,
+     "leechers": 2,
+     "date": 1764547200,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "page": "http://www.example.com/x",
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=First+%3Cb%3Eresult%3C%2Fb%3E"
+    },
+    {
+     "title": "By torrent",
+     "size": 1000,
+     "date": 1767323045,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/found.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Broken torrent",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/html.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "On the NAS",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "ref": "<string>"
+    }
+   ],
+   "total": 4
+  }
+ },
+ "what the source was asked": [
+  {
+   "host": "www.example.com",
+   "url": "/search?q=two+words&n=100",
+   "headers": {
+    "host": "www.example.com",
+    "user-agent": "DownloadCenter/<version> (+https://github.com/tasict/DownloadCenter)",
+    "connection": "close",
+    "accept": "application/json",
+    "x-key": "k1",
+    "accept-encoding": "gzip"
+   }
+  }
+ ],
+ "search a local catalogue": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<string>"
+  }
+ },
+ "results a local catalogue": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search a local catalogue>",
+   "q": "ARCH 2026",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "archlinux",
+     "name": "Arch Linux",
+     "state": "done",
+     "count": 1
+    }
+   ],
+   "results": [
+    {
+     "title": "Arch Linux 2026.12.01",
+     "size": 1300000000,
+     "date": 1796083200,
+     "category": "software",
+     "sources": [
+      "archlinux"
+     ],
+     "page": "https://archlinux.org/releng/releases/2026.12.01/",
+     "infohash": "1111111111111111111111111111111111111111",
+     "magnet": "magnet:?xt=urn:btih:1111111111111111111111111111111111111111&dn=Arch+Linux+2026.12.01&tr=udp%3A%2F%2Ftracker.example.org%3A1337"
+    }
+   ],
+   "total": 1
+  }
+ },
+ "search one letter": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "Search for 2 to 200 characters"
+   }
+  }
+ },
+ "search a category": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<string>"
+  }
+ },
+ "results a category": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search a category>",
+   "q": "result",
+   "category": "video",
+   "done": true,
+   "sources": [
+    {
+     "id": "example",
+     "name": "Example",
+     "state": "done",
+     "count": 4
+    }
+   ],
+   "results": [
+    {
+     "title": "First <b>result</b>",
+     "size": 1048576,
+     "seeders": 5,
+     "leechers": 2,
+     "date": 1764547200,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "page": "http://www.example.com/x",
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=First+%3Cb%3Eresult%3C%2Fb%3E"
+    },
+    {
+     "title": "By torrent",
+     "size": 1000,
+     "date": 1767323045,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/found.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Broken torrent",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/html.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "On the NAS",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "ref": "<string>"
+    }
+   ],
+   "total": 4
+  }
+ },
+ "search nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "Search for 2 to 200 characters"
+   }
+  }
+ },
+ "search a missing source": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_no_sources",
+    "message": "No search source is enabled"
+   }
+  }
+ },
+ "search a bad category": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "Unknown category"
+   }
+  }
+ },
+ "search a long text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "Search for 2 to 200 characters"
+   }
+  }
+ },
+ "torrent of By torrent": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"6bca02641c532e433167c96747ccb5695e0682ec.torrent\"",
+   "content-type": "application/x-bittorrent",
+   "x-content-type-options": "nosniff"
+  },
+  "bytes": {
+   "length": 94,
+   "sha1": "b6027ee0103cc87a8c6dd81eaa4d5ace9252141a"
+  }
+ },
+ "torrent of Broken torrent": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "torrent of On the NAS": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "torrent of nothing": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ },
+ "alice reads admin's search": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ },
+ "cancel": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "after cancelling": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search example>",
+   "q": "two   words",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "example",
+     "name": "Example",
+     "state": "done",
+     "count": 4
+    }
+   ],
+   "results": [
+    {
+     "title": "First <b>result</b>",
+     "size": 1048576,
+     "seeders": 5,
+     "leechers": 2,
+     "date": 1764547200,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "page": "http://www.example.com/x",
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=First+%3Cb%3Eresult%3C%2Fb%3E"
+    },
+    {
+     "title": "By torrent",
+     "size": 1000,
+     "date": 1767323045,
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/found.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Broken torrent",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "torrent_url": "https://www.example.com/html.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "On the NAS",
+     "category": "other",
+     "sources": [
+      "example"
+     ],
+     "ref": "<string>"
+    }
+   ],
+   "total": 4
+  }
+ },
+ "torznab": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "my-server",
+   "name": "My Server!",
+   "type": "torznab",
+   "kind": "torznab",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "files.lan",
+   "headers": [],
+   "settings": [
+    {
+     "id": "url",
+     "label": "Server address",
+     "secret": false,
+     "required": true,
+     "set": true,
+     "value": "http://files.lan/api"
+    },
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": false,
+     "set": true
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "audience": "admins",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "torznab on the NAS": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "This address is not allowed: a search source cannot be on this NAS or a local address",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "torznab with the key in the address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Enter the API key in its own field, not in the server address"
+   }
+  }
+ },
+ "search torznab": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<string>"
+  }
+ },
+ "results torznab": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search torznab>",
+   "q": "znab",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "my-server",
+     "name": "My Server!",
+     "state": "done",
+     "count": 1
+    }
+   ],
+   "results": [
+    {
+     "title": "Tor & znab",
+     "size": 2048,
+     "seeders": 3,
+     "leechers": 4,
+     "date": 1767323045,
+     "category": "other",
+     "sources": [
+      "my-server"
+     ],
+     "infohash": "cccccccccccccccccccccccccccccccccccccccc",
+     "magnet": "magnet:?xt=urn:btih:cccccccccccccccccccccccccccccccccccccccc&dn=Tor+%26+znab"
+    }
+   ],
+   "total": 1
+  }
+ },
+ "sources of alice after": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": [
+    {
+     "id": "archlinux",
+     "name": "Arch Linux",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "fedora",
+     "name": "Fedora",
+     "builtin": true,
+     "categories": [
+      "software"
+     ]
+    },
+    {
+     "id": "internet-archive",
+     "name": "Internet Archive",
+     "builtin": true,
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books"
+     ]
+    },
+    {
+     "id": "example",
+     "name": "Example",
+     "builtin": false,
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books",
+      "other"
+     ]
+    }
+   ]
+  }
+ },
+ "delete": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "delete a built-in": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_builtin",
+    "message": "Built-in search sources cannot be deleted or replaced"
+   }
+  }
+ }
+}

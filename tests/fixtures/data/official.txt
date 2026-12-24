@@ -1,0 +1,510 @@
+## POST /import: 1
+{"summary":{"accounts_added":2,"history_added":2,"settings":true,"tasks_added":8,"tasks_skipped":4,"time":"<now>","users_added":0,"warnings":["Skipped a torrent task whose official .torrent file was not found","Skipped an unsupported task type (QQDL / Thunder / FlashGet)","The official version's site account passwords are encrypted and cannot be read. Sites and user names were imported; re-enter the passwords under Settings › Site accounts"]}}
+## GET /tasks as admin: 8
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458476>","done":0,"down_rate":"<some>","engine":"builtin","error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)"},"eta":"<some>","files_chosen":0,"files_total":0,"finished_at":0,"folder":"Media","id":"4aa151a3170f3e3b526ef105e03621850038ea14","imported":true,"in_temp":true,"is_folder":false,"kind":"url","location":"@DownloadCenterTemp/4aa151a3170f3e3b526ef105e03621850038ea14","move_to":"","name":"","owner":"alice","peers":"<some>","position":7,"progress":"<0 of 70000>","proto":"http","proxy":"auto","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":70000,"skip_cert_check":false,"source":"http://files.lan/s/official-new.bin","started_at":"<packed-33458476>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458596>","done":0,"down_rate":"<some>","engine":"libtorrent","error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is"},"eta":"<some>","files_chosen":0,"files_total":0,"finished_at":0,"folder":"Download","id":"4c7413517a492f475453ee4cee8d50477f02622d","imported":true,"in_temp":true,"is_folder":false,"kind":"magnet","location":"@DownloadCenterTemp/4c7413517a492f475453ee4cee8d50477f02622d","metadata_since":0,"move_to":"","name":"","no_peers_since":0,"owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":5,"progress":0,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":0,"source":"magnet:?xt=urn:btih:4c7413517a492f475453ee4cee8d50477f02622d&dn=official-magnet&tr=http%3A%2F%2Ftracker.lan%3A8000%2Fswarm%2Fannounce","started_at":"<packed-33458596>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458356>","done":0,"down_rate":"<some>","engine":"builtin","error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)"},"eta":"<some>","files_chosen":0,"files_total":0,"finished_at":0,"folder":"Download","id":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","imported":true,"in_temp":true,"is_folder":false,"kind":"url","location":"@DownloadCenterTemp/4ea6fa2b2c034212cf1164a1be0b461cef3badc1","move_to":"","name":"","owner":"admin","peers":"<some>","position":8,"progress":"<0 of 30000>","proto":"http","proxy":"auto","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":30000,"skip_cert_check":false,"source":"http://files.lan/s/official-thunder.bin?t=1","started_at":"<packed-33458356>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458896>","done":0,"down_rate":"<some>","engine":"libtorrent","error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is"},"eta":"<some>","files_chosen":1,"files_total":1,"finished_at":0,"folder":"Media","id":"e0898af8f617e0110c2b50f0134ee0035038e96e","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"@DownloadCenterTemp/e0898af8f617e0110c2b50f0134ee0035038e96e/official-fresh","metadata_since":0,"move_to":"","name":"official-fresh","no_peers_since":0,"owner":"alice","peer_searches":0,"peers":"<some>","peers_known":0,"position":2,"progress":0,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":40000,"source":"official-fresh.torrent","started_at":"<packed-33458896>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458956>","done":65536,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":3,"files_total":3,"finished_at":0,"folder":"Download","id":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half","metadata_since":0,"move_to":"","name":"official-half","no_peers_since":"<now>","owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":1,"progress":36.4,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":180000,"source":"official-half.torrent","source_health":"ok","started_at":"<packed-33458956>","state":"downloading","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458536>","done":2600000,"down_rate":"<some>","engine":"builtin","error":null,"eta":"<some>","files_chosen":1,"files_total":1,"finished_at":"<now>","folder":"Download","id":"ff5573352fe8c57a2aa1b6e917938558d7da5602","imported":true,"is_folder":false,"kind":"url","location":"Download/official-part.bin","move_to":"","name":"official-part.bin","owner":"admin","peers":"<some>","position":6,"progress":100,"proto":"http","proxy":"auto","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":2600000,"skip_cert_check":false,"source":"http://files.lan/s/official-part.bin","started_at":"<packed-33458536>","state":"done","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458836>","done":16384,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":2,"files_total":3,"finished_at":0,"folder":"Download","id":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked","metadata_since":0,"move_to":"Media","name":"official-picked","no_peers_since":"<now>","owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":3,"progress":18.8,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":87232,"source":"official-picked.torrent","source_health":"ok","started_at":"<packed-33458836>","state":"downloading","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+{"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458776>","done":0,"down_rate":"<some>","engine":"libtorrent","error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is"},"eta":"<some>","files_chosen":2,"files_total":2,"finished_at":0,"folder":"Web","id":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"@DownloadCenterTemp/967c59c8fd44dd800b43b55060fc5e1bd1b53771/official-seeding","metadata_since":0,"move_to":"","name":"official-seeding","no_peers_since":0,"owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":4,"progress":0,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":80000,"source":"official-seeding.torrent","started_at":"<packed-33458776>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+## GET /tasks as alice: 2
+{"id":"4aa151a3170f3e3b526ef105e03621850038ea14","name":"","state":"error"}
+{"id":"e0898af8f617e0110c2b50f0134ee0035038e96e","name":"official-fresh","state":"error"}
+## GET /tasks as bob: 0
+## GET /history as admin: 3
+tasks: 2
+  {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458416>","done":5000,"down_rate":"<some>","engine":"","error":null,"eta":"<some>","files_chosen":0,"files_total":0,"finished_at":"<packed-33455356>","folder":"Download","id":"6947d46c304db8f908f4e0a8e31ebabbf1a4d9f3","imported":true,"is_folder":false,"kind":"url","location":"Media/official-done.bin","move_to":"Media","name":"official-done.bin","owner":"admin","peers":"<some>","position":0,"progress":100,"proto":"http","proxy":"auto","ratio":0,"removed_at":"<now>","sched_paused":false,"seeds":"<some>","sequential":false,"size":5000,"skip_cert_check":false,"source":"http://files.lan/s/official-done.bin","started_at":"<packed-33458416>","state":"done","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+  {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458716>","done":20000,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":1,"files_total":1,"finished_at":"<packed-33455356>","folder":"Download","id":"a5a9a120499f3a1f6ab53d1bb3ef233072f24262","imported":true,"is_folder":true,"kind":"torrent","location":"Download/official-ended","metadata_since":0,"move_to":"","name":"official-ended","no_peers_since":0,"owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":0,"progress":100,"proto":"bt","ratio":0,"removed_at":"<now>","sched_paused":false,"seeds":"<some>","sequential":false,"size":20000,"source":"official-ended.torrent","started_at":"<packed-33458716>","state":"done","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+## GET /history as alice: 1
+tasks: 0
+## GET /me as admin: 36
+admin: true
+analytics: {"asked":false,"enabled":true}
+bt_engine: "libtorrent"
+caps: {"adopt_data":true,"file_priority_levels":true,"ftp":false,"global_conn_limit":true,"http_proxy":true,"move_while_seeding":true,"peer_refresh":true,"resume_import_official":true,"scp":false,"sequential":true,"sftp":false,"socks5_peers":true,"socks5_trackers":true,"socks5_urls":false,"torrents":true,"upnp":true,"urls":false,"webseeds":true}
+defaults: {"auto_remove":"","folder":"Media","move_to":"Download"}
+engines: {"builtin":{"adopt_data":false,"file_priority_levels":false,"ftp":true,"global_conn_limit":false,"http_proxy":true,"move_while_seeding":false,"peer_refresh":false,"resume_import_official":false,"scp":true,"sequential":false,"sftp":true,"socks5_peers":false,"socks5_trackers":false,"socks5_urls":true,"torrents":false,"upnp":false,"urls":true,"webseeds":false},"libtorrent":{"adopt_data":true,"file_priority_levels":true,"ftp":false,"global_conn_limit":true,"http_proxy":true,"move_while_seeding":true,"peer_refresh":true,"resume_import_official":true,"scp":false,"sequential":true,"sftp":false,"socks5_peers":true,"socks5_trackers":true,"socks5_urls":false,"torrents":true,"upnp":true,"urls":false,"webseeds":true}}
+home_folder: ""
+hosters: 6
+  {"help":"Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.","hosts":["real-debrid.com"],"id":"realdebrid","needs_username":false,"secret_label":"API token","title":"Real-Debrid"}
+  {"help":"Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.","hosts":["alldebrid.com"],"id":"alldebrid","needs_username":false,"secret_label":"API key","title":"AllDebrid"}
+  {"help":"Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.","hosts":[],"id":"cookies","needs_username":false,"secret_label":"cookies.txt content","title":"Other sites (cookies)"}
+  {"help":"Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).","hosts":["1fichier.com","alterupload.com","cjoint.net"],"id":"1fichier","needs_username":false,"secret_label":"API key","title":"1fichier"}
+  {"help":"Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.","hosts":["rapidgator.net","rg.to","rapidgator.asia"],"id":"rapidgator","needs_username":true,"secret_label":"Password","title":"Rapidgator"}
+  {"hosts":["drive.google.com","drive.usercontent.google.com"],"id":"gdrive","no_account":true,"title":"Google Drive"}
+import_available: true
+nas: {"firmware":"5.2.10","hostname":"nas-test","time":"<now>","tz_offset":0,"version":"<version>"}
+prefs: {}
+qts_admin: true
+role: "admin"
+scopes: 11
+  "events:read"
+  "files:delete"
+  "notify:manage"
+  "search:use"
+  "settings:read"
+  "settings:write"
+  "stats:read"
+  "tasks:add"
+  "tasks:control"
+  "tasks:read"
+  "tasks:remove"
+search: {"available":true}
+tasks: "all"
+url_caps: {"adopt_data":false,"file_priority_levels":false,"ftp":true,"global_conn_limit":false,"http_proxy":true,"move_while_seeding":false,"peer_refresh":false,"resume_import_official":false,"scp":true,"sequential":false,"sftp":true,"socks5_peers":false,"socks5_trackers":false,"socks5_urls":true,"torrents":false,"upnp":false,"urls":true,"webseeds":false}
+user: "admin"
+via: "session"
+## GET /me as alice: 32
+admin: false
+bt_engine: "libtorrent"
+caps: {"adopt_data":true,"file_priority_levels":true,"ftp":false,"global_conn_limit":true,"http_proxy":true,"move_while_seeding":true,"peer_refresh":true,"resume_import_official":true,"scp":false,"sequential":true,"sftp":false,"socks5_peers":true,"socks5_trackers":true,"socks5_urls":false,"torrents":true,"upnp":true,"urls":false,"webseeds":true}
+defaults: {"auto_remove":"","folder":"Media","move_to":"Download"}
+engines: {"builtin":{"adopt_data":false,"file_priority_levels":false,"ftp":true,"global_conn_limit":false,"http_proxy":true,"move_while_seeding":false,"peer_refresh":false,"resume_import_official":false,"scp":true,"sequential":false,"sftp":true,"socks5_peers":false,"socks5_trackers":false,"socks5_urls":true,"torrents":false,"upnp":false,"urls":true,"webseeds":false},"libtorrent":{"adopt_data":true,"file_priority_levels":true,"ftp":false,"global_conn_limit":true,"http_proxy":true,"move_while_seeding":true,"peer_refresh":true,"resume_import_official":true,"scp":false,"sequential":true,"sftp":false,"socks5_peers":true,"socks5_trackers":true,"socks5_urls":false,"torrents":true,"upnp":true,"urls":false,"webseeds":true}}
+home_folder: "home/Download"
+hosters: 6
+  {"help":"Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.","hosts":["real-debrid.com"],"id":"realdebrid","needs_username":false,"secret_label":"API token","title":"Real-Debrid"}
+  {"help":"Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.","hosts":["alldebrid.com"],"id":"alldebrid","needs_username":false,"secret_label":"API key","title":"AllDebrid"}
+  {"help":"Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.","hosts":[],"id":"cookies","needs_username":false,"secret_label":"cookies.txt content","title":"Other sites (cookies)"}
+  {"help":"Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).","hosts":["1fichier.com","alterupload.com","cjoint.net"],"id":"1fichier","needs_username":false,"secret_label":"API key","title":"1fichier"}
+  {"help":"Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.","hosts":["rapidgator.net","rg.to","rapidgator.asia"],"id":"rapidgator","needs_username":true,"secret_label":"Password","title":"Rapidgator"}
+  {"hosts":["drive.google.com","drive.usercontent.google.com"],"id":"gdrive","no_account":true,"title":"Google Drive"}
+nas: {"firmware":"5.2.10","hostname":"nas-test","time":"<now>","tz_offset":0,"version":"<version>"}
+prefs: {}
+qts_admin: false
+role: "user"
+scopes: 9
+  "events:read"
+  "files:delete"
+  "notify:manage"
+  "search:use"
+  "stats:read"
+  "tasks:add"
+  "tasks:control"
+  "tasks:read"
+  "tasks:remove"
+search: {"available":true}
+tasks: "own"
+url_caps: {"adopt_data":false,"file_priority_levels":false,"ftp":true,"global_conn_limit":false,"http_proxy":true,"move_while_seeding":false,"peer_refresh":false,"resume_import_official":false,"scp":true,"sequential":false,"sftp":true,"socks5_peers":false,"socks5_trackers":false,"socks5_urls":true,"torrents":false,"upnp":false,"urls":true,"webseeds":false}
+user: "alice"
+via: "session"
+## GET /settings as admin: 7
+bt_identity: {"peer_id":"-LT20F0-","user_agent":"libtorrent/2.0.15.0"}
+engine_versions: {"builtin":"dc-dl 1.5, curl 8.22.0","libtorrent":"2.0.15.0"}
+engines: {"builtin":{"adopt_data":false,"file_priority_levels":false,"ftp":true,"global_conn_limit":false,"http_proxy":true,"move_while_seeding":false,"peer_refresh":false,"resume_import_official":false,"scp":true,"sequential":false,"sftp":true,"socks5_peers":false,"socks5_trackers":false,"socks5_urls":true,"torrents":false,"upnp":false,"urls":true,"webseeds":false},"libtorrent":{"adopt_data":true,"file_priority_levels":true,"ftp":false,"global_conn_limit":true,"http_proxy":true,"move_while_seeding":true,"peer_refresh":true,"resume_import_official":true,"scp":false,"sequential":true,"sftp":false,"socks5_peers":true,"socks5_trackers":true,"socks5_urls":false,"torrents":true,"upnp":true,"urls":false,"webseeds":true}}
+health: {"builtin":"up","libtorrent":"up"}
+memory_profile: "normal"
+public_tracker_list: {"checked_at":0,"count":52,"source":"builtin","updated_at":0}
+settings: {"auto_remove":"","bt":{"limited_down":0,"limited_up":0,"max_down":0,"max_num":6,"max_up":300},"disk_low_mb":0,"external_url":"","ftp":{"limited_down":0,"limited_up":0,"max_down":0,"max_num":2,"max_up":0},"history_days":90,"http":{"limited_down":0,"limited_up":0,"max_down":2000,"max_num":4,"max_up":0},"move_dir":"Download","proxy":{"apply_peers":true,"apply_trackers":true,"bt":"","force":true,"notify_profile":"","profiles":null,"require_for_users":false,"url_default":""},"schedule":{"days":["111111112222222211111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111"],"enabled":false},"temp_dir":"Media","torrent":{"dht":false,"encrypt":false,"engine":"libtorrent","likely_dead_days":3,"lsd":false,"lt_port_from":27405,"lt_port_to":27409,"max_conn":300,"max_seeding":0,"no_sharing_hours":6,"peer_agent":"","peer_id":"DC","peer_mode":1,"peer_version":"1.0","pex":true,"port_check_allowed":false,"public_trackers":false,"seed_ratio":0,"seed_time":0,"stall_minutes":30,"torrent_max_conn":0,"torrent_max_up":0,"upnp":false},"v4_takeover":false}
+## GET /tokens as admin: 13
+scopes: 11
+  "events:read"
+  "files:delete"
+  "notify:manage"
+  "search:use"
+  "settings:read"
+  "settings:write"
+  "stats:read"
+  "tasks:add"
+  "tasks:control"
+  "tasks:read"
+  "tasks:remove"
+tokens: 0
+## GET /tokens as alice: 13
+scopes: 11
+  "events:read"
+  "files:delete"
+  "notify:manage"
+  "search:use"
+  "settings:read"
+  "settings:write"
+  "stats:read"
+  "tasks:add"
+  "tasks:control"
+  "tasks:read"
+  "tasks:remove"
+tokens: 0
+## GET /accounts as admin: 15
+accounts: 1
+  {"created_at":"<now>","enabled":false,"has_secret":false,"host":"www.example.com","id":"<new>","info":{"imported":true},"kind":"site","owner":"admin","username":"admin"}
+kinds: 6
+  "1fichier"
+  "alldebrid"
+  "cookies"
+  "rapidgator"
+  "realdebrid"
+  "site"
+services: 5
+  {"help":"Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.","hosts":["real-debrid.com"],"id":"realdebrid","needs_username":false,"secret_label":"API token","title":"Real-Debrid"}
+  {"help":"Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.","hosts":["alldebrid.com"],"id":"alldebrid","needs_username":false,"secret_label":"API key","title":"AllDebrid"}
+  {"help":"Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.","hosts":[],"id":"cookies","needs_username":false,"secret_label":"cookies.txt content","title":"Other sites (cookies)"}
+  {"help":"Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).","hosts":["1fichier.com","alterupload.com","cjoint.net"],"id":"1fichier","needs_username":false,"secret_label":"API key","title":"1fichier"}
+  {"help":"Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.","hosts":["rapidgator.net","rg.to","rapidgator.asia"],"id":"rapidgator","needs_username":true,"secret_label":"Password","title":"Rapidgator"}
+## GET /accounts as alice: 15
+accounts: 1
+  {"created_at":"<now>","enabled":true,"has_secret":false,"host":"files.lan","id":"<new>","info":{"imported":true},"kind":"site","owner":"alice","username":"alice"}
+kinds: 6
+  "1fichier"
+  "alldebrid"
+  "cookies"
+  "rapidgator"
+  "realdebrid"
+  "site"
+services: 5
+  {"help":"Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.","hosts":["real-debrid.com"],"id":"realdebrid","needs_username":false,"secret_label":"API token","title":"Real-Debrid"}
+  {"help":"Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.","hosts":["alldebrid.com"],"id":"alldebrid","needs_username":false,"secret_label":"API key","title":"AllDebrid"}
+  {"help":"Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.","hosts":[],"id":"cookies","needs_username":false,"secret_label":"cookies.txt content","title":"Other sites (cookies)"}
+  {"help":"Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).","hosts":["1fichier.com","alterupload.com","cjoint.net"],"id":"1fichier","needs_username":false,"secret_label":"API key","title":"1fichier"}
+  {"help":"Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.","hosts":["rapidgator.net","rg.to","rapidgator.asia"],"id":"rapidgator","needs_username":true,"secret_label":"Password","title":"Rapidgator"}
+## GET /channels as admin: 33
+adapters: 0
+channels: 0
+events: 20
+  "account.expiring"
+  "disk.low"
+  "engine.down"
+  "engine.up"
+  "queue.idle"
+  "schedule.changed"
+  "security.token_created"
+  "security.token_rejected"
+  "task.added"
+  "task.completed"
+  "task.failed"
+  "task.likely_dead"
+  "task.merged"
+  "task.moved"
+  "task.paused"
+  "task.removed"
+  "task.resumed"
+  "task.seeding_finished"
+  "task.source_switched"
+  "task.started"
+services: 9
+  {"fields":[],"help":"Written to the QTS system event log; Notification Center sends email, SMS or push notifications according to its rules.","id":"qts","ops":"no","title":"QTS Notification Center"}
+  {"fields":[{"default":"https://api.day.app","key":"server","label":"Server","required":false,"type":"url"},{"key":"device_key","label":"Device key","required":true,"type":"secret"}],"help":"","id":"bark","ops":"no","title":"Bark"}
+  {"fields":[{"default":"https://ntfy.sh","key":"server","label":"Server","required":false,"type":"url"},{"key":"topic","label":"Topic","required":true,"type":"text"},{"key":"token","label":"Access tokens","required":false,"type":"secret"}],"help":"","id":"ntfy","ops":"no","title":"ntfy"}
+  {"fields":[{"help":"Channel settings › Integrations › Webhooks","key":"webhook_url","label":"Webhook URL","required":true,"type":"secret"}],"help":"","id":"discord","ops":"no","title":"Discord"}
+  {"fields":[{"help":"Get it after creating a bot with @BotFather","key":"bot_token","label":"Bot token","required":true,"type":"secret"},{"help":"If empty, sent to linked chat accounts","key":"chat_id","label":"Send notifications to (chat id)","required":false,"type":"text"}],"help":"Control downloads in the channel; you can also send .torrent files to add them. The NAS does not need to be exposed to the internet.","id":"telegram","ops":"yes","title":"Telegram"}
+  {"fields":[{"key":"access_token","label":"Channel access token","required":true,"type":"secret"},{"key":"to","label":"Send to (user / group id)","required":true,"type":"text"},{"help":"Required to control downloads in the channel; used to verify messages sent by LINE","key":"channel_secret","label":"Channel secret","required":false,"type":"secret"}],"help":"LINE Notify has been discontinued; the Messaging API is used here. To control downloads in the channel, the NAS must be reachable from outside over HTTPS.","id":"line","ops":"https","title":"LINE"}
+  {"fields":[{"key":"server","label":"Server","required":true,"type":"url"},{"key":"token","label":"App token","required":true,"type":"secret"}],"help":"","id":"gotify","ops":"no","title":"Gotify"}
+  {"fields":[{"key":"url","label":"URL","required":true,"type":"url"},{"help":"Generated automatically if left empty; shown only once","key":"secret","label":"Signing secret","required":false,"type":"secret"}],"help":"Events are sent signed with HMAC-SHA256; to control downloads from your service, call /api/v1/commands.","id":"webhook","ops":"commands","title":"Webhook"}
+  {"fields":[{"key":"webhook_url","label":"Incoming webhook URL","required":true,"type":"secret"}],"help":"","id":"slack","ops":"no","title":"Slack"}
+## GET /channels as alice: 32
+adapters: 0
+channels: 0
+events: 20
+  "account.expiring"
+  "disk.low"
+  "engine.down"
+  "engine.up"
+  "queue.idle"
+  "schedule.changed"
+  "security.token_created"
+  "security.token_rejected"
+  "task.added"
+  "task.completed"
+  "task.failed"
+  "task.likely_dead"
+  "task.merged"
+  "task.moved"
+  "task.paused"
+  "task.removed"
+  "task.resumed"
+  "task.seeding_finished"
+  "task.source_switched"
+  "task.started"
+services: 8
+  {"fields":[{"default":"https://api.day.app","key":"server","label":"Server","required":false,"type":"url"},{"key":"device_key","label":"Device key","required":true,"type":"secret"}],"help":"","id":"bark","ops":"no","title":"Bark"}
+  {"fields":[{"default":"https://ntfy.sh","key":"server","label":"Server","required":false,"type":"url"},{"key":"topic","label":"Topic","required":true,"type":"text"},{"key":"token","label":"Access tokens","required":false,"type":"secret"}],"help":"","id":"ntfy","ops":"no","title":"ntfy"}
+  {"fields":[{"help":"Channel settings › Integrations › Webhooks","key":"webhook_url","label":"Webhook URL","required":true,"type":"secret"}],"help":"","id":"discord","ops":"no","title":"Discord"}
+  {"fields":[{"help":"Get it after creating a bot with @BotFather","key":"bot_token","label":"Bot token","required":true,"type":"secret"},{"help":"If empty, sent to linked chat accounts","key":"chat_id","label":"Send notifications to (chat id)","required":false,"type":"text"}],"help":"Control downloads in the channel; you can also send .torrent files to add them. The NAS does not need to be exposed to the internet.","id":"telegram","ops":"yes","title":"Telegram"}
+  {"fields":[{"key":"access_token","label":"Channel access token","required":true,"type":"secret"},{"key":"to","label":"Send to (user / group id)","required":true,"type":"text"},{"help":"Required to control downloads in the channel; used to verify messages sent by LINE","key":"channel_secret","label":"Channel secret","required":false,"type":"secret"}],"help":"LINE Notify has been discontinued; the Messaging API is used here. To control downloads in the channel, the NAS must be reachable from outside over HTTPS.","id":"line","ops":"https","title":"LINE"}
+  {"fields":[{"key":"server","label":"Server","required":true,"type":"url"},{"key":"token","label":"App token","required":true,"type":"secret"}],"help":"","id":"gotify","ops":"no","title":"Gotify"}
+  {"fields":[{"key":"url","label":"URL","required":true,"type":"url"},{"help":"Generated automatically if left empty; shown only once","key":"secret","label":"Signing secret","required":false,"type":"secret"}],"help":"Events are sent signed with HMAC-SHA256; to control downloads from your service, call /api/v1/commands.","id":"webhook","ops":"commands","title":"Webhook"}
+  {"fields":[{"key":"webhook_url","label":"Incoming webhook URL","required":true,"type":"secret"}],"help":"","id":"slack","ops":"no","title":"Slack"}
+## GET /users as admin: 2
+access: {"available":true,"groups":["administrators"],"members":[{"admin":true,"last_login_at":"<now>","name":"admin"},{"admin":false,"last_login_at":"<now>","name":"alice"},{"admin":false,"last_login_at":"<now>","name":"bob"},{"admin":true,"last_login_at":0,"name":"carol"}],"registered":true}
+homes_enabled: true
+## GET /search/sources as admin: 5
+sources: 4
+  {"builtin":true,"categories":["books","other"],"id":"kiwix","name":"Kiwix"}
+  {"builtin":true,"categories":["software"],"id":"archlinux","name":"Arch Linux"}
+  {"builtin":true,"categories":["software"],"id":"fedora","name":"Fedora"}
+  {"builtin":true,"categories":["video","audio","software","books"],"id":"internet-archive","name":"Internet Archive"}
+## GET /search/plugins as admin: 8
+limit: 50
+runtime: {"code":"php_missing","ok":false,"reason":"QTS's built-in PHP was not found at /usr/local/apache/bin/php"}
+sources: 5
+  {"audience":"all","builtin":true,"categories":["books","other"],"description":"Offline copies of Wikipedia, Stack Exchange, Project Gutenberg, TED and other open content, from the Kiwix library.","enabled":true,"headers":[],"homepage":"https://library.kiwix.org/","host":"opds.library.kiwix.org","id":"kiwix","kind":"builtin","name":"Kiwix","needs_setup":false,"runs_code":false,"secret_bearing":false,"settings":[],"test_query":"wikipedia","type":"rss","version":"1.0","webseed":true}
+  {"audience":"all","builtin":true,"categories":["software"],"description":"Free and open-source software: Linux distributions and applications.","enabled":false,"headers":[],"homepage":"https://fosstorrents.com/","host":"fosstorrents.com","id":"fosstorrents","kind":"builtin","match":"local","name":"FOSS Torrents","needs_setup":false,"runs_code":false,"secret_bearing":false,"settings":[],"test_query":"ubuntu","type":"rss","version":"1.0"}
+  {"audience":"all","builtin":true,"categories":["software"],"description":"Official Arch Linux installation images that are still offered.","enabled":true,"headers":[],"homepage":"https://archlinux.org/download/","host":"archlinux.org","id":"archlinux","kind":"builtin","match":"local","name":"Arch Linux","needs_setup":false,"runs_code":false,"secret_bearing":false,"settings":[],"test_query":"arch linux","type":"json","version":"1.0"}
+  {"audience":"all","builtin":true,"categories":["software"],"description":"Official Fedora releases from the Fedora torrent server.","enabled":true,"headers":[],"homepage":"https://torrent.fedoraproject.org/","host":"torrent.fedoraproject.org","id":"fedora","kind":"builtin","match":"local","name":"Fedora","needs_setup":false,"runs_code":false,"secret_bearing":false,"settings":[],"test_query":"fedora","type":"rss","version":"1.0"}
+  {"audience":"all","builtin":true,"categories":["video","audio","software","books"],"description":"Items of the Internet Archive that their uploaders marked with a license (Creative Commons, public domain). The license is the uploader's statement.","enabled":true,"headers":[],"homepage":"https://archive.org/","host":"archive.org","id":"internet-archive","kind":"builtin","name":"Internet Archive","needs_setup":false,"runs_code":false,"secret_bearing":false,"settings":[],"test_query":"night of the living dead","type":"json","version":"1.0","webseed":true}
+## GET /import as admin: 10
+available: false
+last: {"accounts_added":2,"history_added":2,"settings":true,"tasks_added":8,"tasks_skipped":4,"time":"<now>","users_added":0,"warnings":["Skipped a torrent task whose official .torrent file was not found","Skipped an unsupported task type (QQDL / Thunder / FlashGet)","The official version's site account passwords are encrypted and cannot be read. Sites and user names were imported; re-enter the passwords under Settings › Site accounts"]}
+migrated: true
+official: {"enabled":false,"installed":true,"running":false}
+settings: {"found":true}
+users_missing: 1
+  "ghost"
+volumes: 1
+  {"accounts":3,"completed":2,"path":"/share/CACHEDEV1_DATA","tasks":14,"unfinished":12}
+warnings: null
+## table accounts: 2
+{"created_at":"<now>","enabled":1,"host":"files.lan","id":"<new>","info":{"imported":true},"kind":"site","owner":"alice","username":"alice"}
+{"created_at":"<now>","host":"www.example.com","id":"<new>","info":{"imported":true},"kind":"site","owner":"admin","username":"admin"}
+## table adapters: 0
+## table audit: 0
+## table channels: 0
+## table chat_links: 0
+## table deliveries: 0
+## table events: 15
+{"data":{"data":{"by":"settings","mode":"full"}},"time":"<now>","type":"schedule.changed"}
+{"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Download","id":"4c7413517a492f475453ee4cee8d50477f02622d","kind":"magnet","name":"","size":0}},"owner":"admin","task_hash":"4c7413517a492f475453ee4cee8d50477f02622d","time":"<now>","type":"task.failed"}
+{"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Media","id":"e0898af8f617e0110c2b50f0134ee0035038e96e","kind":"torrent","name":"official-fresh","size":40000}},"owner":"alice","task_hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","time":"<now>","type":"task.failed"}
+{"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Web","id":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","kind":"torrent","name":"official-seeding","size":80000}},"owner":"admin","task_hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","time":"<now>","type":"task.failed"}
+{"data":{"data":{"error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)","retryable":true}},"task":{"duration_s":"<some>","folder":"Download","id":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","kind":"url","name":"","size":30000}},"owner":"admin","task_hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","time":"<now>","type":"task.failed"}
+{"data":{"data":{"error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)","retryable":true}},"task":{"duration_s":"<some>","folder":"Media","id":"4aa151a3170f3e3b526ef105e03621850038ea14","kind":"url","name":"","size":70000}},"owner":"alice","task_hash":"4aa151a3170f3e3b526ef105e03621850038ea14","time":"<now>","type":"task.failed"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Download","id":"4c7413517a492f475453ee4cee8d50477f02622d","kind":"magnet","name":"","size":0}},"owner":"admin","task_hash":"4c7413517a492f475453ee4cee8d50477f02622d","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Download","id":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","kind":"url","name":"","size":30000}},"owner":"admin","task_hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Download","id":"cf03fa40996df83b40cbcecd161e343ce8e878ae","kind":"torrent","name":"official-half","size":180000}},"owner":"admin","task_hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Download","id":"ff5573352fe8c57a2aa1b6e917938558d7da5602","kind":"url","name":"","size":2600000}},"owner":"admin","task_hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Media","id":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","kind":"torrent","name":"official-picked","size":120000}},"owner":"admin","task_hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Media","id":"4aa151a3170f3e3b526ef105e03621850038ea14","kind":"url","name":"","size":70000}},"owner":"alice","task_hash":"4aa151a3170f3e3b526ef105e03621850038ea14","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Media","id":"e0898af8f617e0110c2b50f0134ee0035038e96e","kind":"torrent","name":"official-fresh","size":40000}},"owner":"alice","task_hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","time":"<now>","type":"task.added"}
+{"data":{"data":{"source":"import"},"task":{"duration_s":"<some>","folder":"Web","id":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","kind":"torrent","name":"official-seeding","size":80000}},"owner":"admin","task_hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","time":"<now>","type":"task.added"}
+{"data":{"task":{"duration_s":"<some>","folder":"Download","id":"ff5573352fe8c57a2aa1b6e917938558d7da5602","kind":"url","name":"official-part.bin","size":2600000}},"owner":"admin","task_hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","time":"<now>","type":"task.completed"}
+## table meta: 8
+analytics_counts = "<some>"
+analytics_id = "<some>"
+app_priv_grants = [{"name":"alice","type":1},{"name":"bob","type":1},{"name":"administrators","type":2}]
+app_priv_migrated = "1"
+app_priv_pending = ""
+app_priv_tries = ""
+schema_version = "2"
+seeding_default = "profile"
+## table notify_digest: 0
+## table notify_digest_sent: 0
+## table pair_codes: 0
+## table secrets: 0
+## table settings: 2
+config = {"auto_remove":"","bt":{"limited_down":0,"limited_up":0,"max_down":0,"max_num":6,"max_up":300},"disk_low_mb":0,"external_url":"","ftp":{"limited_down":0,"limited_up":0,"max_down":0,"max_num":2,"max_up":0},"history_days":90,"http":{"limited_down":0,"limited_up":0,"max_down":2000,"max_num":4,"max_up":0},"move_dir":"/share/CACHEDEV1_DATA/Download","proxy":{"apply_peers":true,"apply_trackers":true,"bt":"","force":true,"notify_profile":"","profiles":null,"require_for_users":false,"url_default":""},"schedule":{"days":["111111112222222211111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111","111111111111111111111111"],"enabled":false},"temp_dir":"/share/CACHEDEV2_DATA/Media","torrent":{"dht":false,"encrypt":false,"likely_dead_days":3,"lsd":false,"lt_port_from":27405,"lt_port_to":27409,"max_conn":300,"max_seeding":0,"no_sharing_hours":6,"peer_agent":"","peer_id":"DC","peer_mode":1,"peer_version":"1.0","pex":true,"port_check_allowed":false,"public_trackers":false,"seed_ratio":0,"seed_time":0,"stall_minutes":30,"torrent_max_conn":0,"torrent_max_up":0,"upnp":false}}
+import_last = {"accounts_added":2,"history_added":2,"settings":true,"tasks_added":8,"tasks_skipped":4,"time":"<now>","users_added":0,"warnings":["Skipped a torrent task whose official .torrent file was not found","Skipped an unsupported task type (QQDL / Thunder / FlashGet)","The official version's site account passwords are encrypted and cannot be read. Sites and user names were imported; re-enter the passwords under Settings › Site accounts"]}
+## table task_files: 11
+{"done":"<some>","hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","path":"official-part.bin","priority":1,"size":2600000}
+{"done":16384,"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","idx":1,"path":"official-picked/b.txt","priority":1,"size":40000}
+{"done":5536,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":1,"path":"official-half/b.txt","priority":1,"size":60000}
+{"done":60000,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","path":"official-half/a.txt","priority":1,"size":60000}
+{"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","idx":2,"path":"official-picked/c.txt","priority":1,"size":40000}
+{"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","path":"official-picked/a.txt","size":40000}
+{"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","idx":1,"path":"official-seeding/b.txt","priority":1,"size":40000}
+{"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","path":"official-seeding/a.txt","priority":1,"size":40000}
+{"hash":"a5a9a120499f3a1f6ab53d1bb3ef233072f24262","path":"official-ended/a.txt","priority":1,"size":20000}
+{"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":2,"path":"official-half/sub/c.txt","priority":1,"size":60000}
+{"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","path":"official-fresh/a.txt","priority":1,"size":40000}
+## table task_log: 14
+{"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"4aa151a3170f3e3b526ef105e03621850038ea14","msg":"Error: Cannot create folder (the download folder cannot be used: no such file or directory)","time":"<now>"}
+{"hash":"4aa151a3170f3e3b526ef105e03621850038ea14","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"4c7413517a492f475453ee4cee8d50477f02622d","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
+{"hash":"4c7413517a492f475453ee4cee8d50477f02622d","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","msg":"Error: Cannot create folder (the download folder cannot be used: no such file or directory)","time":"<now>"}
+{"hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
+{"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
+{"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","msg":"Imported from the official Download Station","time":"<now>"}
+{"hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","msg":"Done","time":"<now>"}
+{"hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","msg":"Imported from the official Download Station","time":"<now>"}
+## table task_sources: 0
+## table tasks: 10
+{"caller":"DS","created_at":"<packed-33458356>","engine":"builtin","engine_ref":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","error_code":"dl_18","error_msg":"Cannot create folder (the download folder cannot be used: no such file or directory)","hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","imported":1,"kind":"http","options":{"official":true},"owner":"admin","position":8,"size":30000,"source":"http://files.lan/s/official-thunder.bin?t=1","started_at":"<packed-33458356>","state":"error","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/@DownloadCenterTemp/4ea6fa2b2c034212cf1164a1be0b461cef3badc1"}
+{"caller":"DS","created_at":"<packed-33458416>","data_path":"/share/CACHEDEV2_DATA/Media/official-done.bin","done_bytes":5000,"finished_at":"<packed-33455356>","hash":"6947d46c304db8f908f4e0a8e31ebabbf1a4d9f3","imported":1,"kind":"http","move_dir":"/share/CACHEDEV2_DATA/Media","name":"official-done.bin","options":{"official":true},"owner":"admin","removed_at":"<now>","size":5000,"source":"http://files.lan/s/official-done.bin","started_at":"<packed-33458416>","state":"done","temp_dir":"/share/CACHEDEV1_DATA/Download"}
+{"caller":"DS","created_at":"<packed-33458476>","engine":"builtin","engine_ref":"4aa151a3170f3e3b526ef105e03621850038ea14","error_code":"dl_18","error_msg":"Cannot create folder (the download folder cannot be used: no such file or directory)","hash":"4aa151a3170f3e3b526ef105e03621850038ea14","imported":1,"kind":"http","options":{"official":true},"owner":"alice","position":7,"size":70000,"source":"http://files.lan/s/official-new.bin","started_at":"<packed-33458476>","state":"error","temp_dir":"/share/CACHEDEV2_DATA/Media","work_dir":"/share/CACHEDEV2_DATA/@DownloadCenterTemp/4aa151a3170f3e3b526ef105e03621850038ea14"}
+{"caller":"DS","created_at":"<packed-33458536>","data_path":"/share/CACHEDEV1_DATA/Download/official-part.bin","done_bytes":2600000,"down_total":2600000,"engine":"builtin","files_chosen":1,"files_total":1,"finished_at":"<now>","hash":"ff5573352fe8c57a2aa1b6e917938558d7da5602","imported":1,"kind":"http","name":"official-part.bin","options":{"move_dst":"/share/CACHEDEV1_DATA/Download","move_src":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-part.bin.2121212121212121212121212121212121212121","official":true,"out":"official-part.bin"},"owner":"admin","position":6,"size":2600000,"source":"http://files.lan/s/official-part.bin","started_at":"<packed-33458536>","state":"done","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-part.bin.2121212121212121212121212121212121212121"}
+{"caller":"DS","created_at":"<packed-33458596>","engine":"libtorrent","error_code":"add","error_msg":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","hash":"4c7413517a492f475453ee4cee8d50477f02622d","imported":1,"kind":"bt","options":{"check":true,"magnet":"magnet:?xt=urn:btih:4c7413517a492f475453ee4cee8d50477f02622d&dn=official-magnet&tr=http%3A%2F%2Ftracker.lan%3A8000%2Fswarm%2Fannounce","official":true},"owner":"admin","position":5,"source":"magnet:?xt=urn:btih:4c7413517a492f475453ee4cee8d50477f02622d&dn=official-magnet&tr=http%3A%2F%2Ftracker.lan%3A8000%2Fswarm%2Fannounce","started_at":"<packed-33458596>","state":"error","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/@DownloadCenterTemp/4c7413517a492f475453ee4cee8d50477f02622d"}
+{"caller":"DS","created_at":"<packed-33458716>","data_path":"/share/CACHEDEV1_DATA/Download/official-ended","done_bytes":20000,"engine":"libtorrent","files_chosen":1,"files_total":1,"finished_at":"<packed-33455356>","hash":"a5a9a120499f3a1f6ab53d1bb3ef233072f24262","imported":1,"is_folder":1,"kind":"bt","name":"official-ended","options":{"check":true,"official":true},"owner":"admin","removed_at":"<now>","size":20000,"source":"official-ended.torrent","started_at":"<packed-33458716>","state":"done","temp_dir":"/share/CACHEDEV1_DATA/Download"}
+{"caller":"DS","created_at":"<packed-33458776>","engine":"libtorrent","error_code":"add","error_msg":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","files_chosen":2,"files_total":2,"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","imported":1,"is_folder":1,"kind":"bt","name":"official-seeding","options":{"adopt_from":"/share/CACHEDEV1_DATA/Web","check":true,"official":true},"owner":"admin","position":4,"size":80000,"source":"official-seeding.torrent","started_at":"<packed-33458776>","state":"error","temp_dir":"/share/CACHEDEV1_DATA/Web","work_dir":"/share/CACHEDEV1_DATA/@DownloadCenterTemp/967c59c8fd44dd800b43b55060fc5e1bd1b53771"}
+{"caller":"DS","created_at":"<packed-33458836>","done_bytes":16384,"down_total":16384,"engine":"libtorrent","engine_ref":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","files_chosen":2,"files_total":3,"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":1,"is_folder":1,"kind":"bt","move_dir":"/share/CACHEDEV2_DATA/Media","name":"official-picked","options":{"health":{"stalled_secs":"<some>"},"official":true,"select":[1,2]},"owner":"admin","position":3,"size":87232,"source":"official-picked.torrent","started_at":"<packed-33458836>","state":"downloading","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21"}
+{"caller":"DS","created_at":"<packed-33458896>","engine":"libtorrent","error_code":"add","error_msg":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","files_chosen":1,"files_total":1,"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","imported":1,"is_folder":1,"kind":"bt","name":"official-fresh","options":{"check":true,"official":true},"owner":"alice","position":2,"size":40000,"source":"official-fresh.torrent","started_at":"<packed-33458896>","state":"error","temp_dir":"/share/CACHEDEV2_DATA/Media","work_dir":"/share/CACHEDEV2_DATA/@DownloadCenterTemp/e0898af8f617e0110c2b50f0134ee0035038e96e"}
+{"caller":"DS","created_at":"<packed-33458956>","done_bytes":65536,"down_total":65536,"engine":"libtorrent","engine_ref":"cf03fa40996df83b40cbcecd161e343ce8e878ae","files_chosen":3,"files_total":3,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":1,"is_folder":1,"kind":"bt","name":"official-half","options":{"health":{"stalled_secs":"<some>"},"official":true,"resume_file":"/share/CACHEDEV1_DATA/.torrent/cf03fa40996df83b40cbcecd161e343ce8e878ae.fastresume"},"owner":"admin","position":1,"size":180000,"source":"official-half.torrent","started_at":"<packed-33458956>","state":"downloading","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae"}
+## table tokens: 0
+## table users: 3
+{"created_at":"<now>","last_login_at":"<now>","name":"admin","qts_admin":1,"role":"admin"}
+{"created_at":"<now>","last_login_at":"<now>","name":"alice","role":"user"}
+{"created_at":"<now>","last_login_at":"<now>","name":"bob","role":"user"}
+## files: 68
+dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg
+dir  0755 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.json
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.resume
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/ca.pem
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/cf03fa40996df83b40cbcecd161e343ce8e878ae.json
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/cf03fa40996df83b40cbcecd161e343ce8e878ae.resume
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/session.state
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/dc-bt.json 264 bytes c6330b4cd9
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/dc.db
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/import
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dc-bt.log
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dc-dl.log
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/logs/dcd.log.1
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/memory_profile 7 bytes d7fba8a32b
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/proxy_auth
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dc-dl-ca.pem
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.lock
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/run/dcd.pid
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/search
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/search/plugins
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/ssh_known_hosts
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/tmp
+dir  0700 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/torrents
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/torrents/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.torrent 384 bytes 9c938ba7d0
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/torrents/967c59c8fd44dd800b43b55060fc5e1bd1b53771.torrent 293 bytes b884ad8ea9
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/torrents/cf03fa40996df83b40cbcecd161e343ce8e878ae.torrent 447 bytes c375738755
+file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/torrents/e0898af8f617e0110c2b50f0134ee0035038e96e.torrent 218 bytes e384893f1d
+dir  0755 0:0 /share/CACHEDEV1_DATA/.torrent
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.torrent 384 bytes 9c938ba7d0
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/967c59c8fd44dd800b43b55060fc5e1bd1b53771.torrent 293 bytes b884ad8ea9
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/a5a9a120499f3a1f6ab53d1bb3ef233072f24262.torrent 198 bytes dc81f6ff39
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/cf03fa40996df83b40cbcecd161e343ce8e878ae.fastresume 14 bytes 297be58310
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/cf03fa40996df83b40cbcecd161e343ce8e878ae.torrent 447 bytes c375738755
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/ds.db as it was
+file 0644 0:0 /share/CACHEDEV1_DATA/.torrent/e0898af8f617e0110c2b50f0134ee0035038e96e.torrent 218 bytes e384893f1d
+dir  0777 0:0 /share/CACHEDEV1_DATA/Download
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half
+file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half/a.txt 60000 bytes 45cf9a55b0
+file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half/b.txt 20000 bytes 106576c36d
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-part.bin.2121212121212121212121212121212121212121
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked
+file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked/b.txt 40000 bytes 78c468b696
+dir  0755 0:0 /share/CACHEDEV1_DATA/Download/official-ended
+file 0664 0:0 /share/CACHEDEV1_DATA/Download/official-ended/a.txt 20000 bytes 62f492c721
+file 0644 0:0 /share/CACHEDEV1_DATA/Download/official-part.bin 2600000 bytes 388ab07602
+dir  0777 0:0 /share/CACHEDEV1_DATA/Public
+dir  0777 0:0 /share/CACHEDEV1_DATA/Web
+dir  0755 0:0 /share/CACHEDEV1_DATA/Web/official-seeding
+file 0664 0:0 /share/CACHEDEV1_DATA/Web/official-seeding/a.txt 40000 bytes ab9ac817b0
+file 0664 0:0 /share/CACHEDEV1_DATA/Web/official-seeding/b.txt 40000 bytes 0e76f9ab8a
+dir  0777 0:0 /share/CACHEDEV1_DATA/homes
+dir  0777 0:0 /share/CACHEDEV1_DATA/homes/admin
+dir  0777 1002:100 /share/CACHEDEV1_DATA/homes/alice
+dir  0755 1002:100 /share/CACHEDEV1_DATA/homes/alice/Download
+dir  0777 1001:100 /share/CACHEDEV1_DATA/homes/carol
+dir  0777 1004:100 /share/CACHEDEV1_DATA/homes/mallory
+dir  0777 0:0 /share/CACHEDEV2_DATA/Media
+file 0664 0:0 /share/CACHEDEV2_DATA/Media/official-done.bin 5000 bytes a163d4c169
+## files with several names: 0
+## QTS: 2
+Qdownload: gone
+appriv -A -n administrators --app_name DownloadCenter --is_group 1
+## GET /tasks as admin: 8
+- {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458956>","done":65536,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":3,"files_total":3,"finished_at":0,"folder":"Download","id":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half","metadata_since":0,"move_to":"","name":"official-half","no_peers_since":"<now>","owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":1,"progress":36.4,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":180000,"source":"official-half.torrent","source_health":"ok","started_at":"<packed-33458956>","state":"downloading","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+- {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458836>","done":16384,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":2,"files_total":3,"finished_at":0,"folder":"Download","id":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked","metadata_since":0,"move_to":"Media","name":"official-picked","no_peers_since":"<now>","owner":"admin","peer_searches":0,"peers":"<some>","peers_known":0,"position":3,"progress":18.8,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":87232,"source":"official-picked.torrent","source_health":"ok","started_at":"<packed-33458836>","state":"downloading","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
++ {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458956>","done":180000,"down_rate":"<some>","engine":"libtorrent","error":null,"eta":"<some>","files_chosen":3,"files_total":3,"finished_at":"<now>","folder":"Download","id":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":true,"is_folder":true,"kind":"torrent","location":"Download/official-half","metadata_since":0,"move_to":"","name":"official-half","no_peers_since":0,"owner":"admin","peer_searches":0,"peers":"<some>","peers_known":2,"position":1,"progress":100,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":180000,"source":"official-half.torrent","started_at":"<packed-33458956>","state":"seeding","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
++ {"active_secs":"<some>","auto_remove":"","caller":"DS","comment":"","created_at":"<packed-33458836>","done":87232,"down_rate":"<some>","engine":"libtorrent","error":{"code":"move","message":"Failed to move files: the temporary folder is on another volume than /share/CACHEDEV2_DATA/@DownloadCenterTemp/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21"},"eta":"<some>","files_chosen":2,"files_total":3,"finished_at":0,"folder":"Download","id":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":true,"in_temp":true,"is_folder":true,"kind":"torrent","location":"Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked","metadata_since":0,"move_to":"Media","name":"official-picked","no_peers_since":0,"owner":"admin","peer_searches":0,"peers":"<some>","peers_known":2,"position":3,"progress":100,"proto":"bt","ratio":0,"sched_paused":false,"seeds":"<some>","sequential":false,"size":87232,"source":"official-picked.torrent","started_at":"<packed-33458836>","state":"error","up_rate":"<some>","up_total":0,"user_paused":false,"wake_time":0}
+## GET /tasks as alice: 2
+## GET /tasks as bob: 0
+## GET /history as admin: 3
+## GET /history as alice: 1
+## GET /me as admin: 35
+- import_available: true
+## GET /me as alice: 32
+## GET /settings as admin: 7
+## GET /tokens as admin: 13
+## GET /tokens as alice: 13
+## GET /accounts as admin: 15
+## GET /accounts as alice: 15
+## GET /channels as admin: 33
+## GET /channels as alice: 32
+## GET /users as admin: 2
+## GET /search/sources as admin: 5
+## GET /search/plugins as admin: 8
+## GET /import as admin: 10
+## table accounts: 2
+## table adapters: 0
+## table audit: 0
+## table channels: 0
+## table chat_links: 0
+## table deliveries: 0
+## table events: 23
++ {"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Download","id":"4c7413517a492f475453ee4cee8d50477f02622d","kind":"magnet","name":"","size":0}},"owner":"admin","task_hash":"4c7413517a492f475453ee4cee8d50477f02622d","time":"<now>","type":"task.failed"}
++ {"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Media","id":"e0898af8f617e0110c2b50f0134ee0035038e96e","kind":"torrent","name":"official-fresh","size":40000}},"owner":"alice","task_hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","time":"<now>","type":"task.failed"}
++ {"data":{"data":{"error":{"code":"add","message":"The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","retryable":true}},"task":{"duration_s":"<some>","folder":"Web","id":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","kind":"torrent","name":"official-seeding","size":80000}},"owner":"admin","task_hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","time":"<now>","type":"task.failed"}
++ {"data":{"data":{"error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)","retryable":true}},"task":{"duration_s":"<some>","folder":"Download","id":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","kind":"url","name":"","size":30000}},"owner":"admin","task_hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","time":"<now>","type":"task.failed"}
++ {"data":{"data":{"error":{"code":"dl_18","message":"Cannot create folder (the download folder cannot be used: no such file or directory)","retryable":true}},"task":{"duration_s":"<some>","folder":"Media","id":"4aa151a3170f3e3b526ef105e03621850038ea14","kind":"url","name":"","size":70000}},"owner":"alice","task_hash":"4aa151a3170f3e3b526ef105e03621850038ea14","time":"<now>","type":"task.failed"}
++ {"data":{"data":{"error":{"code":"move","message":"Failed to move files: the temporary folder is on another volume than /share/CACHEDEV2_DATA/@DownloadCenterTemp/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","retryable":true}},"task":{"duration_s":"<some>","folder":"Media","id":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","kind":"torrent","name":"official-picked","size":87232}},"owner":"admin","task_hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","time":"<now>","type":"task.failed"}
++ {"data":{"task":{"duration_s":"<some>","folder":"Download","id":"cf03fa40996df83b40cbcecd161e343ce8e878ae","kind":"torrent","name":"official-half","size":180000}},"owner":"admin","task_hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","time":"<now>","type":"task.completed"}
++ {"time":"<now>","type":"queue.idle"}
+## table meta: 8
+## table notify_digest: 0
+## table notify_digest_sent: 0
+## table pair_codes: 0
+## table secrets: 0
+## table settings: 2
+## table task_files: 11
+- {"done":5536,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":1,"path":"official-half/b.txt","priority":1,"size":60000}
+- {"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":2,"path":"official-half/sub/c.txt","priority":1,"size":60000}
++ {"done":60000,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":1,"path":"official-half/b.txt","priority":1,"size":60000}
++ {"done":60000,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","idx":2,"path":"official-half/sub/c.txt","priority":1,"size":60000}
+## table task_log: 28
++ {"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","msg":"Download finished; moving files","time":"<now>"}
++ {"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","msg":"Error: Failed to move files: the temporary folder is on another volume than /share/CACHEDEV2_DATA/@DownloadCenterTemp/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","time":"<now>"}
++ {"hash":"4aa151a3170f3e3b526ef105e03621850038ea14","msg":"Error: Cannot create folder (the download folder cannot be used: no such file or directory)","time":"<now>"}
++ {"hash":"4aa151a3170f3e3b526ef105e03621850038ea14","msg":"Retry","time":"<now>"}
++ {"hash":"4c7413517a492f475453ee4cee8d50477f02622d","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
++ {"hash":"4c7413517a492f475453ee4cee8d50477f02622d","msg":"Retry","time":"<now>"}
++ {"hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","msg":"Error: Cannot create folder (the download folder cannot be used: no such file or directory)","time":"<now>"}
++ {"hash":"4ea6fa2b2c034212cf1164a1be0b461cef3badc1","msg":"Retry","time":"<now>"}
++ {"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
++ {"hash":"967c59c8fd44dd800b43b55060fc5e1bd1b53771","msg":"Retry","time":"<now>"}
++ {"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","msg":"Download finished; moving files","time":"<now>"}
++ {"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","msg":"Files moved","time":"<now>"}
++ {"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","msg":"Error: The torrent engine does not use folders that users can change; this torrent cannot continue from where its data is","time":"<now>"}
++ {"hash":"e0898af8f617e0110c2b50f0134ee0035038e96e","msg":"Retry","time":"<now>"}
+## table task_sources: 0
+## table tasks: 10
+- {"caller":"DS","created_at":"<packed-33458836>","done_bytes":16384,"down_total":16384,"engine":"libtorrent","engine_ref":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","files_chosen":2,"files_total":3,"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":1,"is_folder":1,"kind":"bt","move_dir":"/share/CACHEDEV2_DATA/Media","name":"official-picked","options":{"health":{"stalled_secs":"<some>"},"official":true,"select":[1,2]},"owner":"admin","position":3,"size":87232,"source":"official-picked.torrent","started_at":"<packed-33458836>","state":"downloading","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21"}
+- {"caller":"DS","created_at":"<packed-33458956>","done_bytes":65536,"down_total":65536,"engine":"libtorrent","engine_ref":"cf03fa40996df83b40cbcecd161e343ce8e878ae","files_chosen":3,"files_total":3,"hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":1,"is_folder":1,"kind":"bt","name":"official-half","options":{"health":{"stalled_secs":"<some>"},"official":true,"resume_file":"/share/CACHEDEV1_DATA/.torrent/cf03fa40996df83b40cbcecd161e343ce8e878ae.fastresume"},"owner":"admin","position":1,"size":180000,"source":"official-half.torrent","started_at":"<packed-33458956>","state":"downloading","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae"}
++ {"caller":"DS","created_at":"<packed-33458836>","done_bytes":87232,"down_total":87232,"engine":"libtorrent","engine_ref":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","error_code":"move","error_msg":"Failed to move files: the temporary folder is on another volume than /share/CACHEDEV2_DATA/@DownloadCenterTemp/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","files_chosen":2,"files_total":3,"hash":"2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21","imported":1,"is_folder":1,"kind":"bt","move_dir":"/share/CACHEDEV2_DATA/Media","name":"official-picked","options":{"official":true,"select":[1,2]},"owner":"admin","position":3,"size":87232,"source":"official-picked.torrent","started_at":"<packed-33458836>","state":"error","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21"}
++ {"caller":"DS","created_at":"<packed-33458956>","data_path":"/share/CACHEDEV1_DATA/Download/official-half","done_bytes":180000,"down_total":180000,"engine":"libtorrent","engine_ref":"cf03fa40996df83b40cbcecd161e343ce8e878ae","files_chosen":3,"files_total":3,"finished_at":"<now>","hash":"cf03fa40996df83b40cbcecd161e343ce8e878ae","imported":1,"is_folder":1,"kind":"bt","name":"official-half","options":{"official":true,"resume_file":"/share/CACHEDEV1_DATA/.torrent/cf03fa40996df83b40cbcecd161e343ce8e878ae.fastresume"},"owner":"admin","position":1,"size":180000,"source":"official-half.torrent","started_at":"<packed-33458956>","state":"seeding","temp_dir":"/share/CACHEDEV1_DATA/Download","work_dir":"/share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae"}
+## table tokens: 0
+## table users: 3
+## files: 77
+- file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.json
+- file 0600 0:0 /share/CACHEDEV1_DATA/.qpkg/DownloadCenter/data/bt/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.resume
+- dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae
+- dir  0755 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half
+- file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half/a.txt 60000 bytes 45cf9a55b0
+- file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae/official-half/b.txt 20000 bytes 106576c36d
++ dir  0700 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed
++ dir  0775 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half
++ file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/a.txt 60000 bytes 45cf9a55b0
++ file 0644 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/b.txt 60000 bytes 0276b583d3
++ dir  0775 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/sub
++ file 0664 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/sub/c.txt 60000 bytes 0fa9cc1181
++ file 0664 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21.parts
++ file 0664 0:0 /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-picked.torrent.2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21/official-picked/c.txt 40000 bytes 6a8f789420
++ dir  0775 0:0 /share/CACHEDEV1_DATA/Download/official-half
++ file 0644 0:0 /share/CACHEDEV1_DATA/Download/official-half/a.txt 60000 bytes 45cf9a55b0
++ file 0644 0:0 /share/CACHEDEV1_DATA/Download/official-half/b.txt 60000 bytes 0276b583d3
++ dir  0775 0:0 /share/CACHEDEV1_DATA/Download/official-half/sub
++ file 0664 0:0 /share/CACHEDEV1_DATA/Download/official-half/sub/c.txt 60000 bytes 0fa9cc1181
++ dir  0700 0:0 /share/CACHEDEV2_DATA/@DownloadCenterTemp
++ dir  0700 0:0 /share/CACHEDEV2_DATA/@DownloadCenterTemp/2fa6f2b39d9c66806661dfb9ba6c9e0ba326ab21
+## files with several names: 3
++ 2 names: /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/a.txt = /share/CACHEDEV1_DATA/Download/official-half/a.txt
++ 2 names: /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/b.txt = /share/CACHEDEV1_DATA/Download/official-half/b.txt
++ 2 names: /share/CACHEDEV1_DATA/Download/@DownloadStationTempFiles/admin/official-half.torrent.cf03fa40996df83b40cbcecd161e343ce8e878ae.seed/official-half/sub/c.txt = /share/CACHEDEV1_DATA/Download/official-half/sub/c.txt

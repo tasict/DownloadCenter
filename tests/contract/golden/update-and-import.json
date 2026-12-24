@@ -1,0 +1,659 @@
+{
+ "import offered": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "import_available": true
+  }
+ },
+ "found": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "available": true,
+   "official": {
+    "enabled": false,
+    "installed": true,
+    "running": false
+   },
+   "settings": {
+    "found": true
+   },
+   "volumes": [
+    {
+     "path": "/share/CACHEDEV1_DATA",
+     "tasks": 4,
+     "unfinished": 3,
+     "completed": 1,
+     "accounts": 1
+    }
+   ],
+   "users_missing": [
+    "ghost"
+   ],
+   "warnings": null,
+   "migrated": false
+  }
+ },
+ "import": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "summary": {
+    "settings": true,
+    "tasks_added": 2,
+    "tasks_skipped": 1,
+    "history_added": 1,
+    "accounts_added": 1,
+    "users_added": 0,
+    "warnings": [
+     "The official version's site account passwords are encrypted and cannot be read. Sites and user names were imported; re-enter the passwords under Settings › Site accounts"
+    ],
+    "time": "<unix time>"
+   }
+  }
+ },
+ "found after it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "available": false,
+   "official": {
+    "enabled": false,
+    "installed": true,
+    "running": false
+   },
+   "settings": {
+    "found": true
+   },
+   "volumes": [
+    {
+     "path": "/share/CACHEDEV1_DATA",
+     "tasks": 4,
+     "unfinished": 3,
+     "completed": 1,
+     "accounts": 1
+    }
+   ],
+   "users_missing": [
+    "ghost"
+   ],
+   "warnings": null,
+   "last": {
+    "accounts_added": 1,
+    "history_added": 1,
+    "settings": true,
+    "tasks_added": 2,
+    "tasks_skipped": 1,
+    "time": "<unix time>",
+    "users_added": 0,
+    "warnings": [
+     "The official version's site account passwords are encrypted and cannot be read. Sites and user names were imported; re-enter the passwords under Settings › Site accounts"
+    ]
+   },
+   "migrated": true
+  }
+ },
+ "import again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "summary": {
+    "settings": true,
+    "tasks_added": 0,
+    "tasks_skipped": 4,
+    "history_added": 0,
+    "accounts_added": 0,
+    "users_added": 0,
+    "warnings": [],
+    "time": "<unix time>"
+   }
+  }
+ },
+ "imported tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 2,
+    "done": 1,
+    "downloading": 0,
+    "error": 1,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [
+    {
+     "id": "950e1eb3a1a93ffa534e9e01e2309c80ebbe5e34",
+     "name": "",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/77/official.bin",
+     "owner": "alice",
+     "state": "error",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 1,
+     "size": 77,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": 1700000000,
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": {
+      "code": "dl_18",
+      "message": "Cannot create folder (the download folder cannot be used: no such file or directory)"
+     },
+     "folder": "Media",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/950e1eb3a1a93ffa534e9e01e2309c80ebbe5e34",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "imported": true,
+     "caller": "DS",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "e13881b4922380f0c2544156a1691a35838a42fc",
+     "name": "partial.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/3000000/partial.bin",
+     "owner": "admin",
+     "state": "done",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 2,
+     "size": 3000000,
+     "done": 3000000,
+     "progress": 100,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": 1700000001,
+     "started_at": "<integer>",
+     "finished_at": "<unix time>",
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "Download/partial.bin",
+     "auto_remove": "",
+     "files_total": 1,
+     "files_chosen": 1,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "imported": true,
+     "caller": "DS",
+     "proxy": "auto",
+     "skip_cert_check": false
+    }
+   ],
+   "up_rate": 0
+  }
+ },
+ "imported history": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "tasks": [
+    {
+     "id": "15fdccbfe7bb1627c0da95d3c03eb8ab4df0c818",
+     "name": "finished.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/78/finished.bin",
+     "owner": "admin",
+     "state": "done",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 0,
+     "size": 78,
+     "done": 78,
+     "progress": 100,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": 0,
+     "created_at": 1700000000,
+     "started_at": 1700000000,
+     "finished_at": 1700000100,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "Download/finished.bin",
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "",
+     "sequential": false,
+     "imported": true,
+     "caller": "DS",
+     "proxy": "auto",
+     "skip_cert_check": false,
+     "removed_at": "<unix time>"
+    }
+   ]
+  }
+ },
+ "imported settings": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "http": {
+    "limited_down": 0,
+    "limited_up": 0,
+    "max_down": 100,
+    "max_num": 4,
+    "max_up": 0
+   },
+   "bt": {
+    "limited_down": 0,
+    "limited_up": 0,
+    "max_down": 0,
+    "max_num": 6,
+    "max_up": 0
+   },
+   "torrent": {
+    "dht": true,
+    "encrypt": false,
+    "engine": "",
+    "likely_dead_days": 3,
+    "lsd": true,
+    "lt_port_from": 6881,
+    "lt_port_to": 6889,
+    "max_conn": 300,
+    "max_seeding": 0,
+    "no_sharing_hours": 6,
+    "peer_agent": "",
+    "peer_id": "DC",
+    "peer_mode": 1,
+    "peer_version": "1.0",
+    "pex": true,
+    "port_check_allowed": false,
+    "public_trackers": false,
+    "seed_ratio": 0,
+    "seed_time": 0,
+    "stall_minutes": 30,
+    "torrent_max_conn": 0,
+    "torrent_max_up": 0,
+    "upnp": false
+   },
+   "temp_dir": "Media",
+   "move_dir": "Download"
+  }
+ },
+ "imported accounts": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "id": "<string>",
+    "owner": "alice",
+    "kind": "site",
+    "host": "files.lan",
+    "username": "alice",
+    "enabled": true,
+    "info": {
+     "imported": true
+    },
+    "created_at": "<unix time>",
+    "has_secret": false
+   }
+  ]
+ },
+ "how the half was finished": [
+  {
+   "range": "bytes=0-"
+  },
+  {
+   "range": "bytes=2097152-2999999",
+   "if_range": "\"3000000\""
+  }
+ ],
+ "where the half was": {
+  "left": [],
+  "delivered": 3000000,
+  "same": true
+ },
+ "official data untouched": [
+  "ds.db"
+ ],
+ "update before a check": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "current",
+   "arch",
+   "schema",
+   "auto_check",
+   "prerelease",
+   "skip",
+   "checked_at",
+   "latest",
+   "available",
+   "releases",
+   "job",
+   "last"
+  ]
+ },
+ "check for updates": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": true,
+   "prerelease": false,
+   "skip": "",
+   "checked_at": "<unix time>",
+   "latest": {
+    "version": "99.1.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.1.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.1.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.1.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "99.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.0.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 0,
+     "installable": false,
+     "needs_restore": false
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 1.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": true
+    }
+   ],
+   "job": {
+    "phase": ""
+   },
+   "last": null
+  }
+ },
+ "update settings": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "auto_check": false,
+   "prerelease": true,
+   "skip": "99.1.0",
+   "latest": "99.2.0-beta1",
+   "available": true
+  }
+ },
+ "install a missing version": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install no package": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_no_package",
+    "message": "This version has no package for this NAS"
+   }
+  }
+ },
+ "install nonsense": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install this version": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install with a bad signature": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "current",
+   "arch",
+   "schema",
+   "auto_check",
+   "prerelease",
+   "skip",
+   "checked_at",
+   "latest",
+   "available",
+   "releases",
+   "job",
+   "last"
+  ]
+ },
+ "the job": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": "failed",
+   "target": "99.1.0",
+   "total": 12345678,
+   "error": "signature",
+   "detail": "SHA256SUMS.sig is damaged",
+   "at": "<unix time>"
+  }
+ },
+ "statistics": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "asked": false,
+   "enabled": true
+  }
+ },
+ "statistics off": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "asked": true,
+   "enabled": false
+  }
+ },
+ "statistics nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "enabled required"
+   }
+  }
+ },
+ "counters": {
+  "status": 204,
+  "headers": {
+   "cache-control": "no-store",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "counters garbage": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "code": "bad_request"
+  }
+ },
+ "diagnostics": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"DownloadCenter-logs-<version>-<date>.zip\"",
+   "content-type": "application/zip",
+   "x-content-type-options": "nosniff"
+  }
+ }
+}

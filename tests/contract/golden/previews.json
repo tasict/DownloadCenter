@@ -1,0 +1,1681 @@
+{
+ "partly: info": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "電影 \"one\" 100%;.mp4",
+     "size": 3145738,
+     "contiguous": 1048576,
+     "downloaded": "<integer>",
+     "type": "video",
+     "playable": true
+    }
+   ],
+   "sequential": false,
+   "sequential_supported": false
+  }
+ },
+ "partly: whole": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 1048576,
+   "sha1": "8d6258c5e0336c1c8588a539d56d5ae775993693"
+  }
+ },
+ "partly: is the beginning": true,
+ "partly: HEAD": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  }
+ },
+ "partly: first bytes": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "10",
+   "content-range": "bytes 0-9/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "about": "0123456789"
+ },
+ "partly: over its end": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "10",
+   "content-range": "bytes 1048566-1048575/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 10,
+   "sha1": "3c75bd97c347c2962992a84938cb0dbf1ac03f86"
+  }
+ },
+ "partly: open end": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "20",
+   "content-range": "bytes 1048556-1048575/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 20,
+   "sha1": "078a845fcdf9f20e5a669655a372a3f14d5c9ba2"
+  }
+ },
+ "partly: suffix": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "5",
+   "content-range": "bytes 1048571-1048575/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 5,
+   "sha1": "2972528833c7fda84020374b586c23a659c73ef7"
+  }
+ },
+ "partly: what is not there": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "33",
+   "content-range": "bytes */1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "text": "invalid range: failed to overlap\n"
+ },
+ "partly: download": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "application/octet-stream",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 1048576,
+   "sha1": "8d6258c5e0336c1c8588a539d56d5ae775993693"
+  }
+ },
+ "partly: another file": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-length": "58",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "File not found"
+   }
+  }
+ },
+ "partly: file x": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-length": "1",
+   "content-range": "bytes 0-0/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 1,
+   "sha1": "b6589fc6ab0dc82cf12099d1c2d40ab994e8410c"
+  }
+ },
+ "partly: archive": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "This type of archive cannot be previewed while downloading"
+   }
+  }
+ },
+ "partly: by alice": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "partly: by a token": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"__ _one_ 100%;.mp4\"; filename*=UTF-8''%E9%9B%BB%E5%BD%B1%20%22one%22%20100%25%3B.mp4",
+   "content-range": "bytes 0-1/1048576",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "1048576",
+   "x-dc-size": "3145738"
+  },
+  "bytes": {
+   "length": 2,
+   "sha1": "ddfe163345d338193ac2bdc183f8e9dcff904b43"
+  }
+ },
+ "text": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line one\nline two\nline three\n"
+ },
+ "text: two ranges": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "multipart/byteranges; boundary=<boundary>",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "about": "--<boundary>\r\nContent-Range: bytes 0-3/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nline\r\n--<boundary>\r\nContent-Range: bytes 9-12/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nline\r\n--<boundary>--\r\n"
+ },
+ "text: three with one outside": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "multipart/byteranges; boundary=<boundary>",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "about": "--<boundary>\r\nContent-Range: bytes 0-0/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nl\r\n--<boundary>\r\nContent-Range: bytes 27-28/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\ne\n\r\n--<boundary>--\r\n"
+ },
+ "text: overlapping": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "multipart/byteranges; boundary=<boundary>",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "about": "--<boundary>\r\nContent-Range: bytes 0-10/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nline one\nli\r\n--<boundary>\r\nContent-Range: bytes 5-15/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\none\nline tw\r\n--<boundary>--\r\n"
+ },
+ "text: more than the file": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line one\nline two\nline three\n"
+ },
+ "text: none inside": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-range": "bytes */29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "invalid range: failed to overlap\n"
+ },
+ "text: spaces": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "multipart/byteranges; boundary=<boundary>",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "about": "--<boundary>\r\nContent-Range: bytes 0-3/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nline\r\n--<boundary>\r\nContent-Range: bytes 9-12/29\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nline\r\n--<boundary>--\r\n"
+ },
+ "text: empty range": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line one\nline two\nline three\n"
+ },
+ "text: other unit": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "14",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "invalid range\n"
+ },
+ "text: If-Range tag": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line one\nline two\nline three\n"
+ },
+ "text: If-Range date": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line one\nline two\nline three\n"
+ },
+ "text: If-None-Match *": {
+  "status": 304,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  }
+ },
+ "text: If-None-Match": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "4",
+   "content-range": "bytes 0-3/29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line"
+ },
+ "text: If-Match": {
+  "status": 412,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "0",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  }
+ },
+ "text: If-Match *": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "4",
+   "content-range": "bytes 0-3/29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line"
+ },
+ "text: If-Modified-Since": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "4",
+   "content-range": "bytes 0-3/29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line"
+ },
+ "text: If-Unmodified-Since": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "4",
+   "content-range": "bytes 0-3/29",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "29",
+   "x-dc-size": "29"
+  },
+  "text": "line"
+ },
+ "kinds: info": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    [
+     "Kinds/a.mp4",
+     "video",
+     true
+    ],
+    [
+     "Kinds/a.M4V",
+     "video",
+     true
+    ],
+    [
+     "Kinds/a.webm",
+     "video",
+     true
+    ],
+    [
+     "Kinds/a.ogv",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.mov",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.mp3",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.m4a",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.aac",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.ogg",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.oga",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.opus",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.flac",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.wav",
+     "audio",
+     true
+    ],
+    [
+     "Kinds/a.png",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.jpg",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.JPEG",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.gif",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.webp",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.avif",
+     "image",
+     true
+    ],
+    [
+     "Kinds/a.txt",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.nfo",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.md",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.srt",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.vtt",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.log",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.sfv",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.json",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.csv",
+     "text",
+     true
+    ],
+    [
+     "Kinds/a.html",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.htm",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.svg",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.xml",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.js",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.pdf",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.zip",
+     "archive",
+     true
+    ],
+    [
+     "Kinds/a.cbz",
+     "archive",
+     true
+    ],
+    [
+     "Kinds/a.tar",
+     "archive",
+     true
+    ],
+    [
+     "Kinds/a.rar",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.7z",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.gz",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.xz",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.bz2",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.iso",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.img",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.dmg",
+     "archive",
+     false
+    ],
+    [
+     "Kinds/a.mkv",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.avi",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.wmv",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.flv",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.ts",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.m2ts",
+     "video",
+     false
+    ],
+    [
+     "Kinds/a.exe",
+     "other",
+     false
+    ],
+    [
+     "Kinds/a.torrent",
+     "other",
+     false
+    ],
+    [
+     "Kinds/none",
+     "other",
+     false
+    ],
+    [
+     "Kinds/b.mp4.dsdownload",
+     "video",
+     true
+    ],
+    [
+     "Kinds/.hidden",
+     "other",
+     false
+    ],
+    [
+     "Kinds/ends.",
+     "other",
+     false
+    ]
+   ],
+   "sequential": false,
+   "sequential_supported": true
+  }
+ },
+ "kinds: sent as": {
+  "a.mp4": [
+   200,
+   "video/mp4",
+   "inline; filename=\"a.mp4\"; filename*=UTF-8''a.mp4"
+  ],
+  "a.M4V": [
+   200,
+   "video/mp4",
+   "inline; filename=\"a.M4V\"; filename*=UTF-8''a.M4V"
+  ],
+  "a.webm": [
+   200,
+   "video/webm",
+   "inline; filename=\"a.webm\"; filename*=UTF-8''a.webm"
+  ],
+  "a.ogv": [
+   200,
+   "video/ogg",
+   "inline; filename=\"a.ogv\"; filename*=UTF-8''a.ogv"
+  ],
+  "a.mov": [
+   200,
+   "video/quicktime",
+   "inline; filename=\"a.mov\"; filename*=UTF-8''a.mov"
+  ],
+  "a.mp3": [
+   200,
+   "audio/mpeg",
+   "inline; filename=\"a.mp3\"; filename*=UTF-8''a.mp3"
+  ],
+  "a.m4a": [
+   200,
+   "audio/mp4",
+   "inline; filename=\"a.m4a\"; filename*=UTF-8''a.m4a"
+  ],
+  "a.aac": [
+   200,
+   "audio/aac",
+   "inline; filename=\"a.aac\"; filename*=UTF-8''a.aac"
+  ],
+  "a.ogg": [
+   200,
+   "audio/ogg",
+   "inline; filename=\"a.ogg\"; filename*=UTF-8''a.ogg"
+  ],
+  "a.oga": [
+   200,
+   "audio/ogg",
+   "inline; filename=\"a.oga\"; filename*=UTF-8''a.oga"
+  ],
+  "a.opus": [
+   200,
+   "audio/ogg",
+   "inline; filename=\"a.opus\"; filename*=UTF-8''a.opus"
+  ],
+  "a.flac": [
+   200,
+   "audio/flac",
+   "inline; filename=\"a.flac\"; filename*=UTF-8''a.flac"
+  ],
+  "a.wav": [
+   200,
+   "audio/wav",
+   "inline; filename=\"a.wav\"; filename*=UTF-8''a.wav"
+  ],
+  "a.png": [
+   200,
+   "image/png",
+   "inline; filename=\"a.png\"; filename*=UTF-8''a.png"
+  ],
+  "a.jpg": [
+   200,
+   "image/jpeg",
+   "inline; filename=\"a.jpg\"; filename*=UTF-8''a.jpg"
+  ],
+  "a.JPEG": [
+   200,
+   "image/jpeg",
+   "inline; filename=\"a.JPEG\"; filename*=UTF-8''a.JPEG"
+  ],
+  "a.gif": [
+   200,
+   "image/gif",
+   "inline; filename=\"a.gif\"; filename*=UTF-8''a.gif"
+  ],
+  "a.webp": [
+   200,
+   "image/webp",
+   "inline; filename=\"a.webp\"; filename*=UTF-8''a.webp"
+  ],
+  "a.avif": [
+   200,
+   "image/avif",
+   "inline; filename=\"a.avif\"; filename*=UTF-8''a.avif"
+  ],
+  "a.txt": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.txt\"; filename*=UTF-8''a.txt"
+  ],
+  "a.nfo": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.nfo\"; filename*=UTF-8''a.nfo"
+  ],
+  "a.md": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.md\"; filename*=UTF-8''a.md"
+  ],
+  "a.srt": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.srt\"; filename*=UTF-8''a.srt"
+  ],
+  "a.vtt": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.vtt\"; filename*=UTF-8''a.vtt"
+  ],
+  "a.log": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.log\"; filename*=UTF-8''a.log"
+  ],
+  "a.sfv": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.sfv\"; filename*=UTF-8''a.sfv"
+  ],
+  "a.json": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.json\"; filename*=UTF-8''a.json"
+  ],
+  "a.csv": [
+   200,
+   "text/plain; charset=utf-8",
+   "inline; filename=\"a.csv\"; filename*=UTF-8''a.csv"
+  ],
+  "a.html": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.html\"; filename*=UTF-8''a.html"
+  ],
+  "a.htm": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.htm\"; filename*=UTF-8''a.htm"
+  ],
+  "a.svg": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.svg\"; filename*=UTF-8''a.svg"
+  ],
+  "a.xml": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.xml\"; filename*=UTF-8''a.xml"
+  ],
+  "a.js": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.js\"; filename*=UTF-8''a.js"
+  ],
+  "a.pdf": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.pdf\"; filename*=UTF-8''a.pdf"
+  ],
+  "a.zip": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.zip\"; filename*=UTF-8''a.zip"
+  ],
+  "a.cbz": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.cbz\"; filename*=UTF-8''a.cbz"
+  ],
+  "a.tar": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.tar\"; filename*=UTF-8''a.tar"
+  ],
+  "a.rar": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.rar\"; filename*=UTF-8''a.rar"
+  ],
+  "a.7z": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.7z\"; filename*=UTF-8''a.7z"
+  ],
+  "a.gz": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.gz\"; filename*=UTF-8''a.gz"
+  ],
+  "a.xz": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.xz\"; filename*=UTF-8''a.xz"
+  ],
+  "a.bz2": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.bz2\"; filename*=UTF-8''a.bz2"
+  ],
+  "a.iso": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.iso\"; filename*=UTF-8''a.iso"
+  ],
+  "a.img": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.img\"; filename*=UTF-8''a.img"
+  ],
+  "a.dmg": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.dmg\"; filename*=UTF-8''a.dmg"
+  ],
+  "a.mkv": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.mkv\"; filename*=UTF-8''a.mkv"
+  ],
+  "a.avi": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.avi\"; filename*=UTF-8''a.avi"
+  ],
+  "a.wmv": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.wmv\"; filename*=UTF-8''a.wmv"
+  ],
+  "a.flv": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.flv\"; filename*=UTF-8''a.flv"
+  ],
+  "a.ts": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.ts\"; filename*=UTF-8''a.ts"
+  ],
+  "a.m2ts": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.m2ts\"; filename*=UTF-8''a.m2ts"
+  ],
+  "a.exe": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.exe\"; filename*=UTF-8''a.exe"
+  ],
+  "a.torrent": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"a.torrent\"; filename*=UTF-8''a.torrent"
+  ],
+  "none": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"none\"; filename*=UTF-8''none"
+  ],
+  "b.mp4.dsdownload": [
+   200,
+   "video/mp4",
+   "inline; filename=\"b.mp4\"; filename*=UTF-8''b.mp4"
+  ],
+  ".hidden": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\".hidden\"; filename*=UTF-8''.hidden"
+  ],
+  "ends.": [
+   200,
+   "application/octet-stream",
+   "attachment; filename=\"ends.\"; filename*=UTF-8''ends."
+  ]
+ },
+ "kinds: as archives": {
+  "a.mp4": [
+   400,
+   "unsupported"
+  ],
+  "a.M4V": [
+   400,
+   "unsupported"
+  ],
+  "a.webm": [
+   400,
+   "unsupported"
+  ],
+  "a.ogv": [
+   400,
+   "unsupported"
+  ],
+  "a.mov": [
+   400,
+   "unsupported"
+  ],
+  "a.mp3": [
+   400,
+   "unsupported"
+  ],
+  "a.m4a": [
+   400,
+   "unsupported"
+  ],
+  "a.aac": [
+   400,
+   "unsupported"
+  ],
+  "a.ogg": [
+   400,
+   "unsupported"
+  ],
+  "a.oga": [
+   400,
+   "unsupported"
+  ],
+  "a.opus": [
+   400,
+   "unsupported"
+  ],
+  "a.flac": [
+   400,
+   "unsupported"
+  ],
+  "a.wav": [
+   400,
+   "unsupported"
+  ],
+  "a.png": [
+   400,
+   "unsupported"
+  ],
+  "a.jpg": [
+   400,
+   "unsupported"
+  ],
+  "a.JPEG": [
+   400,
+   "unsupported"
+  ],
+  "a.gif": [
+   400,
+   "unsupported"
+  ],
+  "a.webp": [
+   400,
+   "unsupported"
+  ],
+  "a.avif": [
+   400,
+   "unsupported"
+  ],
+  "a.txt": [
+   400,
+   "unsupported"
+  ],
+  "a.nfo": [
+   400,
+   "unsupported"
+  ],
+  "a.md": [
+   400,
+   "unsupported"
+  ],
+  "a.srt": [
+   400,
+   "unsupported"
+  ],
+  "a.vtt": [
+   400,
+   "unsupported"
+  ],
+  "a.log": [
+   400,
+   "unsupported"
+  ],
+  "a.sfv": [
+   400,
+   "unsupported"
+  ],
+  "a.json": [
+   400,
+   "unsupported"
+  ],
+  "a.csv": [
+   400,
+   "unsupported"
+  ],
+  "a.html": [
+   400,
+   "unsupported"
+  ],
+  "a.htm": [
+   400,
+   "unsupported"
+  ],
+  "a.svg": [
+   400,
+   "unsupported"
+  ],
+  "a.xml": [
+   400,
+   "unsupported"
+  ],
+  "a.js": [
+   400,
+   "unsupported"
+  ],
+  "a.pdf": [
+   400,
+   "unsupported"
+  ],
+  "a.zip": {
+   "complete": true,
+   "entries": [],
+   "readable": 40,
+   "type": "application/zip"
+  },
+  "a.cbz": {
+   "complete": true,
+   "entries": [],
+   "readable": 40,
+   "type": ""
+  },
+  "a.tar": {
+   "complete": true,
+   "entries": [],
+   "readable": 40,
+   "type": ""
+  },
+  "a.rar": [
+   400,
+   "unsupported"
+  ],
+  "a.7z": [
+   400,
+   "unsupported"
+  ],
+  "a.gz": [
+   400,
+   "unsupported"
+  ],
+  "a.xz": [
+   400,
+   "unsupported"
+  ],
+  "a.bz2": [
+   400,
+   "unsupported"
+  ],
+  "a.iso": [
+   400,
+   "unsupported"
+  ],
+  "a.img": [
+   400,
+   "unsupported"
+  ],
+  "a.dmg": [
+   400,
+   "unsupported"
+  ],
+  "a.mkv": [
+   400,
+   "unsupported"
+  ],
+  "a.avi": [
+   400,
+   "unsupported"
+  ],
+  "a.wmv": [
+   400,
+   "unsupported"
+  ],
+  "a.flv": [
+   400,
+   "unsupported"
+  ],
+  "a.ts": [
+   400,
+   "unsupported"
+  ],
+  "a.m2ts": [
+   400,
+   "unsupported"
+  ],
+  "a.exe": [
+   400,
+   "unsupported"
+  ],
+  "a.torrent": [
+   400,
+   "unsupported"
+  ],
+  "none": [
+   400,
+   "unsupported"
+  ],
+  "b.mp4.dsdownload": [
+   400,
+   "unsupported"
+  ],
+  ".hidden": [
+   400,
+   "unsupported"
+  ],
+  "ends.": [
+   400,
+   "unsupported"
+  ]
+ },
+ "zip": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [
+    {
+     "name": "readme.txt",
+     "size": 5,
+     "dir": false
+    },
+    {
+     "name": "folder/",
+     "size": 0,
+     "dir": true
+    },
+    {
+     "name": "folder/big.bin",
+     "size": 1572864,
+     "dir": false
+    },
+    {
+     "name": "last.txt",
+     "size": 3,
+     "dir": false
+    }
+   ],
+   "readable": 1573276,
+   "type": "application/zip"
+  }
+ },
+ "zip: partly there": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": false,
+   "entries": [
+    {
+     "name": "readme.txt",
+     "size": 5,
+     "dir": false
+    },
+    {
+     "name": "folder/",
+     "size": 0,
+     "dir": true
+    },
+    {
+     "name": "folder/big.bin",
+     "size": 1572864,
+     "dir": false
+    }
+   ],
+   "readable": 1048576,
+   "type": "application/zip"
+  }
+ },
+ "tar: partly there": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": false,
+   "entries": [
+    {
+     "name": "first.txt",
+     "size": 3,
+     "dir": false
+    },
+    {
+     "name": "big.bin",
+     "size": 1572864,
+     "dir": false
+    }
+   ],
+   "readable": 1048576,
+   "type": ""
+  }
+ },
+ "tar": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [
+    {
+     "name": "a.txt",
+     "size": 3,
+     "dir": false
+    },
+    {
+     "name": "dir/",
+     "size": 0,
+     "dir": true
+    },
+    {
+     "name": "long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/file.txt",
+     "size": 3,
+     "dir": false
+    },
+    {
+     "name": "pax long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/long folder name/file.txt",
+     "size": 5,
+     "dir": false
+    },
+    {
+     "name": "link",
+     "size": 0,
+     "dir": false
+    },
+    {
+     "name": "中文.txt",
+     "size": 4,
+     "dir": false
+    }
+   ],
+   "readable": 8192,
+   "type": ""
+  }
+ },
+ "zip: names": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [
+    {
+     "name": "�@.txt",
+     "size": 1,
+     "dir": false
+    },
+    {
+     "name": "a<b>&\"\n.txt",
+     "size": 1,
+     "dir": false
+    },
+    {
+     "name": "../../up",
+     "size": 1,
+     "dir": false
+    },
+    {
+     "name": "中文.txt",
+     "size": 1,
+     "dir": false
+    },
+    {
+     "name": "",
+     "size": 1,
+     "dir": false
+    }
+   ],
+   "readable": 477,
+   "type": "application/zip"
+  },
+  "raw": "{\"complete\":true,\"entries\":[{\"name\":\"�@.txt\",\"size\":1,\"dir\":false},{\"name\":\"a\\u003cb\\u003e\\u0026\\\"\\n.txt\",\"size\":1,\"dir\":false},{\"name\":\"../../up\",\"size\":1,\"dir\":false},{\"name\":\"中文.txt\",\"size\":1,\"dir\":false},{\"name\":\"\",\"size\":1,\"dir\":false}],\"readable\":477,\"type\":\"application/zip\"}\n"
+ },
+ "zip: sizes after the data": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [
+    {
+     "name": "1.png",
+     "size": 0,
+     "dir": false
+    }
+   ],
+   "readable": 232,
+   "type": ""
+  }
+ },
+ "zip: not one": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [],
+   "readable": 39,
+   "type": "application/zip"
+  }
+ },
+ "zip: empty file": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": [],
+   "readable": 0,
+   "type": "application/zip"
+  }
+ },
+ "zip: 5001 entries": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "complete": true,
+   "entries": {
+    "count": 5000,
+    "last": {
+     "name": "4999",
+     "size": 0,
+     "dir": false
+    }
+   },
+   "readable": 417886,
+   "type": "application/zip"
+  }
+ },
+ "empty file: preview": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_ready",
+    "message": "The beginning of this file has not been downloaded yet"
+   }
+  }
+ },
+ "not ready": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_ready",
+    "message": "The beginning of this file has not been downloaded yet"
+   }
+  }
+ },
+ "not ready: archive": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "This type of archive cannot be previewed while downloading"
+   }
+  }
+ },
+ "gone": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "The file does not exist yet"
+   }
+  }
+ },
+ "a link in its place": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "forbidden",
+    "message": "Only files in this task's folder can be previewed"
+   }
+  }
+ },
+ "a folder in its place": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "forbidden",
+    "message": "Only files in this task's folder can be previewed"
+   }
+  }
+ },
+ "a shorter file in its place": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-length": "5",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "5",
+   "x-dc-size": "29"
+  },
+  "text": "short"
+ },
+ "bob's file in its place": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"notes.txt\"; filename*=UTF-8''notes.txt",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "17",
+   "x-dc-size": "29"
+  },
+  "about": "the secret of bob"
+ },
+ "bob's file with two names in its place": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "forbidden",
+    "message": "Only files in this task's folder can be previewed"
+   }
+  }
+ }
+}

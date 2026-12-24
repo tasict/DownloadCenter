@@ -1,0 +1,792 @@
+{
+ "healthz": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "json": {
+   "engines": {
+    "builtin": "up"
+   },
+   "ok": true,
+   "time": "<integer>",
+   "version": "<version>"
+  }
+ },
+ "healthz HEAD": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  }
+ },
+ "no slash": {
+  "status": 301,
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "location": "/DownloadCenter/"
+  },
+  "text": "<a href=\"/DownloadCenter/\">Moved Permanently</a>.\n\n"
+ },
+ "page /DownloadCenter/": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "page /DownloadCenter/index.html": {
+  "status": 301,
+  "headers": {
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "location": "./",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "page /DownloadCenter/tasks/x": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "page /DownloadCenter/api/v1/nothing": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "page /DownloadCenter/api/v1/tasks/": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "script": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "script"
+ },
+ "GET /DownloadCenter/nothing.js": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/api/v1/nothing.x": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/../data/dc.db": {
+  "status": 307,
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "location": "/data/dc.db"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/%2e%2e/data/dc.db": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/js/": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "GET /DownloadCenter/js": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": true
+  }
+ },
+ "GET /DownloadCenter/downloadstation": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/downloadstation/V4/Misc/Login": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /other": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter//healthz": {
+  "status": 307,
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "location": "/DownloadCenter/healthz"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenter/js/../healthz": {
+  "status": 307,
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "location": "/DownloadCenter/healthz"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "GET /DownloadCenterX": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "app": false
+  }
+ },
+ "/DownloadCenter/ compressed": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "the whole of it"
+ },
+ "/DownloadCenter/js/dom.js compressed": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "the whole of it"
+ },
+ "/tasks compressed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "/DownloadCenter/ with a tag": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "the whole of it"
+ },
+ "/DownloadCenter/js/dom.js with a tag": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "the whole of it"
+ },
+ "/tasks with a tag": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "/DownloadCenter/ any tag": {
+  "status": 304,
+  "headers": {
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "/DownloadCenter/js/dom.js any tag": {
+  "status": 304,
+  "headers": {
+   "cache-control": "no-cache",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "/tasks any tag": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "/DownloadCenter/ changed since 2099": {
+  "status": 304,
+  "headers": {
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "/DownloadCenter/js/dom.js changed since 2099": {
+  "status": 304,
+  "headers": {
+   "cache-control": "no-cache",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "/tasks changed since 2099": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "query with \"": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "query with <": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "query with >": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "query with the byte ff": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [],
+   "up_rate": 0
+  }
+ },
+ "POST downloadstation": {
+  "status": 404,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "404 page not found\n"
+ },
+ "POST page": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "methods": {
+  "/accounts": "405 GET, HEAD, POST",
+  "/accounts/{id}": "405 DELETE, GET, HEAD, PATCH",
+  "/accounts/{id}/verify": "405 GET, HEAD, POST",
+  "/adapters": "405 GET, HEAD, POST",
+  "/adapters/{id}": "405 DELETE, GET, HEAD",
+  "/analytics": "405 GET, HEAD, PUT",
+  "/analytics/ui": "405 GET, HEAD, POST",
+  "/channels": "405 GET, HEAD, POST",
+  "/channels/{id}": "405 DELETE, GET, HEAD, PATCH",
+  "/channels/{id}/deliveries": "405 GET, HEAD",
+  "/channels/{id}/links": "405 GET, HEAD",
+  "/channels/{id}/links/{chat_user}": "405 DELETE, GET, HEAD",
+  "/channels/{id}/pair": "405 GET, HEAD, POST",
+  "/channels/{id}/test": "405 GET, HEAD, POST",
+  "/chat-links": "405 GET, HEAD",
+  "/commands": "405 GET, HEAD, POST",
+  "/diagnostics/code/{code}": "405 GET, HEAD",
+  "/diagnostics/logs": "405 GET, HEAD",
+  "/events": "405 GET, HEAD",
+  "/events/stream": "405 GET, HEAD",
+  "/events/ticket": "405 GET, HEAD, POST",
+  "/folders": "405 GET, HEAD, POST",
+  "/history": "405 GET, HEAD",
+  "/import": "405 GET, HEAD, POST",
+  "/import/stop-official": "405 GET, HEAD, POST",
+  "/line/{id}": "405 GET, HEAD, POST",
+  "/logout": "405 GET, HEAD, POST",
+  "/me": "405 GET, HEAD",
+  "/me/portrait": "405 GET, HEAD",
+  "/me/prefs": "405 GET, HEAD, PUT",
+  "/proxies": "405 GET, HEAD",
+  "/schedule": "405 GET, HEAD, PUT",
+  "/search": "405 GET, HEAD, POST",
+  "/search/plugins": "405 DELETE, GET, HEAD, POST",
+  "/search/plugins/inspect": "405 DELETE, GET, HEAD, POST, PUT",
+  "/search/plugins/test": "405 DELETE, GET, HEAD, POST, PUT",
+  "/search/plugins/{id}": "405 DELETE, GET, HEAD, PUT",
+  "/search/plugins/{id}/test": "405 GET, HEAD, POST",
+  "/search/plugins/{id}/verify": "405 GET, HEAD, POST",
+  "/search/sources": "405 DELETE, GET, HEAD",
+  "/search/{id}": "405 DELETE, GET, HEAD",
+  "/search/{id}/torrent/{ref}": "405 GET, HEAD",
+  "/settings": "405 GET, HEAD, PUT",
+  "/settings/port-test": "405 GET, HEAD, POST",
+  "/settings/proxy-test": "405 GET, HEAD, POST",
+  "/stats": "405 GET, HEAD",
+  "/tasks": "405 GET, HEAD, POST",
+  "/tasks/bulk": "405 DELETE, GET, HEAD, PATCH, POST",
+  "/tasks/check": "405 DELETE, GET, HEAD, PATCH, POST",
+  "/tasks/extract": "405 DELETE, GET, HEAD, PATCH, POST",
+  "/tasks/probe": "405 DELETE, GET, HEAD, PATCH, POST",
+  "/tasks/torrent": "405 DELETE, GET, HEAD, PATCH, POST",
+  "/tasks/{id}": "405 DELETE, GET, HEAD, PATCH",
+  "/tasks/{id}/archive": "405 GET, HEAD",
+  "/tasks/{id}/files": "405 GET, HEAD",
+  "/tasks/{id}/find-peers": "405 GET, HEAD, POST",
+  "/tasks/{id}/folder": "405 GET, HEAD",
+  "/tasks/{id}/log": "405 GET, HEAD",
+  "/tasks/{id}/pause": "405 GET, HEAD, POST",
+  "/tasks/{id}/peers": "405 GET, HEAD",
+  "/tasks/{id}/preview": "405 GET, HEAD",
+  "/tasks/{id}/preview-info": "405 GET, HEAD",
+  "/tasks/{id}/resume": "405 GET, HEAD, POST",
+  "/tasks/{id}/retry": "405 GET, HEAD, POST",
+  "/tasks/{id}/torrent": "405 GET, HEAD",
+  "/tasks/{id}/trackers": "405 GET, HEAD, POST",
+  "/tasks/{id}/undo": "405 GET, HEAD, POST",
+  "/tokens": "405 GET, HEAD, POST",
+  "/tokens/audit": "405 DELETE, GET, HEAD, PATCH",
+  "/tokens/{id}": "405 DELETE, GET, HEAD, PATCH",
+  "/tokens/{id}/regenerate": "405 GET, HEAD, POST",
+  "/trackers/public": "405 GET, HEAD",
+  "/trackers/public/refresh": "405 GET, HEAD, POST",
+  "/update": "405 GET, HEAD",
+  "/update/check": "405 GET, HEAD, POST",
+  "/update/install": "405 GET, HEAD, POST",
+  "/update/job": "405 GET, HEAD",
+  "/update/settings": "405 GET, HEAD, PUT",
+  "/users": "405 GET, HEAD",
+  "/webhooks": "405 GET, HEAD, POST",
+  "/webhooks/{id}": "405 DELETE, GET, HEAD, PATCH",
+  "/webhooks/{id}/deliveries": "405 GET, HEAD",
+  "/webhooks/{id}/test": "405 GET, HEAD, POST",
+  "/widget/queue": "405 GET, HEAD"
+ },
+ "DELETE /tasks": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD, POST",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "PUT /tasks/0000": {
+  "status": 405,
+  "headers": {
+   "allow": "DELETE, GET, HEAD, PATCH",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "POST /nothing": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "OPTIONS /tasks": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD, POST",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "PATCH /me": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "HEAD /me": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "HEAD /tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "GET /tasks/bulk": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "GET /events/ticket": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+   "content-type": "text/html; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta name=\"theme-color\" content=\"#F2F2F7\" media=\"(prefers-color-scheme: light)\">\n<meta name=\"theme-color\" content=\"#000000\" media=\"(prefers-color-scheme: dark)\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Download Center\">\n<meta name=\"referrer\" content=\"same-origin\">\n<title>Download Center</title>\n<link rel=\"manifest\" href=\"manifest.webmanifest\">\n<link rel=\"icon\" type=\"image/png\" href=\"img/favicon-32.png\">\n<link rel=\"apple-touch-icon\" href=\"img/apple-touch-icon.png\">\n<link rel=\"stylesheet\" href=\"css/app.css\">\n<script src=\"js/theme.js\"></script>\n<script src=\"js/i18n.js\"></script>\n</head>\n<body>\n<div class=\"app\" id=\"app\"><div class=\"boot\" role=\"status\">Starting…</div></div>\n<script src=\"js/dom.js\"></script>\n<script src=\"js/api.js\"></script>\n<script src=\"js/qr.js\"></script>\n<script src=\"js/login.js\"></script>\n<script src=\"js/add.js\"></script>\n<script src=\"js/subs.js\"></script>\n<script src=\"js/detail.js\"></script>\n<script src=\"js/settings.js\"></script>\n<script src=\"js/settings-more.js\"></script>\n<script src=\"js/update.js\"></script>\n<script src=\"js/webmcp.js\"></script>\n<script src=\"js/reorder.js\"></script>\n<script src=\"js/search.js\"></script>\n<script src=\"js/app.js\"></script>\n</body>\n</html>\n"
+ },
+ "POST /widget/queue": {
+  "status": 405,
+  "headers": {
+   "allow": "GET, HEAD",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "text": "Method Not Allowed\n"
+ },
+ "HEAD": {
+  "GET /analytics": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /events": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /me": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /proxies": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /me/portrait": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /stats": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /folders": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /users": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /accounts": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /tokens": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /tokens/audit": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/preview-info": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/preview": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/archive": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /settings": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /schedule": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/files": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/peers": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/folder": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/log": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /tasks/{id}/torrent": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /history": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /trackers/public": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /widget/queue": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /diagnostics/logs": "200, 0 bytes, application/zip",
+  "GET /diagnostics/code/{code}": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /import": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /adapters": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /channels": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /webhooks": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /channels/{id}/deliveries": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /webhooks/{id}/deliveries": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /channels/{id}/links": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /chat-links": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /search/sources": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /search/{id}": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /search/{id}/torrent/{ref}": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /search/plugins": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /search/plugins/{id}": "404, 0 bytes, application/json; charset=utf-8",
+  "GET /update": "200, 0 bytes, application/json; charset=utf-8",
+  "GET /update/job": "200, 0 bytes, application/json; charset=utf-8"
+ },
+ "HEAD without signing in": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "GET without signing in": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_signed_in",
+    "message": "Sign in first."
+   }
+  }
+ }
+}

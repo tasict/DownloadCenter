@@ -1,0 +1,1449 @@
+{
+ "list ": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=name": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "a.bin",
+    "b.bin",
+    "c.bin",
+    "carol.bin",
+    "d.bin",
+    "e.bin",
+    "F.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=name&order=desc": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "F.bin",
+    "e.bin",
+    "d.bin",
+    "carol.bin",
+    "c.bin",
+    "b.bin",
+    "a.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=NAME": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=created&order=desc": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "carol.bin",
+    "F.bin",
+    "c.bin",
+    "a.bin",
+    "d.bin",
+    "b.bin",
+    "e.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=size": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=nonsense": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list state=paused": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list state=waiting": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list state=nonsense": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list state=done": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list kind=url": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list kind=http": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list kind=torrent": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list q=B": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list q=files.lan": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list q=nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list owner=carol": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 1,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 1,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list owner=nobody": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [],
+   "next": "",
+   "counts": {
+    "all": 0,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 0,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin"
+   ],
+   "next": "<task b>",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=0": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=-1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=x": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=5000": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list limit=2&sort=name&order=desc": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "F.bin",
+    "e.bin"
+   ],
+   "next": "<task e>",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list after=nonsense&limit=2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin"
+   ],
+   "next": "<task b>",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list state=paused&state=done": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=status": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=progress": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=eta": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "list sort=elapsed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "e.bin",
+    "b.bin",
+    "d.bin",
+    "a.bin",
+    "c.bin",
+    "F.bin",
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "second page": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "d.bin",
+    "a.bin"
+   ],
+   "next": "<task a>",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "last page": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "carol.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "bulk top": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after top": [
+  "a.bin paused",
+  "c.bin paused",
+  "e.bin paused",
+  "b.bin paused",
+  "d.bin paused",
+  "F.bin paused",
+  "carol.bin paused"
+ ],
+ "bulk bottom": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after bottom": [
+  "a.bin paused",
+  "b.bin paused",
+  "d.bin paused",
+  "F.bin paused",
+  "carol.bin paused",
+  "e.bin paused",
+  "c.bin paused"
+ ],
+ "bulk up": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after up": [
+  "a.bin paused",
+  "d.bin paused",
+  "F.bin paused",
+  "b.bin paused",
+  "carol.bin paused",
+  "e.bin paused",
+  "c.bin paused"
+ ],
+ "bulk down": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after down": [
+  "d.bin paused",
+  "a.bin paused",
+  "F.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "e.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move before": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true,
+   "started": [],
+   "stopped": []
+  }
+ },
+ "order after move before": [
+  "d.bin paused",
+  "F.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move after": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 1,
+   "ok": true,
+   "started": [],
+   "stopped": []
+  }
+ },
+ "order after move after": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move nowhere": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "order after move nowhere": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move both ways": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "order after move both ways": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move to a missing anchor": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "order after move to a missing anchor": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk move onto itself": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "order after move onto itself": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk unknown action": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "unknown action"
+   }
+  }
+ },
+ "order after unknown action": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk no ids": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "ok": true
+  }
+ },
+ "order after no ids": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk odd ids": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after odd ids": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk ids as text": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "ok": true
+  }
+ },
+ "order after ids as text": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk trackers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "ok": true,
+   "skipped": 7
+  }
+ },
+ "order after trackers": [
+  "d.bin paused",
+  "e.bin paused",
+  "a.bin paused",
+  "carol.bin paused",
+  "b.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk by a regular user": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "ok": true
+  }
+ },
+ "bulk without the scope": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "insufficient_scope",
+    "message": "The token lacks the scope tasks:remove"
+   }
+  }
+ },
+ "bulk with files without the scope": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "insufficient_scope",
+    "message": "The token lacks the scope files:delete"
+   }
+  }
+ },
+ "a token for its own tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "d.bin",
+    "e.bin",
+    "a.bin",
+    "b.bin",
+    "F.bin",
+    "c.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 6,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 6,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "order as seen by carol": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "names": [
+    "d.bin",
+    "e.bin",
+    "a.bin",
+    "carol.bin",
+    "b.bin",
+    "F.bin",
+    "c.bin"
+   ],
+   "next": "",
+   "counts": {
+    "all": 7,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 7,
+    "seeding": 0,
+    "waiting": 0
+   }
+  }
+ },
+ "bulk remove": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "order after remove": [
+  "d.bin paused",
+  "e.bin paused",
+  "carol.bin paused",
+  "F.bin paused",
+  "c.bin paused"
+ ],
+ "bulk remove completed, by id": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 1,
+   "ok": true
+  }
+ },
+ "order after remove completed, by id": [
+  "d.bin paused",
+  "e.bin paused",
+  "carol.bin paused",
+  "F.bin paused"
+ ],
+ "bulk remove completed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "ok": true
+  }
+ },
+ "order after remove completed": [
+  "d.bin paused",
+  "e.bin paused",
+  "carol.bin paused",
+  "F.bin paused"
+ ],
+ "history of all": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "a.bin",
+   "b.bin",
+   "c.bin"
+  ]
+ },
+ "history limit": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": 1
+ },
+ "history of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "tasks": []
+  }
+ },
+ "list q=Pa55w0rd, in an address with a password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "secret.bin",
+    "http://user:%2A%2A%2A@files.lan/f/5/secret.bin"
+   ]
+  ]
+ },
+ "list q=user:, in an address with a password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "secret.bin",
+    "http://user:%2A%2A%2A@files.lan/f/5/secret.bin"
+   ]
+  ]
+ },
+ "list q=secret.bin, in an address with a password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "secret.bin",
+    "http://user:%2A%2A%2A@files.lan/f/5/secret.bin"
+   ]
+  ]
+ },
+ "bulk remove everything": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 5,
+   "ok": true
+  }
+ },
+ "order after remove everything": []
+}

@@ -1,0 +1,668 @@
+{
+ "many: end": {
+  "state": "done",
+  "error": null,
+  "name": "many.bin",
+  "size": 16777216,
+  "done": 16777216,
+  "location": "Download/many.bin"
+ },
+ "many: the first request": {
+  "method": "GET",
+  "headers": {
+   "host": "files.lan",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-encoding": "identity"
+  }
+ },
+ "many: the others": {
+  "together": [
+   4
+  ],
+  "method": [
+   "GET"
+  ],
+  "ranges": true,
+  "headers": {
+   "host": "files.lan",
+   "range": "a part",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-encoding": "identity",
+   "if-range": "\"16777216\""
+  }
+ },
+ "many: the file is right": true,
+ "limited: set": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "id": "<limited>",
+    "name": "limited.bin",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/2097152/limited.bin",
+    "owner": "admin",
+    "state": "paused",
+    "user_paused": true,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 2,
+    "size": 0,
+    "done": 0,
+    "progress": 0,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": 0,
+    "created_at": "<unix time>",
+    "started_at": 0,
+    "finished_at": 0,
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "@DownloadCenterTemp/<limited>",
+    "in_temp": true,
+    "auto_remove": "",
+    "files_total": 0,
+    "files_chosen": 0,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false
+   }
+  }
+ },
+ "limited: takes": "about four seconds",
+ "all limited: takes": "about four seconds",
+ "redirect same host: end": {
+  "state": "done",
+  "error": null,
+  "name": "302",
+  "size": 60,
+  "done": 60,
+  "location": "Download/same.bin"
+ },
+ "redirect relative: end": {
+  "state": "done",
+  "error": null,
+  "name": "301",
+  "size": 61,
+  "done": 61,
+  "location": "Download/relative.bin"
+ },
+ "redirect another host: end": {
+  "state": "done",
+  "error": null,
+  "name": "303",
+  "size": 62,
+  "done": 62,
+  "location": "Download/other.bin"
+ },
+ "redirect another port: end": {
+  "state": "done",
+  "error": null,
+  "name": "307",
+  "size": 63,
+  "done": 63,
+  "location": "Download/port.bin"
+ },
+ "redirect http to https: end": {
+  "state": "done",
+  "error": null,
+  "name": "308",
+  "size": 64,
+  "done": 64,
+  "location": "Download/up.bin"
+ },
+ "redirect https to http: end": {
+  "state": "done",
+  "error": null,
+  "name": "302",
+  "size": 65,
+  "done": 65,
+  "location": "Download/down.bin"
+ },
+ "redirect with a login: end": {
+  "state": "done",
+  "error": null,
+  "name": "302",
+  "size": 66,
+  "done": 66,
+  "location": "Download/login.bin"
+ },
+ "redirect two hops back: end": {
+  "state": "done",
+  "error": null,
+  "name": "302",
+  "size": 67,
+  "done": 67,
+  "location": "Download/back.bin"
+ },
+ "redirect to ftp: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (unsupported protocol)"
+  },
+  "name": "302",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<redirect to ftp>"
+ },
+ "redirect to a file: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (unsupported protocol)"
+  },
+  "name": "302",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<redirect to a file>"
+ },
+ "redirect in circles: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_23",
+   "message": "Too many redirects (Maximum (10) redirects followed)"
+  },
+  "name": "302",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<redirect in circles>"
+ },
+ "redirect to nowhere: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_22",
+   "message": "Invalid server response (status=302)"
+  },
+  "name": "302",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<redirect to nowhere>"
+ },
+ "redirect a page: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_22",
+   "message": "Invalid server response (status=300)"
+  },
+  "name": "300",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<redirect a page>"
+ },
+ "redirects: what arrived": {
+  "http://files.example.com/f/65/down.bin": {
+   "host": "files.example.com",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-language": "de",
+   "accept-encoding": "identity"
+  },
+  "http://files.lan/f/60/same.bin": {
+   "host": "files.lan",
+   "authorization": "Basic bWU6cHc=",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "x-test": "1",
+   "accept-language": "de",
+   "cookie": "a=b",
+   "referer": "http://x.lan/",
+   "accept-encoding": "identity"
+  },
+  "http://files.lan/f/61/relative.bin?a=b": {
+   "host": "files.lan",
+   "authorization": "Basic bWU6cHc=",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "x-test": "1",
+   "accept-language": "de",
+   "cookie": "a=b",
+   "referer": "http://x.lan/",
+   "accept-encoding": "identity"
+  },
+  "http://files.lan/f/66/login.bin": {
+   "host": "files.lan",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "x-test": "1",
+   "accept-language": "de",
+   "cookie": "a=b",
+   "referer": "http://x.lan/",
+   "accept-encoding": "identity"
+  },
+  "http://files.lan/f/67/back.bin": {
+   "host": "files.lan",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-language": "de",
+   "accept-encoding": "identity"
+  },
+  "http://files.lan:8000/f/63/port.bin": {
+   "host": "files.lan:8000",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-language": "de",
+   "accept-encoding": "identity"
+  },
+  "http://www.example.com/f/62/other.bin": {
+   "host": "www.example.com",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-language": "de",
+   "accept-encoding": "identity"
+  },
+  "https://files.example.com/f/64/up.bin": {
+   "host": "files.example.com",
+   "range": "bytes=0-",
+   "user-agent": "DownloadCenter/1.0",
+   "accept": "*/*",
+   "accept-language": "de",
+   "accept-encoding": "identity"
+  }
+ },
+ "cut off: end": {
+  "state": "done",
+  "error": null,
+  "name": "cut.bin",
+  "size": 3145728,
+  "done": 3145728,
+  "location": "Download/cut.bin"
+ },
+ "cut off: log": [
+  "Added",
+  "Done"
+ ],
+ "cut off: asked again for": {
+  "range": true,
+  "if-range": "\"3145728\""
+ },
+ "cut off: the file is right": true,
+ "changed: end": {
+  "state": "done",
+  "error": null,
+  "name": "changing.bin",
+  "size": 3145728,
+  "done": 3145728,
+  "location": "Download/changing.bin"
+ },
+ "changed: log": [
+  "Added",
+  "The file on the server changed or cannot be resumed; downloading again from the start",
+  "Done"
+ ],
+ "changed: is the new file": true,
+ "names": {
+  "plain": {
+   "name": "fallback 101.bin",
+   "location": "Download/plain.bin"
+  },
+  "quoted; with more": {
+   "name": "fallback 102.bin",
+   "location": "Download/a;b, c.bin"
+  },
+  "UTF-8": {
+   "name": "fallback 103.bin",
+   "location": "Download/電影.bin"
+  },
+  "raw UTF-8": {
+   "name": "fallback 104.bin",
+   "location": "Download/電影 raw.bin"
+  },
+  "a path": {
+   "name": "fallback 105.bin",
+   "location": "Download/passwd"
+  },
+  "a Windows path": {
+   "name": "fallback 106.bin",
+   "location": "Download/win.bin"
+  },
+  "percent signs": {
+   "name": "fallback 107.bin",
+   "location": "Download/100% sure.bin"
+  },
+  "dots": {
+   "name": "fallback 108.bin",
+   "location": "Download/_"
+  },
+  "empty": {
+   "name": "fallback 109.bin",
+   "location": "Download/fallback 109.bin"
+  },
+  "broken": {
+   "name": "fallback 110.bin",
+   "location": "Download/fallback 110.bin"
+  },
+  "inline": {
+   "name": "fallback 111.bin",
+   "location": "Download/inline.bin"
+  },
+  "hidden file": {
+   "name": "fallback 112.bin",
+   "location": "Download/.hidden"
+  },
+  "control characters": {
+   "name": "fallback 113.bin",
+   "location": "Download/ab.bin"
+  },
+  "reserved characters": {
+   "name": "fallback 114.bin",
+   "location": "Download/a:b*c?d<e>f|g.bin"
+  },
+  "address: escaped slash": {
+   "name": "b.bin",
+   "location": "Download/b.bin"
+  },
+  "address: folder": {
+   "name": "folder",
+   "location": "Download/folder"
+  },
+  "address: dots": {
+   "name": "_",
+   "location": "Download/117"
+  },
+  "address: spaces": {
+   "name": "spaces .bin",
+   "location": "Download/spaces .bin"
+  },
+  "address: plus": {
+   "name": "a+b+c.bin",
+   "location": "Download/a+b+c.bin"
+  },
+  "address: not UTF-8": {
+   "name": "��.bin",
+   "location": "Download/��.bin"
+  },
+  "address: long": {
+   "name": "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong.bin",
+   "location": "@DownloadCenterTemp/c66fcda683d14480a05d5673859888ebe14c2d08",
+   "error": {
+    "code": "dl_16",
+    "message": "Cannot create file (file name too long)"
+   }
+  },
+  "address: long, in Chinese": {
+   "name": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長.bin",
+   "location": "@DownloadCenterTemp/d253e08ab0906b2d066c097f60ec1e9125597221",
+   "error": {
+    "code": "dl_16",
+    "message": "Cannot create file (file name too long)"
+   }
+  },
+  "address: trailing dot": {
+   "name": "dot.",
+   "location": "Download/dot."
+  },
+  "address: semicolon": {
+   "name": "a;b=c.bin",
+   "location": "Download/a;b=c.bin"
+  },
+  "no path": {
+   "name": "hooks.lan",
+   "location": "@DownloadCenterTemp/9c95725dc0820beb4df942ec3c101e733b9acbb8",
+   "error": {
+    "code": "dl_3",
+    "message": "File not found (404) (status=404)"
+   }
+  }
+ },
+ "the same name 1: end": {
+  "state": "done",
+  "error": null,
+  "name": "same name.tar.gz",
+  "size": 201,
+  "done": 201,
+  "location": "Download/same name.tar.gz"
+ },
+ "the same name 2: end": {
+  "state": "done",
+  "error": null,
+  "name": "same name.tar.gz",
+  "size": 202,
+  "done": 202,
+  "location": "Download/same name (1).tar.gz"
+ },
+ "the same name 3: end": {
+  "state": "done",
+  "error": null,
+  "name": "same name.tar.gz",
+  "size": 203,
+  "done": 203,
+  "location": "Download/same name (2).tar.gz"
+ },
+ "a name of its own: end": {
+  "state": "done",
+  "error": null,
+  "name": "same name.tar.gz",
+  "size": 210,
+  "done": 210,
+  "location": "Download/same name (3).tar.gz"
+ },
+ "login typed in: end": {
+  "state": "done",
+  "error": null,
+  "name": "typed.bin",
+  "size": 70,
+  "done": 70,
+  "location": "Download/typed.bin"
+ },
+ "login wrong: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  },
+  "name": "typed.bin",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<login wrong>"
+ },
+ "login in the address: end": {
+  "state": "done",
+  "error": null,
+  "name": "typed.bin",
+  "size": 72,
+  "done": 72,
+  "location": "Download/typed (1).bin"
+ },
+ "logins: what arrived": [
+  [
+   "/f/70/typed.bin?auth=me:p:w",
+   "Basic bWU6cDp3"
+  ],
+  [
+   "/f/71/typed.bin?auth=me:other",
+   "Basic bWU6cDp3"
+  ],
+  [
+   "/f/72/typed.bin?auth=m@e:p:w",
+   "Basic bUBlOnA6dw=="
+  ]
+ ],
+ "ftp: end": {
+  "state": "done",
+  "error": null,
+  "name": "one file.bin",
+  "size": 70000,
+  "done": 70000,
+  "location": "Download/one file.bin"
+ },
+ "ftp: log": [
+  "Added",
+  "Done"
+ ],
+ "ftp wrong password: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (Access denied: 530)"
+  },
+  "name": "two.bin",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<ftp wrong password>"
+ },
+ "ftp wrong password: log": [
+  "Added",
+  "Error: Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (Access denied: 530)"
+ ],
+ "ftp no such file: end": {
+  "state": "error",
+  "error": {
+   "code": "dl_3",
+   "message": "File not found (404) (The file does not exist)"
+  },
+  "name": "nothing.bin",
+  "size": 0,
+  "done": 0,
+  "location": "@DownloadCenterTemp/<ftp no such file>"
+ },
+ "ftp no such file: log": [
+  "Added",
+  "Error: File not found (404) (The file does not exist)"
+ ],
+ "ftp: the file is right": true,
+ "no such host": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "queued",
+   "error": null,
+   "name": "x.bin",
+   "log": [
+    "Added",
+    "Temporarily unable to download (Could not resolve host: nothing.lan); retrying in 30 s"
+   ]
+  }
+ },
+ "status 500": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "dl_22",
+    "message": "Invalid server response (status=500)"
+   },
+   "name": "e500.bin",
+   "log": [
+    "Added",
+    "Error: Invalid server response (status=500)"
+   ]
+  }
+ },
+ "status 416": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "dl_22",
+    "message": "Invalid server response (status=416)"
+   },
+   "name": "e416.bin",
+   "log": [
+    "Added",
+    "Error: Invalid server response (status=416)"
+   ]
+  }
+ },
+ "status 204": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "dl_22",
+    "message": "Invalid server response (status=204)"
+   },
+   "name": "e204.bin",
+   "log": [
+    "Added",
+    "Error: Invalid server response (status=204)"
+   ]
+  }
+ },
+ "status 410": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "dl_3",
+    "message": "File not found (404) (status=410)"
+   },
+   "name": "e410.bin",
+   "log": [
+    "Added",
+    "Error: File not found (404) (status=410)"
+   ]
+  }
+ },
+ "status 401": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "dl_24",
+    "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+   },
+   "name": "e401.bin",
+   "log": [
+    "Added",
+    "Error: Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+   ]
+  }
+ },
+ "left in the temporary folder": 17
+}

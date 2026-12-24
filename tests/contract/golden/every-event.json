@@ -1,0 +1,1277 @@
+{
+ "a message that waits": {
+  "count": 1,
+  "type": "task.added",
+  "status": "pending",
+  "http_status": 503,
+  "attempt": 1
+ },
+ "while it is down": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "builtin": "up",
+   "libtorrent": "down"
+  }
+ },
+ "while it is down: a torrent": {
+  "state": "downloading",
+  "error": null,
+  "has a speed": true,
+  "peers": true
+ },
+ "when it is back": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "builtin": "up",
+   "libtorrent": "up"
+  }
+ },
+ "no room: the task": {
+  "state": "paused",
+  "user_paused": true
+ },
+ "as many everywhere": {
+  "hooks": true,
+  "slack": true,
+  "discord": true,
+  "gotify": true,
+  "log": true
+ },
+ "account.expiring": {
+  "event": {
+   "type": "account.expiring",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "data": {
+    "account": "<account>",
+    "reason": "expiring",
+    "service": "realdebrid",
+    "username": ""
+   }
+  },
+  "webhook": {
+   "type": "account.expiring",
+   "body": {
+    "account": "<account>",
+    "owner": "admin",
+    "reason": "expiring",
+    "service": "realdebrid",
+    "time": "<time+08:00>",
+    "title": "網站帳號即將到期或流量用完",
+    "type": "account.expiring",
+    "username": ""
+   }
+  },
+  "slack": {
+   "text": "*網站帳號即將到期或流量用完*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "A site account is about to expire or has run out of traffic"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "A site account is about to expire or has run out of traffic"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 網站帳號即將到期或流量用完"
+ },
+ "disk.low": {
+  "event": {
+   "type": "disk.low",
+   "time": "<time+08:00>",
+   "data": {
+    "folder": "Media/Plans/Secret",
+    "free": "<integer>"
+   }
+  },
+  "webhook": {
+   "type": "disk.low",
+   "body": {
+    "folder": "Media/Plans/Secret",
+    "free": "<integer>",
+    "time": "<time+08:00>",
+    "title": "剩餘空間不足：Media/Plans/Secret",
+    "type": "disk.low"
+   }
+  },
+  "slack": {
+   "text": "*剩餘空間不足：Media/Plans/Secret*\n剩餘 <room>，下載到這裡的任務已暫停"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 16726832,
+     "description": "<room> free; the tasks downloading here are paused",
+     "title": "Low on free space\\: Media/Plans/Secret"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "<room> free; the tasks downloading here are paused",
+   "priority": 5,
+   "title": "Low on free space: Media/Plans/Secret"
+  },
+  "log": "-t1\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 剩餘空間不足：Media/Plans/Secret（剩餘 <room>，下載到這裡的任務已暫停）"
+ },
+ "engine.down": {
+  "event": {
+   "type": "engine.down",
+   "time": "<time+08:00>",
+   "data": {
+    "engine": "libtorrent",
+    "error": "dc-bt: not connected"
+   }
+  },
+  "webhook": {
+   "type": "engine.down",
+   "body": {
+    "engine": "libtorrent",
+    "error": "dc-bt: not connected",
+    "time": "<time+08:00>",
+    "title": "下載引擎停止回應：libtorrent",
+    "type": "engine.down"
+   }
+  },
+  "slack": {
+   "text": "*下載引擎停止回應：libtorrent*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 16726832,
+     "description": "",
+     "title": "Download engine not responding\\: libtorrent"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Download engine not responding: libtorrent"
+  },
+  "log": "-t1\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 下載引擎停止回應：libtorrent"
+ },
+ "engine.up": {
+  "event": {
+   "type": "engine.up",
+   "time": "<time+08:00>",
+   "data": {
+    "engine": "libtorrent"
+   }
+  },
+  "webhook": {
+   "type": "engine.up",
+   "body": {
+    "engine": "libtorrent",
+    "time": "<time+08:00>",
+    "title": "下載引擎已恢復：libtorrent",
+    "type": "engine.up"
+   }
+  },
+  "slack": {
+   "text": "*下載引擎已恢復：libtorrent*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "Download engine recovered\\: libtorrent"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Download engine recovered: libtorrent"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 下載引擎已恢復：libtorrent"
+ },
+ "queue.idle": {
+  "event": {
+   "type": "queue.idle",
+   "time": "<time+08:00>"
+  },
+  "webhook": {
+   "type": "queue.idle",
+   "body": {
+    "time": "<time+08:00>",
+    "title": "所有下載都已完成",
+    "type": "queue.idle"
+   }
+  },
+  "slack": {
+   "text": "*所有下載都已完成*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "All downloads have finished"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "All downloads have finished"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 所有下載都已完成"
+ },
+ "schedule.changed to full": {
+  "event": {
+   "type": "schedule.changed",
+   "time": "<time+08:00>",
+   "data": {
+    "by": "settings",
+    "mode": "full"
+   }
+  },
+  "webhook": {
+   "type": "schedule.changed",
+   "body": {
+    "by": "settings",
+    "mode": "full",
+    "time": "<time+08:00>",
+    "title": "排程切換為全速",
+    "type": "schedule.changed"
+   }
+  },
+  "slack": {
+   "text": "*排程切換為全速*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "Schedule switched to full speed"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Schedule switched to full speed"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 排程切換為全速"
+ },
+ "schedule.changed to limited": {
+  "event": {
+   "type": "schedule.changed",
+   "time": "<time+08:00>",
+   "data": {
+    "by": "settings",
+    "mode": "limited"
+   }
+  },
+  "webhook": {
+   "type": "schedule.changed",
+   "body": {
+    "by": "settings",
+    "mode": "limited",
+    "time": "<time+08:00>",
+    "title": "排程切換為限速",
+    "type": "schedule.changed"
+   }
+  },
+  "slack": {
+   "text": "*排程切換為限速*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "Schedule switched to limited speed"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Schedule switched to limited speed"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 排程切換為限速"
+ },
+ "security.token_created": {
+  "event": {
+   "type": "security.token_created",
+   "time": "<time+08:00>",
+   "data": {
+    "name": "My token",
+    "owner": "admin",
+    "token": "<tok 1>"
+   }
+  },
+  "webhook": {
+   "type": "security.token_created",
+   "body": {
+    "name": "My token",
+    "owner": "admin",
+    "time": "<time+08:00>",
+    "title": "已建立存取權杖：My token",
+    "token": "<tok 1>",
+    "type": "security.token_created"
+   }
+  },
+  "slack": {
+   "text": "*已建立存取權杖：My token*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "Access token created\\: My token"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Access token created: My token"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已建立存取權杖：My token"
+ },
+ "security.token_rejected": {
+  "event": {
+   "type": "security.token_rejected",
+   "time": "<time+08:00>",
+   "data": {
+    "ip": "127.0.0.1",
+    "reason": "token_invalid"
+   }
+  },
+  "webhook": {
+   "type": "security.token_rejected",
+   "body": {
+    "ip": "127.0.0.1",
+    "reason": "token_invalid",
+    "time": "<time+08:00>",
+    "title": "拒絕了無效的存取權杖（127.0.0.1）",
+    "type": "security.token_rejected"
+   }
+  },
+  "slack": {
+   "text": "*拒絕了無效的存取權杖（127.0.0.1）*\n"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "",
+     "title": "Rejected an invalid access token \\(127.0.0.1\\)"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "",
+   "priority": 5,
+   "title": "Rejected an invalid access token (127.0.0.1)"
+  },
+  "log": "-t1\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 拒絕了無效的存取權杖（127.0.0.1）"
+ },
+ "task.added": {
+  "event": {
+   "type": "task.added",
+   "time": "<time+08:00>",
+   "owner": "alice",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "kind": "url",
+    "size": 0,
+    "folder": "home/Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "source": "url"
+   }
+  },
+  "webhook": {
+   "type": "task.added",
+   "body": {
+    "owner": "alice",
+    "source": "url",
+    "task": {
+     "id": "<film>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已加入：film.bin",
+    "type": "task.added"
+   }
+  },
+  "slack": {
+   "text": "*已加入：film.bin*\n擁有者：alice"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "Owner\\: alice",
+     "title": "Added\\: film.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "Owner: alice",
+   "priority": 5,
+   "title": "Added: film.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已加入：film.bin（擁有者：alice）"
+ },
+ "task.completed": {
+  "event": {
+   "type": "task.completed",
+   "time": "<time+08:00>",
+   "owner": "alice",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "kind": "url",
+    "size": 5000000,
+    "folder": "home/Download",
+    "duration_s": "<integer>"
+   }
+  },
+  "webhook": {
+   "type": "task.completed",
+   "body": {
+    "owner": "alice",
+    "task": {
+     "id": "<film>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 5000000,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "下載完成：film.bin",
+    "type": "task.completed"
+   }
+  },
+  "slack": {
+   "text": "*下載完成：film.bin*\n4.8 MB，花了 <time>\n位置：home/Download\n擁有者：alice"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 3458905,
+     "description": "4.8 MB, took <time>\nLocation\\: home/Download\nOwner\\: alice",
+     "title": "Download complete\\: film.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.8 MB, took <time>\nLocation: home/Download\nOwner: alice",
+   "priority": 5,
+   "title": "Download complete: film.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 下載完成：film.bin（4.8 MB，花了 <time>，位置：home/Download，擁有者：alice）"
+ },
+ "task.failed": {
+  "event": {
+   "type": "task.failed",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<missing>",
+    "name": "missing.bin",
+    "kind": "url",
+    "size": 0,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "error": {
+     "code": "dl_3",
+     "message": "File not found (404) (status=404)",
+     "retryable": true
+    }
+   }
+  },
+  "webhook": {
+   "type": "task.failed",
+   "body": {
+    "error": {
+     "code": "dl_3",
+     "message": "File not found (404) (status=404)",
+     "retryable": true
+    },
+    "owner": "admin",
+    "task": {
+     "id": "<missing>",
+     "name": "missing.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "下載失敗：missing.bin",
+    "type": "task.failed"
+   }
+  },
+  "slack": {
+   "text": "*下載失敗：missing.bin*\n找不到檔案（404）（status=404）\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 16726832,
+     "description": "File not found \\(404\\) \\(status=404\\)\nOwner\\: admin",
+     "title": "Download failed\\: missing.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "File not found (404) (status=404)\nOwner: admin",
+   "priority": 5,
+   "title": "Download failed: missing.bin"
+  },
+  "log": "-t1\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 下載失敗：missing.bin（找不到檔案（404）（status=404），擁有者：admin）"
+ },
+ "task.likely_dead": {
+  "event": {
+   "type": "task.likely_dead",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<lonely>",
+    "name": "Lonely",
+    "kind": "torrent",
+    "size": 40000,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "ever_connected": true,
+    "reason": "no_seeders",
+    "waiting_secs": "<integer>"
+   }
+  },
+  "webhook": {
+   "type": "task.likely_dead",
+   "body": {
+    "ever_connected": true,
+    "owner": "admin",
+    "reason": "no_seeders",
+    "task": {
+     "id": "<lonely>",
+     "name": "Lonely",
+     "kind": "torrent",
+     "size": 40000,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "可能已失效：Lonely",
+    "type": "task.likely_dead",
+    "waiting_secs": "<integer>"
+   }
+  },
+  "slack": {
+   "text": "*可能已失效：Lonely*\n39.1 KB\n已等待 3 天 0 小時，之前曾經連上過\n沒有任何 tracker 回報有完整來源\nDownload Center 不會自動刪除，請自行決定是否保留\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 16726832,
+     "description": "39.1 KB\nWaited 3 days 0 hr; it was connected to someone before\nNo tracker reports a complete source\nDownload Center never deletes it by itself; decide whether to keep it\nOwner\\: admin",
+     "title": "Probably no longer shared\\: Lonely"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "39.1 KB\nWaited 3 days 0 hr; it was connected to someone before\nNo tracker reports a complete source\nDownload Center never deletes it by itself; decide whether to keep it\nOwner: admin",
+   "priority": 5,
+   "title": "Probably no longer shared: Lonely"
+  },
+  "log": "-t1\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 可能已失效：Lonely（39.1 KB，已等待 3 天 0 小時，之前曾經連上過，沒有任何 tracker 回報有完整來源，Download Center 不會自動刪除，請自行決定是否保留，擁有者：admin）"
+ },
+ "task.merged": {
+  "event": {
+   "type": "task.merged",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<shared>",
+    "name": "Shared",
+    "kind": "torrent",
+    "size": 40000,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "source": "",
+    "trackers_added": 1
+   }
+  },
+  "webhook": {
+   "type": "task.merged",
+   "body": {
+    "owner": "admin",
+    "source": "",
+    "task": {
+     "id": "<shared>",
+     "name": "Shared",
+     "kind": "torrent",
+     "size": 40000,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已合併來源：Shared",
+    "trackers_added": 1,
+    "type": "task.merged"
+   }
+  },
+  "slack": {
+   "text": "*已合併來源：Shared*\n39.1 KB\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "39.1 KB\nOwner\\: admin",
+     "title": "Sources merged\\: Shared"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "39.1 KB\nOwner: admin",
+   "priority": 5,
+   "title": "Sources merged: Shared"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已合併來源：Shared（39.1 KB，擁有者：admin）"
+ },
+ "task.merged, the same content": {
+  "event": {
+   "type": "task.merged",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<shared>",
+    "name": "Shared",
+    "kind": "torrent",
+    "size": 40000,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "content": true,
+    "source": "<shared, elsewhere>"
+   }
+  },
+  "webhook": {
+   "type": "task.merged",
+   "body": {
+    "content": true,
+    "owner": "admin",
+    "source": "<shared, elsewhere>",
+    "task": {
+     "id": "<shared>",
+     "name": "Shared",
+     "kind": "torrent",
+     "size": 40000,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已合併來源：Shared",
+    "type": "task.merged"
+   }
+  },
+  "slack": {
+   "text": "*已合併來源：Shared*\n39.1 KB\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "39.1 KB\nOwner\\: admin",
+     "title": "Sources merged\\: Shared"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "39.1 KB\nOwner: admin",
+   "priority": 5,
+   "title": "Sources merged: Shared"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已合併來源：Shared（39.1 KB，擁有者：admin）"
+ },
+ "task.moved": {
+  "event": {
+   "type": "task.moved",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<moved>",
+    "name": "moved <b> & *c*.bin",
+    "kind": "url",
+    "size": 5000,
+    "folder": "Media",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "path": "Media/moved <b> & *c*.bin"
+   }
+  },
+  "webhook": {
+   "type": "task.moved",
+   "body": {
+    "owner": "admin",
+    "path": "Media/moved <b> & *c*.bin",
+    "task": {
+     "id": "<moved>",
+     "name": "moved <b> & *c*.bin",
+     "kind": "url",
+     "size": 5000,
+     "folder": "Media",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已搬移：moved <b> & *c*.bin",
+    "type": "task.moved"
+   }
+  },
+  "slack": {
+   "text": "*已搬移：moved &lt;b&gt; &amp; *c*.bin*\n4.9 KB\n位置：Media\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 3458905,
+     "description": "4.9 KB\nLocation\\: Media\nOwner\\: admin",
+     "title": "Moved\\: moved \\<b\\> & \\*c\\*.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.9 KB\nLocation: Media\nOwner: admin",
+   "priority": 5,
+   "title": "Moved: moved <b> & *c*.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已搬移：moved <b> & *c*.bin（4.9 KB，位置：Media，擁有者：admin）"
+ },
+ "task.paused by disk": {
+  "event": {
+   "type": "task.paused",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<big>",
+    "name": "big.bin",
+    "kind": "url",
+    "size": 5000000,
+    "folder": "Media/Plans/Secret",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "by": "disk"
+   }
+  },
+  "webhook": {
+   "type": "task.paused",
+   "body": {
+    "by": "disk",
+    "owner": "admin",
+    "task": {
+     "id": "<big>",
+     "name": "big.bin",
+     "kind": "url",
+     "size": 5000000,
+     "folder": "Media/Plans/Secret",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已暫停：big.bin",
+    "type": "task.paused"
+   }
+  },
+  "slack": {
+   "text": "*已暫停：big.bin*\n4.8 MB\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "4.8 MB\nOwner\\: admin",
+     "title": "Paused\\: big.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.8 MB\nOwner: admin",
+   "priority": 5,
+   "title": "Paused: big.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已暫停：big.bin（4.8 MB，擁有者：admin）"
+ },
+ "task.paused by user": {
+  "event": {
+   "type": "task.paused",
+   "time": "<time+08:00>",
+   "owner": "alice",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "kind": "url",
+    "size": 5000000,
+    "folder": "home/Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "by": "user",
+    "minutes": 90
+   }
+  },
+  "webhook": {
+   "type": "task.paused",
+   "body": {
+    "by": "user",
+    "minutes": 90,
+    "owner": "alice",
+    "task": {
+     "id": "<film>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 5000000,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已暫停：film.bin",
+    "type": "task.paused"
+   }
+  },
+  "slack": {
+   "text": "*已暫停：film.bin*\n4.8 MB\n擁有者：alice"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "4.8 MB\nOwner\\: alice",
+     "title": "Paused\\: film.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.8 MB\nOwner: alice",
+   "priority": 5,
+   "title": "Paused: film.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已暫停：film.bin（4.8 MB，擁有者：alice）"
+ },
+ "task.removed": {
+  "event": {
+   "type": "task.removed",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<missing>",
+    "name": "missing.bin",
+    "kind": "url",
+    "size": 0,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "auto": false,
+    "data_deleted": true
+   }
+  },
+  "webhook": {
+   "type": "task.removed",
+   "body": {
+    "auto": false,
+    "data_deleted": true,
+    "owner": "admin",
+    "task": {
+     "id": "<missing>",
+     "name": "missing.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已刪除：missing.bin",
+    "type": "task.removed"
+   }
+  },
+  "slack": {
+   "text": "*已刪除：missing.bin*\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "Owner\\: admin",
+     "title": "Deleted\\: missing.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "Owner: admin",
+   "priority": 5,
+   "title": "Deleted: missing.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已刪除：missing.bin（擁有者：admin）"
+ },
+ "task.resumed": {
+  "event": {
+   "type": "task.resumed",
+   "time": "<time+08:00>",
+   "owner": "alice",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "kind": "url",
+    "size": 5000000,
+    "folder": "home/Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "by": "user"
+   }
+  },
+  "webhook": {
+   "type": "task.resumed",
+   "body": {
+    "by": "user",
+    "owner": "alice",
+    "task": {
+     "id": "<film>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 5000000,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已繼續：film.bin",
+    "type": "task.resumed"
+   }
+  },
+  "slack": {
+   "text": "*已繼續：film.bin*\n4.8 MB\n擁有者：alice"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "4.8 MB\nOwner\\: alice",
+     "title": "Resumed\\: film.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.8 MB\nOwner: alice",
+   "priority": 5,
+   "title": "Resumed: film.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已繼續：film.bin（4.8 MB，擁有者：alice）"
+ },
+ "task.seeding_finished": {
+  "event": {
+   "type": "task.seeding_finished",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<complete>",
+    "name": "Complete",
+    "kind": "torrent",
+    "size": 40000,
+    "folder": "Media",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "ratio": 0
+   }
+  },
+  "webhook": {
+   "type": "task.seeding_finished",
+   "body": {
+    "owner": "admin",
+    "ratio": 0,
+    "task": {
+     "id": "<complete>",
+     "name": "Complete",
+     "kind": "torrent",
+     "size": 40000,
+     "folder": "Media",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "做種完成：Complete",
+    "type": "task.seeding_finished"
+   }
+  },
+  "slack": {
+   "text": "*做種完成：Complete*\n39.1 KB\n位置：Media\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 3458905,
+     "description": "39.1 KB\nLocation\\: Media\nOwner\\: admin",
+     "title": "Seeding finished\\: Complete"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "39.1 KB\nLocation: Media\nOwner: admin",
+   "priority": 5,
+   "title": "Seeding finished: Complete"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 做種完成：Complete（39.1 KB，位置：Media，擁有者：admin）"
+ },
+ "task.source_switched": {
+  "event": {
+   "type": "task.source_switched",
+   "time": "<time+08:00>",
+   "owner": "admin",
+   "task": {
+    "id": "<shared>",
+    "name": "Shared",
+    "kind": "torrent",
+    "size": 40000,
+    "folder": "Download",
+    "duration_s": "<integer>"
+   },
+   "data": {
+    "from": "<shared>",
+    "to": "<shared, elsewhere>"
+   }
+  },
+  "webhook": {
+   "type": "task.source_switched",
+   "body": {
+    "from": "<shared>",
+    "owner": "admin",
+    "task": {
+     "id": "<shared>",
+     "name": "Shared",
+     "kind": "torrent",
+     "size": 40000,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已切換來源：Shared",
+    "to": "<shared, elsewhere>",
+    "type": "task.source_switched"
+   }
+  },
+  "slack": {
+   "text": "*已切換來源：Shared*\n39.1 KB\n擁有者：admin"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "39.1 KB\nOwner\\: admin",
+     "title": "Source switched\\: Shared"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "39.1 KB\nOwner: admin",
+   "priority": 5,
+   "title": "Source switched: Shared"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 已切換來源：Shared（39.1 KB，擁有者：admin）"
+ },
+ "task.started": {
+  "event": {
+   "type": "task.started",
+   "time": "<time+08:00>",
+   "owner": "alice",
+   "task": {
+    "id": "<film>",
+    "name": "film.bin",
+    "kind": "url",
+    "size": 5000000,
+    "folder": "home/Download",
+    "duration_s": "<integer>"
+   }
+  },
+  "webhook": {
+   "type": "task.started",
+   "body": {
+    "owner": "alice",
+    "task": {
+     "id": "<film>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 5000000,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "開始下載：film.bin",
+    "type": "task.started"
+   }
+  },
+  "slack": {
+   "text": "*開始下載：film.bin*\n4.8 MB\n擁有者：alice"
+  },
+  "discord": {
+   "allowed_mentions": {
+    "parse": []
+   },
+   "embeds": [
+    {
+     "color": 689407,
+     "description": "4.8 MB\nOwner\\: alice",
+     "title": "Download started\\: film.bin"
+    }
+   ],
+   "username": "Download Center"
+  },
+  "gotify": {
+   "message": "4.8 MB\nOwner: alice",
+   "priority": 5,
+   "title": "Download started: film.bin"
+  },
+  "log": "-t0\t-uSystem\t-p127.0.0.1\t-mlocalhost\t-a\t[Download Center] 開始下載：film.bin（4.8 MB，擁有者：alice）"
+ },
+ "kinds that did not come up here": [
+  "notify.disabled"
+ ],
+ "a message that waited": {
+  "count": 1,
+  "type": "task.added",
+  "status": "ok",
+  "http_status": 200,
+  "attempt": 2
+ },
+ "what alice is told about the room": [
+  "Media/Plans/Secret"
+ ],
+ "what alice sees": [
+  "disk.low",
+  "queue.idle",
+  "schedule.changed",
+  "task.added",
+  "task.completed",
+  "task.paused",
+  "task.resumed",
+  "task.started"
+ ]
+}

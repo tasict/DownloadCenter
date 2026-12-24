@@ -1,0 +1,2234 @@
+{
+ "no events": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [],
+   "last_id": 0
+  }
+ },
+ "new webhook": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 1>",
+    "owner": "admin",
+    "service": "webhook",
+    "name": "Webhook",
+    "config": {
+     "url": "http://hooks.lan/hook/all?key=1"
+    },
+    "secret_fields_set": [
+     "secret"
+    ],
+    "events": [
+     "*"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   },
+   "secret": "<string>",
+   "webhook": {
+    "id": "<ch 1>",
+    "owner": "admin",
+    "service": "webhook",
+    "name": "Webhook",
+    "config": {
+     "url": "http://hooks.lan/hook/all?key=1"
+    },
+    "secret_fields_set": [
+     "secret"
+    ],
+    "events": [
+     "*"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "new webhook of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 2>",
+    "owner": "alice",
+    "service": "webhook",
+    "name": "mine",
+    "config": {
+     "url": "http://hooks.lan/hook/alice"
+    },
+    "secret_fields_set": [
+     "secret"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   },
+   "secret": "given",
+   "webhook": {
+    "id": "<ch 2>",
+    "owner": "alice",
+    "service": "webhook",
+    "name": "mine",
+    "config": {
+     "url": "http://hooks.lan/hook/alice"
+    },
+    "secret_fields_set": [
+     "secret"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "webhook no url": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Enter “URL”"
+   }
+  }
+ },
+ "webhook bad url": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "“URL” Invalid URL format"
+   }
+  }
+ },
+ "webhook quiet hours": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Quiet hours must be in the format 22:00-07:00"
+   }
+  }
+ },
+ "webhook language": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "This language is not supported"
+   }
+  }
+ },
+ "webhook long template": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Message template is too long"
+   }
+  }
+ },
+ "webhook test": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "webhook test: what arrives": [
+  {
+   "url": "/hook/all?key=1",
+   "event": "test",
+   "delivery": "test-<id>",
+   "body": {
+    "id": 0,
+    "owner": "admin",
+    "time": "<time+08:00>",
+    "title": "Download Center 測試訊息",
+    "type": "test"
+   }
+  }
+ ],
+ "ticket": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "expires_in": 30,
+   "ticket": "<ticket 1>"
+  }
+ },
+ "stream with a token": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "use_ticket",
+    "message": "Use POST /events/ticket and pass ?ticket="
+   }
+  }
+ },
+ "stream with a bad ticket": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "ticket_invalid",
+    "message": "The ticket is invalid or expired"
+   }
+  }
+ },
+ "the ticket again": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "ticket_invalid",
+    "message": "The ticket is invalid or expired"
+   }
+  }
+ },
+ "events": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "keys": [
+    "events",
+    "last_id"
+   ],
+   "events": [
+    {
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<task>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "type": "task.resumed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<task>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "by": "user"
+     }
+    },
+    {
+     "type": "task.completed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<task>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 50000,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     }
+    },
+    {
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<failing task>",
+      "name": "gone.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "type": "task.failed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<failing task>",
+      "name": "gone.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "error": {
+       "code": "dl_3",
+       "message": "File not found (404) (status=404)",
+       "retryable": true
+      }
+     }
+    },
+    {
+     "type": "task.removed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<failing task>",
+      "name": "gone.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "auto": false,
+      "data_deleted": false
+     }
+    },
+    {
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "alice",
+     "task": {
+      "id": "<alice's task>",
+      "name": "alice.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "home/Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "type": "task.completed",
+     "time": "<time+08:00>",
+     "owner": "alice",
+     "task": {
+      "id": "<alice's task>",
+      "name": "alice.bin",
+      "kind": "url",
+      "size": 70,
+      "folder": "home/Download",
+      "duration_s": "<integer>"
+     }
+    }
+   ]
+  }
+ },
+ "events of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "type": "task.added",
+    "time": "<time+08:00>",
+    "owner": "alice",
+    "task": {
+     "id": "<alice's task>",
+     "name": "alice.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "data": {
+     "source": "url"
+    }
+   },
+   {
+    "type": "task.completed",
+    "time": "<time+08:00>",
+    "owner": "alice",
+    "task": {
+     "id": "<alice's task>",
+     "name": "alice.bin",
+     "kind": "url",
+     "size": 70,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    }
+   }
+  ]
+ },
+ "events ?after=x": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "first": "security.token_created"
+  }
+ },
+ "events ?limit=1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "first": "security.token_created"
+  }
+ },
+ "events ?limit=0": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "first": "security.token_created"
+  }
+ },
+ "events ?limit=501": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "first": "security.token_created"
+  }
+ },
+ "events ?after=999999": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {}
+ },
+ "stream headers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-cache, no-transform",
+   "content-type": "text/event-stream; charset=utf-8",
+   "x-accel-buffering": "no",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "stream shape": [
+  "retry|",
+  "id|event|data"
+ ],
+ "stream events": [
+  "event: queue.idle",
+  "event: task.added",
+  "event: task.completed",
+  "event: task.failed",
+  "event: task.removed",
+  "event: task.resumed"
+ ],
+ "stream start": [
+  "retry: 5000",
+  ": connected",
+  ""
+ ],
+ "stream line is the event": true,
+ "stream of alice": [
+  "event: queue.idle",
+  "event: task.added",
+  "event: task.completed"
+ ],
+ "stream after Last-Event-ID": {
+  "first": "2",
+  "hello": true
+ },
+ "signatures": true,
+ "webhook requests": {
+  "/hook/alice task.completed <alice's task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.completed",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "owner": "alice",
+    "task": {
+     "id": "<alice's task>",
+     "name": "alice.bin",
+     "kind": "url",
+     "size": 70,
+     "folder": "home/Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "下載完成：alice.bin",
+    "type": "task.completed"
+   }
+  },
+  "/hook/all?key=1 task.added <failing task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.added",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "owner": "admin",
+    "source": "url",
+    "task": {
+     "id": "<failing task>",
+     "name": "gone.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已加入：gone.bin",
+    "type": "task.added"
+   }
+  },
+  "/hook/all?key=1 task.added <task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.added",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "owner": "admin",
+    "source": "url",
+    "task": {
+     "id": "<task>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已加入：film.bin",
+    "type": "task.added"
+   }
+  },
+  "/hook/all?key=1 task.completed <task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.completed",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "owner": "admin",
+    "task": {
+     "id": "<task>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 50000,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "下載完成：film.bin",
+    "type": "task.completed"
+   }
+  },
+  "/hook/all?key=1 task.failed <failing task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.failed",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "error": {
+     "code": "dl_3",
+     "message": "File not found (404) (status=404)",
+     "retryable": true
+    },
+    "owner": "admin",
+    "task": {
+     "id": "<failing task>",
+     "name": "gone.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "下載失敗：gone.bin",
+    "type": "task.failed"
+   }
+  },
+  "/hook/all?key=1 task.removed <failing task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.removed",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "auto": false,
+    "data_deleted": false,
+    "owner": "admin",
+    "task": {
+     "id": "<failing task>",
+     "name": "gone.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已刪除：gone.bin",
+    "type": "task.removed"
+   }
+  },
+  "/hook/all?key=1 task.resumed <task>": {
+   "method": "POST",
+   "headers": {
+    "host": "hooks.lan",
+    "user-agent": "DownloadCenter/1.0",
+    "content-length": "present",
+    "content-type": "application/json",
+    "x-dc-delivery": "present",
+    "x-dc-event": "task.resumed",
+    "x-dc-signature": "present",
+    "accept-encoding": "gzip"
+   },
+   "body": {
+    "by": "user",
+    "owner": "admin",
+    "task": {
+     "id": "<task>",
+     "name": "film.bin",
+     "kind": "url",
+     "size": 0,
+     "folder": "Download",
+     "duration_s": "<integer>"
+    },
+    "time": "<time+08:00>",
+    "title": "已繼續：film.bin",
+    "type": "task.resumed"
+   }
+  }
+ },
+ "deliveries": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "event_type": "task.completed",
+   "delivery": "present",
+   "status": "ok",
+   "http_status": 200,
+   "duration_ms": "<integer>",
+   "error": "",
+   "time": "<unix time>",
+   "attempt": 1
+  }
+ },
+ "webhook test that fails": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "HTTP 500 secret text",
+   "ok": false
+  }
+ },
+ "edit webhook": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 1>",
+    "owner": "admin",
+    "service": "webhook",
+    "name": "renamed",
+    "config": {
+     "url": "http://hooks.lan/hook/all?key=1"
+    },
+    "secret_fields_set": [
+     "secret"
+    ],
+    "events": [],
+    "operate": false,
+    "scope": "own",
+    "quiet": "22:00-07:00",
+    "digest": 1440,
+    "template": "{{event.title}}",
+    "enabled": false,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": "TCH"
+   }
+  }
+ },
+ "alice edits admin's webhook": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Channel not found"
+   }
+  }
+ },
+ "webhooks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channels": [
+    {
+     "id": "<ch 1>",
+     "owner": "admin",
+     "service": "webhook",
+     "name": "renamed",
+     "config": {
+      "url": "http://hooks.lan/hook/all?key=1"
+     },
+     "secret_fields_set": [
+      "secret"
+     ],
+     "events": [],
+     "operate": false,
+     "scope": "own",
+     "quiet": "22:00-07:00",
+     "digest": 1440,
+     "template": "{{event.title}}",
+     "enabled": false,
+     "fail_count": 0,
+     "linked": 0,
+     "created_at": "<unix time>",
+     "lang": "TCH"
+    }
+   ],
+   "webhooks": [
+    {
+     "id": "<ch 1>",
+     "owner": "admin",
+     "service": "webhook",
+     "name": "renamed",
+     "config": {
+      "url": "http://hooks.lan/hook/all?key=1"
+     },
+     "secret_fields_set": [
+      "secret"
+     ],
+     "events": [],
+     "operate": false,
+     "scope": "own",
+     "quiet": "22:00-07:00",
+     "digest": 1440,
+     "template": "{{event.title}}",
+     "enabled": false,
+     "fail_count": 0,
+     "linked": 0,
+     "created_at": "<unix time>",
+     "lang": "TCH"
+    }
+   ]
+  }
+ },
+ "webhooks of everybody": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "renamed",
+   "mine"
+  ]
+ },
+ "delete webhook": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "delete webhook again": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Channel not found"
+   }
+  }
+ },
+ "channels": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "adapters": [],
+   "channels": [],
+   "events": [
+    "task.added",
+    "task.started",
+    "task.paused",
+    "task.resumed",
+    "task.completed",
+    "task.seeding_finished",
+    "task.moved",
+    "task.failed",
+    "task.likely_dead",
+    "task.removed",
+    "task.merged",
+    "task.source_switched",
+    "account.expiring",
+    "queue.idle",
+    "disk.low",
+    "schedule.changed",
+    "engine.down",
+    "engine.up",
+    "security.token_created",
+    "security.token_rejected"
+   ],
+   "services": [
+    {
+     "fields": [
+      {
+       "key": "bot_token",
+       "label": "Bot token",
+       "type": "secret",
+       "required": true,
+       "help": "Get it after creating a bot with @BotFather"
+      },
+      {
+       "key": "chat_id",
+       "label": "Send notifications to (chat id)",
+       "type": "text",
+       "required": false,
+       "help": "If empty, sent to linked chat accounts"
+      }
+     ],
+     "help": "Control downloads in the channel; you can also send .torrent files to add them. The NAS does not need to be exposed to the internet.",
+     "id": "telegram",
+     "ops": "yes",
+     "title": "Telegram"
+    },
+    {
+     "fields": [
+      {
+       "key": "webhook_url",
+       "label": "Webhook URL",
+       "type": "secret",
+       "required": true,
+       "help": "Channel settings › Integrations › Webhooks"
+      }
+     ],
+     "help": "",
+     "id": "discord",
+     "ops": "no",
+     "title": "Discord"
+    },
+    {
+     "fields": [
+      {
+       "key": "access_token",
+       "label": "Channel access token",
+       "type": "secret",
+       "required": true
+      },
+      {
+       "key": "to",
+       "label": "Send to (user / group id)",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "channel_secret",
+       "label": "Channel secret",
+       "type": "secret",
+       "required": false,
+       "help": "Required to control downloads in the channel; used to verify messages sent by LINE"
+      }
+     ],
+     "help": "LINE Notify has been discontinued; the Messaging API is used here. To control downloads in the channel, the NAS must be reachable from outside over HTTPS.",
+     "id": "line",
+     "ops": "https",
+     "title": "LINE"
+    },
+    {
+     "fields": [
+      {
+       "key": "webhook_url",
+       "label": "Incoming webhook URL",
+       "type": "secret",
+       "required": true
+      }
+     ],
+     "help": "",
+     "id": "slack",
+     "ops": "no",
+     "title": "Slack"
+    },
+    {
+     "fields": [
+      {
+       "key": "server",
+       "label": "Server",
+       "type": "url",
+       "required": false,
+       "default": "https://ntfy.sh"
+      },
+      {
+       "key": "topic",
+       "label": "Topic",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "token",
+       "label": "Access tokens",
+       "type": "secret",
+       "required": false
+      }
+     ],
+     "help": "",
+     "id": "ntfy",
+     "ops": "no",
+     "title": "ntfy"
+    },
+    {
+     "fields": [
+      {
+       "key": "server",
+       "label": "Server",
+       "type": "url",
+       "required": true
+      },
+      {
+       "key": "token",
+       "label": "App token",
+       "type": "secret",
+       "required": true
+      }
+     ],
+     "help": "",
+     "id": "gotify",
+     "ops": "no",
+     "title": "Gotify"
+    },
+    {
+     "fields": [
+      {
+       "key": "server",
+       "label": "Server",
+       "type": "url",
+       "required": false,
+       "default": "https://api.day.app"
+      },
+      {
+       "key": "device_key",
+       "label": "Device key",
+       "type": "secret",
+       "required": true
+      }
+     ],
+     "help": "",
+     "id": "bark",
+     "ops": "no",
+     "title": "Bark"
+    },
+    {
+     "fields": [],
+     "help": "Written to the QTS system event log; Notification Center sends email, SMS or push notifications according to its rules.",
+     "id": "qts",
+     "ops": "no",
+     "title": "QTS Notification Center"
+    },
+    {
+     "fields": [
+      {
+       "key": "url",
+       "label": "URL",
+       "type": "url",
+       "required": true
+      },
+      {
+       "key": "secret",
+       "label": "Signing secret",
+       "type": "secret",
+       "required": false,
+       "help": "Generated automatically if left empty; shown only once"
+      }
+     ],
+     "help": "Events are sent signed with HMAC-SHA256; to control downloads from your service, call /api/v1/commands.",
+     "id": "webhook",
+     "ops": "commands",
+     "title": "Webhook"
+    }
+   ]
+  }
+ },
+ "channels in German": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "fields": [
+     {
+      "key": "bot_token",
+      "label": "Bot token",
+      "type": "secret",
+      "required": true,
+      "help": "Erhalten Sie nach dem Erstellen eines Bots bei @BotFather"
+     },
+     {
+      "key": "chat_id",
+      "label": "Benachrichtigungen senden an (chat id)",
+      "type": "text",
+      "required": false,
+      "help": "Leer lassen, um an verknüpfte Chat-Konten zu senden"
+     }
+    ],
+    "help": "Downloads lassen sich im Kanal steuern; auch das Senden einer .torrent-Datei fügt einen Download hinzu. Das NAS muss nicht von außen erreichbar sein.",
+    "id": "telegram",
+    "ops": "yes",
+    "title": "Telegram"
+   },
+   {
+    "fields": [
+     {
+      "key": "webhook_url",
+      "label": "Webhook-URL",
+      "type": "secret",
+      "required": true,
+      "help": "Kanaleinstellungen › Integrationen › Webhook"
+     }
+    ],
+    "help": "",
+    "id": "discord",
+    "ops": "no",
+    "title": "Discord"
+   },
+   {
+    "fields": [
+     {
+      "key": "access_token",
+      "label": "Channel access token",
+      "type": "secret",
+      "required": true
+     },
+     {
+      "key": "to",
+      "label": "Senden an (user / group id)",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "channel_secret",
+      "label": "Channel secret",
+      "type": "secret",
+      "required": false,
+      "help": "Erforderlich, um Downloads im Kanal zu steuern; dient zur Prüfung der von LINE gesendeten Nachrichten"
+     }
+    ],
+    "help": "LINE Notify wurde eingestellt; hier wird die Messaging API verwendet. Um Downloads im Kanal zu steuern, muss das NAS von außen per HTTPS erreichbar sein.",
+    "id": "line",
+    "ops": "https",
+    "title": "LINE"
+   },
+   {
+    "fields": [
+     {
+      "key": "webhook_url",
+      "label": "Incoming webhook-URL",
+      "type": "secret",
+      "required": true
+     }
+    ],
+    "help": "",
+    "id": "slack",
+    "ops": "no",
+    "title": "Slack"
+   },
+   {
+    "fields": [
+     {
+      "key": "server",
+      "label": "Server",
+      "type": "url",
+      "required": false,
+      "default": "https://ntfy.sh"
+     },
+     {
+      "key": "topic",
+      "label": "Thema",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "token",
+      "label": "Zugriffstoken",
+      "type": "secret",
+      "required": false
+     }
+    ],
+    "help": "",
+    "id": "ntfy",
+    "ops": "no",
+    "title": "ntfy"
+   },
+   {
+    "fields": [
+     {
+      "key": "server",
+      "label": "Server",
+      "type": "url",
+      "required": true
+     },
+     {
+      "key": "token",
+      "label": "App token",
+      "type": "secret",
+      "required": true
+     }
+    ],
+    "help": "",
+    "id": "gotify",
+    "ops": "no",
+    "title": "Gotify"
+   },
+   {
+    "fields": [
+     {
+      "key": "server",
+      "label": "Server",
+      "type": "url",
+      "required": false,
+      "default": "https://api.day.app"
+     },
+     {
+      "key": "device_key",
+      "label": "Device key",
+      "type": "secret",
+      "required": true
+     }
+    ],
+    "help": "",
+    "id": "bark",
+    "ops": "no",
+    "title": "Bark"
+   },
+   {
+    "fields": [],
+    "help": "Schreibt in das Systemereignisprotokoll von QTS; das Benachrichtigungszentrum versendet dann nach seinen Regeln E-Mails, SMS oder Push-Benachrichtigungen.",
+    "id": "qts",
+    "ops": "no",
+    "title": "QTS-Benachrichtigungszentrum"
+   },
+   {
+    "fields": [
+     {
+      "key": "url",
+      "label": "URL",
+      "type": "url",
+      "required": true
+     },
+     {
+      "key": "secret",
+      "label": "Signaturschlüssel",
+      "type": "secret",
+      "required": false,
+      "help": "Leer lassen für automatische Erzeugung; wird nur einmal angezeigt"
+     }
+    ],
+    "help": "Sendet Ereignisse mit HMAC-SHA256-Signatur; um Downloads von Ihrem Dienst aus zu steuern, rufen Sie /api/v1/commands auf.",
+    "id": "webhook",
+    "ops": "commands",
+    "title": "Webhook"
+   }
+  ]
+ },
+ "channels of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "telegram",
+   "discord",
+   "line",
+   "slack",
+   "ntfy",
+   "gotify",
+   "bark",
+   "webhook"
+  ]
+ },
+ "new adapter": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "adapter": {
+    "fields": [
+     {
+      "key": "where",
+      "label": "Where",
+      "type": "url",
+      "required": true
+     },
+     {
+      "key": "pass",
+      "label": "pass",
+      "type": "secret",
+      "required": true
+     }
+    ],
+    "id": "custom",
+    "title": "Custom"
+   }
+  }
+ },
+ "new adapter as text": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "adapter": {
+    "fields": [
+     {
+      "key": "where",
+      "label": "Where",
+      "type": "url",
+      "required": true
+     },
+     {
+      "key": "pass",
+      "label": "pass",
+      "type": "secret",
+      "required": true
+     }
+    ],
+    "id": "custom",
+    "title": "Custom"
+   }
+  }
+ },
+ "bad adapter text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The manifest is not valid JSON"
+   }
+  }
+ },
+ "bad adapter name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Adapter names can only use lowercase letters, digits, - and _"
+   }
+  }
+ },
+ "bad adapter builtin": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The adapter name duplicates a built-in service"
+   }
+  }
+ },
+ "bad adapter method": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "request.method must be GET, POST, PUT or PATCH"
+   }
+  }
+ },
+ "bad adapter url": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "request.url must start with http(s):// or {{fields.…}}"
+   }
+  }
+ },
+ "bad adapter host": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "This header cannot be set: Host"
+   }
+  }
+ },
+ "bad adapter no title": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "title is missing"
+   }
+  }
+ },
+ "bad adapter no url": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "request.url is missing"
+   }
+  }
+ },
+ "bad adapter length header": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "This header cannot be set: content-length"
+   }
+  }
+ },
+ "bad adapter header name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "This header cannot be set: a:b"
+   }
+  }
+ },
+ "bad adapter field name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Invalid field name: A b"
+   }
+  }
+ },
+ "bad adapter field twice": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Invalid field name: a"
+   }
+  }
+ },
+ "bad adapter long name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "Adapter names can only use lowercase letters, digits, - and _"
+   }
+  }
+ },
+ "bad adapter nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The manifest is not valid JSON"
+   }
+  }
+ },
+ "bad adapter null": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The manifest is not valid JSON"
+   }
+  }
+ },
+ "bad adapter a list": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The manifest is not valid JSON"
+   }
+  }
+ },
+ "bad adapter title of a number": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "The manifest is not valid JSON"
+   }
+  }
+ },
+ "adapters": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "adapters": [
+    {
+     "fields": [
+      {
+       "key": "where",
+       "label": "Where",
+       "type": "url",
+       "required": true
+      },
+      {
+       "key": "pass",
+       "label": "pass",
+       "type": "secret",
+       "required": true
+      }
+     ],
+     "id": "custom",
+     "method": "PUT",
+     "title": "Custom"
+    }
+   ]
+  }
+ },
+ "new discord": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 3>",
+    "owner": "admin",
+    "service": "discord",
+    "name": "my discord <b> *x* @all",
+    "config": {},
+    "secret_fields_set": [
+     "webhook_url"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test discord": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new slack": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 4>",
+    "owner": "admin",
+    "service": "slack",
+    "name": "my slack <b> *x* @all",
+    "config": {},
+    "secret_fields_set": [
+     "webhook_url"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test slack": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new ntfy": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 5>",
+    "owner": "admin",
+    "service": "ntfy",
+    "name": "my ntfy <b> *x* @all",
+    "config": {
+     "server": "http://hooks.lan",
+     "topic": "hook"
+    },
+    "secret_fields_set": [
+     "token"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test ntfy": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new gotify": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 6>",
+    "owner": "admin",
+    "service": "gotify",
+    "name": "my gotify <b> *x* @all",
+    "config": {
+     "server": "http://hooks.lan/hook"
+    },
+    "secret_fields_set": [
+     "token"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test gotify": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new bark": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 7>",
+    "owner": "admin",
+    "service": "bark",
+    "name": "my bark <b> *x* @all",
+    "config": {
+     "server": "http://hooks.lan/hook"
+    },
+    "secret_fields_set": [
+     "device_key"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test bark": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new line": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 8>",
+    "owner": "admin",
+    "service": "line",
+    "name": "my line <b> *x* @all",
+    "config": {
+     "to": "U1"
+    },
+    "secret_fields_set": [
+     "access_token",
+     "channel_secret"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test line": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new telegram": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 9>",
+    "owner": "admin",
+    "service": "telegram",
+    "name": "my telegram <b> *x* @all",
+    "config": {
+     "chat_id": "5"
+    },
+    "secret_fields_set": [
+     "bot_token"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test telegram": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "new adapter:custom": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "channel": {
+    "id": "<ch 10>",
+    "owner": "admin",
+    "service": "adapter:custom",
+    "name": "my adapter:custom <b> *x* @all",
+    "config": {
+     "where": "http://hooks.lan/hook/custom"
+    },
+    "secret_fields_set": [
+     "pass"
+    ],
+    "events": [
+     "task.completed"
+    ],
+    "operate": false,
+    "scope": "own",
+    "quiet": "",
+    "digest": 0,
+    "template": "",
+    "enabled": true,
+    "fail_count": 0,
+    "linked": 0,
+    "created_at": "<unix time>",
+    "lang": ""
+   }
+  }
+ },
+ "test adapter:custom": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "",
+   "ok": true
+  }
+ },
+ "test requests": [
+  {
+   "host": "hooks.lan",
+   "method": "POST",
+   "url": "/hook/discord",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"allowed_mentions\":{\"parse\":[]},\"embeds\":[{\"color\":689407,\"description\":\"這個頻道設定正確。\",\"title\":\"Download Center 測試訊息\"}],\"username\":\"Download Center\"}"
+  },
+  {
+   "host": "hooks.lan",
+   "method": "POST",
+   "url": "/hook/slack",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"text\":\"*Download Center 測試訊息*\\n這個頻道設定正確。\"}"
+  },
+  {
+   "host": "hooks.lan",
+   "method": "POST",
+   "url": "/hook",
+   "auth": "Bearer tk",
+   "headers": {
+    "tags": "arrow_down",
+    "title": "=?UTF-8?B?RG93bmxvYWQgQ2VudGVyIOa4rOippuioiuaBrw==?="
+   },
+   "body": "這個頻道設定正確。"
+  },
+  {
+   "host": "hooks.lan",
+   "method": "POST",
+   "url": "/hook/message?token=tk",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"message\":\"這個頻道設定正確。\",\"priority\":5,\"title\":\"Download Center 測試訊息\"}"
+  },
+  {
+   "host": "hooks.lan",
+   "method": "POST",
+   "url": "/hook/push",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"body\":\"這個頻道設定正確。\",\"device_key\":\"dk\",\"group\":\"Download Center\",\"title\":\"Download Center 測試訊息\"}"
+  },
+  {
+   "host": "api.line.me",
+   "method": "POST",
+   "url": "/v2/bot/message/push",
+   "auth": "Bearer at",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"messages\":[{\"text\":\"Download Center 測試訊息\\n這個頻道設定正確。\",\"type\":\"text\"}],\"to\":\"U1\"}"
+  },
+  {
+   "host": "api.telegram.org",
+   "method": "POST",
+   "url": "/bot1:a/sendMessage",
+   "type": "application/json",
+   "headers": {},
+   "body": "{\"chat_id\":\"5\",\"disable_web_page_preview\":true,\"text\":\"Download Center 測試訊息\\n這個頻道設定正確。\"}"
+  },
+  {
+   "host": "hooks.lan",
+   "method": "PUT",
+   "url": "/hook/custom?t=Download+Center+%E6%B8%AC%E8%A9%A6%E8%A8%8A%E6%81%AF",
+   "type": "application/json",
+   "headers": {
+    "x-pass": "pw"
+   },
+   "body": "{\"list\":[\"\",1],\"text\":\"這個頻道設定正確。\"}"
+  }
+ ],
+ "unknown service": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid",
+    "message": "This service is not supported"
+   }
+  }
+ },
+ "no service": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Select a service"
+   }
+  }
+ },
+ "completed requests": {
+  "api.line.me/v2/bot/message/push": "{\"messages\":[{\"text\":\"下載完成：a \\u003cb\\u003e *x* @all \\u0026 _y_.bin\\n500 B\\n位置：Download\\n擁有者：admin\",\"type\":\"text\"}],\"to\":\"U1\"}",
+  "api.telegram.org/bot1:a/sendMessage": "{\"chat_id\":\"5\",\"disable_web_page_preview\":true,\"text\":\"下載完成：a \\u003cb\\u003e *x* @all \\u0026 _y_.bin\\n500 B\\n位置：Download\\n擁有者：admin\"}",
+  "hooks.lan/hook": "500 B\n位置：Download\n擁有者：admin",
+  "hooks.lan/hook/custom?t=%E4%B8%8B%E8%BC%89%E5%AE%8C%E6%88%90%EF%BC%9Aa+%3Cb%3E+%2Ax%2A+%40all+%26+_y_.bin": "{\"list\":[\"a \\u003cb\\u003e *x* @all \\u0026 _y_.bin\",1],\"text\":\"500 B\\n位置：Download\\n擁有者：admin\"}",
+  "hooks.lan/hook/discord": "{\"allowed_mentions\":{\"parse\":[]},\"embeds\":[{\"color\":3458905,\"description\":\"500 B\\n位置：Download\\n擁有者：admin\",\"title\":\"下載完成：a \\\\\\u003cb\\\\\\u003e \\\\*x\\\\* \\\\@all \\u0026 \\\\_y\\\\_.bin\"}],\"username\":\"Download Center\"}",
+  "hooks.lan/hook/message?token=tk": "{\"message\":\"500 B\\n位置：Download\\n擁有者：admin\",\"priority\":5,\"title\":\"下載完成：a \\u003cb\\u003e *x* @all \\u0026 _y_.bin\"}",
+  "hooks.lan/hook/push": "{\"body\":\"500 B\\n位置：Download\\n擁有者：admin\",\"device_key\":\"dk\",\"group\":\"Download Center\",\"title\":\"下載完成：a \\u003cb\\u003e *x* @all \\u0026 _y_.bin\"}",
+  "hooks.lan/hook/slack": "{\"text\":\"*下載完成：a \\u0026lt;b\\u0026gt; *x* @all \\u0026amp; _y_.bin*\\n500 B\\n位置：Download\\n擁有者：admin\"}"
+ },
+ "remove adapter": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "channels after it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "discord",
+    true
+   ],
+   [
+    "slack",
+    true
+   ],
+   [
+    "ntfy",
+    true
+   ],
+   [
+    "gotify",
+    true
+   ],
+   [
+    "bark",
+    true
+   ],
+   [
+    "line",
+    true
+   ],
+   [
+    "telegram",
+    true
+   ],
+   [
+    "adapter:custom",
+    false
+   ]
+  ]
+ },
+ "the tenth channel": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "channel",
+   "secret",
+   "webhook"
+  ]
+ },
+ "the eleventh channel": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "too_many_channels",
+    "message": "An account can have up to 10 notification channels"
+   }
+  }
+ }
+}

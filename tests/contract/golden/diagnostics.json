@@ -1,0 +1,202 @@
+{
+ "codes": [
+  true,
+  true,
+  true
+ ],
+ "a task shows its code": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "diag_code": "<diagnostic code>"
+  }
+ },
+ "not to a tool of the page": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {}
+ },
+ "not to a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {}
+ },
+ "not in the list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   null,
+   null
+  ]
+ },
+ "find a task": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<film>",
+   "removed_at": 0
+  }
+ },
+ "find a removed task": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<removed>",
+   "removed_at": "<unix time>"
+  }
+ },
+ "in capitals": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<film>",
+   "removed_at": 0
+  }
+ },
+ "unknown code": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "no code": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "find a task via webmcp": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "logs via webmcp": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "find a task via link": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "logs via link": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "find a task via widget": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<film>",
+   "removed_at": 0
+  }
+ },
+ "logs via widget": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"DownloadCenter-logs-<version>-<date>.zip\"",
+   "content-type": "application/zip",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "logs: how they are sent": {
+  "status": 200,
+  "type": "application/zip",
+  "name": "attachment; filename=\"DownloadCenter-logs-<version>-<when>.zip\""
+ },
+ "logs: the files": [
+  "DownloadCenter-logs/dc-dl.log.txt",
+  "DownloadCenter-logs/dcd.log.1.txt",
+  "DownloadCenter-logs/dcd.log.txt",
+  "DownloadCenter-logs/kernel-oom.txt",
+  "DownloadCenter-logs/summary.txt",
+  "DownloadCenter-logs/system-log.txt"
+ ]
+}

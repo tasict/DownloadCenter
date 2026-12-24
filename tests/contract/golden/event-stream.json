@@ -1,0 +1,877 @@
+{
+ "to an administrator": [
+  "retry: 5000",
+  ": connected",
+  "",
+  "id: 4",
+  "event: security.token_created",
+  "data: {\"id\":4,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 1>\"}}",
+  "",
+  "id: 5",
+  "event: security.token_created",
+  "data: {\"id\":5,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 2>\"}}",
+  "",
+  "id: 6",
+  "event: security.token_created",
+  "data: {\"id\":6,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 3>\"}}",
+  "",
+  "id: 7",
+  "event: task.added",
+  "data: {\"id\":7,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 8",
+  "event: task.resumed",
+  "data: {\"id\":8,\"type\":\"task.resumed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"by\":\"user\"}}",
+  "",
+  "id: 9",
+  "event: task.started",
+  "data: {\"id\":9,\"type\":\"task.started\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>}}",
+  "",
+  "id: 10",
+  "event: queue.idle",
+  "data: {\"id\":10,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 11",
+  "event: task.completed",
+  "data: {\"id\":11,\"type\":\"task.completed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>}}",
+  "",
+  "id: 12",
+  "event: task.removed",
+  "data: {\"id\":12,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  "id: 13",
+  "event: task.added",
+  "data: {\"id\":13,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 14",
+  "event: task.failed",
+  "data: {\"id\":14,\"type\":\"task.failed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"error\":{\"code\":\"dl_3\",\"message\":\"File not found (404) (status=404)\",\"retryable\":true}}}",
+  "",
+  "id: 15",
+  "event: queue.idle",
+  "data: {\"id\":15,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 16",
+  "event: task.removed",
+  "data: {\"id\":16,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":true}}",
+  "",
+  "id: 17",
+  "event: task.added",
+  "data: {\"id\":17,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 18",
+  "event: task.removed",
+  "data: {\"id\":18,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  "id: 19",
+  "event: task.added",
+  "data: {\"id\":19,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 20",
+  "event: task.removed",
+  "data: {\"id\":20,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  ""
+ ],
+ "to a regular user": [
+  "retry: 5000",
+  ": connected",
+  "",
+  "id: 10",
+  "event: queue.idle",
+  "data: {\"id\":10,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 15",
+  "event: queue.idle",
+  "data: {\"id\":15,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 19",
+  "event: task.added",
+  "data: {\"id\":19,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 20",
+  "event: task.removed",
+  "data: {\"id\":20,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  ""
+ ],
+ "to a token for its owner's tasks": [
+  "retry: 5000",
+  ": connected",
+  "",
+  "id: 4",
+  "event: security.token_created",
+  "data: {\"id\":4,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 1>\"}}",
+  "",
+  "id: 5",
+  "event: security.token_created",
+  "data: {\"id\":5,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 2>\"}}",
+  "",
+  "id: 6",
+  "event: security.token_created",
+  "data: {\"id\":6,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 3>\"}}",
+  "",
+  "id: 10",
+  "event: queue.idle",
+  "data: {\"id\":10,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 15",
+  "event: queue.idle",
+  "data: {\"id\":15,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 17",
+  "event: task.added",
+  "data: {\"id\":17,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 18",
+  "event: task.removed",
+  "data: {\"id\":18,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  ""
+ ],
+ "list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    {
+     "id": 1,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "carol",
+      "token": "<tok 4>"
+     }
+    },
+    {
+     "id": 2,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "admin",
+      "token": "<tok 5>"
+     }
+    },
+    {
+     "id": 3,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "admin",
+      "token": "<tok 6>"
+     }
+    },
+    {
+     "id": 4,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "admin",
+      "token": "<tok 1>"
+     }
+    },
+    {
+     "id": 5,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "admin",
+      "token": "<tok 2>"
+     }
+    },
+    {
+     "id": 6,
+     "type": "security.token_created",
+     "time": "<time+08:00>",
+     "data": {
+      "name": "test",
+      "owner": "admin",
+      "token": "<tok 3>"
+     }
+    },
+    {
+     "id": 7,
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<film>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "id": 8,
+     "type": "task.resumed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<film>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "by": "user"
+     }
+    },
+    {
+     "id": 9,
+     "type": "task.started",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<film>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 3000000,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     }
+    },
+    {
+     "id": 10,
+     "type": "queue.idle",
+     "time": "<time+08:00>"
+    },
+    {
+     "id": 11,
+     "type": "task.completed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<film>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 3000000,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     }
+    },
+    {
+     "id": 12,
+     "type": "task.removed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<film>",
+      "name": "film.bin",
+      "kind": "url",
+      "size": 3000000,
+      "folder": "Download",
+      "duration_s": "<integer>"
+     },
+     "data": {
+      "auto": false,
+      "data_deleted": false
+     }
+    },
+    {
+     "id": 13,
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<gone>",
+      "name": "a <b> &  .bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "id": 14,
+     "type": "task.failed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<gone>",
+      "name": "a <b> &  .bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "error": {
+       "code": "dl_3",
+       "message": "File not found (404) (status=404)",
+       "retryable": true
+      }
+     }
+    },
+    {
+     "id": 15,
+     "type": "queue.idle",
+     "time": "<time+08:00>"
+    },
+    {
+     "id": 16,
+     "type": "task.removed",
+     "time": "<time+08:00>",
+     "owner": "admin",
+     "task": {
+      "id": "<gone>",
+      "name": "a <b> &  .bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "auto": false,
+      "data_deleted": true
+     }
+    },
+    {
+     "id": 17,
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "carol",
+     "task": {
+      "id": "<carol's>",
+      "name": "carol.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "id": 18,
+     "type": "task.removed",
+     "time": "<time+08:00>",
+     "owner": "carol",
+     "task": {
+      "id": "<carol's>",
+      "name": "carol.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "Download",
+      "duration_s": 0
+     },
+     "data": {
+      "auto": false,
+      "data_deleted": false
+     }
+    },
+    {
+     "id": 19,
+     "type": "task.added",
+     "time": "<time+08:00>",
+     "owner": "alice",
+     "task": {
+      "id": "<alice's>",
+      "name": "alice.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "home/Download",
+      "duration_s": 0
+     },
+     "data": {
+      "source": "url"
+     }
+    },
+    {
+     "id": 20,
+     "type": "task.removed",
+     "time": "<time+08:00>",
+     "owner": "alice",
+     "task": {
+      "id": "<alice's>",
+      "name": "alice.bin",
+      "kind": "url",
+      "size": 0,
+      "folder": "home/Download",
+      "duration_s": 0
+     },
+     "data": {
+      "auto": false,
+      "data_deleted": false
+     }
+    }
+   ],
+   "last_id": 20
+  },
+  "raw": "{\"events\":[{\"id\":1,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"carol\",\"token\":\"<tok 4>\"}},{\"id\":2,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 5>\"}},{\"id\":3,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 6>\"}},{\"id\":4,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 1>\"}},{\"id\":5,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 2>\"}},{\"id\":6,\"type\":\"security.token_created\",\"time\":\"<time+08:00>\",\"data\":{\"name\":\"test\",\"owner\":\"admin\",\"token\":\"<tok 3>\"}},{\"id\":7,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}},{\"id\":8,\"type\":\"task.resumed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"by\":\"user\"}},{\"id\":9,\"type\":\"task.started\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>}},{\"id\":10,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"},{\"id\":11,\"type\":\"task.completed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>}},{\"id\":12,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<film>\",\"name\":\"film.bin\",\"kind\":\"url\",\"size\":3000000,\"folder\":\"Download\",\"duration_s\":<integer>},\"data\":{\"auto\":false,\"data_deleted\":false}},{\"id\":13,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}},{\"id\":14,\"type\":\"task.failed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"error\":{\"code\":\"dl_3\",\"message\":\"File not found (404) (status=404)\",\"retryable\":true}}},{\"id\":15,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"},{\"id\":16,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<gone>\",\"name\":\"a \\u003cb\\u003e \\u0026 \\u2028.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":true}},{\"id\":17,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}},{\"id\":18,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"carol\",\"task\":{\"id\":\"<carol's>\",\"name\":\"carol.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}},{\"id\":19,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}},{\"id\":20,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}],\"last_id\":20}\n"
+ },
+ "list: numbers": {
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "last_id": 20
+ },
+ "list ?limit=2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1,
+    2
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?after=2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?after=2&limit=2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    3,
+    4
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?after=-1&limit=1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?limit=-1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?limit=501": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?limit=x": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?after=1.5&limit=1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1
+   ],
+   "last_id": 20
+  }
+ },
+ "list ?after=99999": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [],
+   "last_id": 20
+  }
+ },
+ "list after the last": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [],
+   "last_id": 20
+  }
+ },
+ "list of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    10,
+    15,
+    19,
+    20
+   ],
+   "last_id": 20
+  }
+ },
+ "list of alice, three at a time": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [],
+   "last_id": 20
+  }
+ },
+ "list of a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "events": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    15,
+    17,
+    18
+   ],
+   "last_id": 20
+  }
+ },
+ "going on two events ago": [
+  "id: 19",
+  "event: task.added",
+  "data: {\"id\":19,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 20",
+  "event: task.removed",
+  "data: {\"id\":20,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from the first, a regular user": [
+  "id: 10",
+  "event: queue.idle",
+  "data: {\"id\":10,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 15",
+  "event: queue.idle",
+  "data: {\"id\":15,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 19",
+  "event: task.added",
+  "data: {\"id\":19,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"source\":\"url\"}}",
+  "",
+  "id: 20",
+  "event: task.removed",
+  "data: {\"id\":20,\"type\":\"task.removed\",\"time\":\"<time+08:00>\",\"owner\":\"alice\",\"task\":{\"id\":\"<alice's>\",\"name\":\"alice.bin\",\"kind\":\"url\",\"size\":0,\"folder\":\"home/Download\",\"duration_s\":0},\"data\":{\"auto\":false,\"data_deleted\":false}}",
+  "",
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from 0": [
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from 99999": [
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from the last": [
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from x": [
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "going on from -1": [
+  "retry: 5000",
+  ": connected",
+  "",
+  ""
+ ],
+ "a bad ticket with a token": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "ticket_invalid",
+    "message": "The ticket is invalid or expired"
+   }
+  }
+ },
+ "a session id in the address": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_signed_in",
+    "message": "Sign in first."
+   }
+  }
+ },
+ "another secret": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "value"
+  ]
+ },
+ "good elsewhere only": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ip_allow": [
+    "192.168.7.7"
+   ]
+  }
+ },
+ "with a ticket from before": {
+  "revoked": true,
+  "good elsewhere only": true
+ },
+ "a ticket after half a minute": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "ticket_invalid",
+    "message": "The ticket is invalid or expired"
+   }
+  }
+ },
+ "open before two minutes": {
+  "signed out": true,
+  "privilege withdrawn": true,
+  "token revoked": true,
+  "scope taken away": true,
+  "another secret": true,
+  "good elsewhere only": true,
+  "nothing changed": true,
+  "nothing changed, token": true,
+  "ten of one token": 10
+ },
+ "open after two minutes": {
+  "signed out": false,
+  "privilege withdrawn": false,
+  "token revoked": false,
+  "scope taken away": false,
+  "another secret": true,
+  "good elsewhere only": true,
+  "nothing changed": true,
+  "nothing changed, token": true,
+  "ten of one token": 10
+ },
+ "signs of life": 4,
+ "the end of the stream": [
+  ": ping <unix time>",
+  "",
+  ": ping <unix time>",
+  "",
+  ""
+ ]
+}

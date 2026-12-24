@@ -1,0 +1,1491 @@
+{
+ "peers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": "<integer>",
+   "peers": [
+    {
+     "ip": "10.77.0.2",
+     "port": 27411,
+     "client": "<string>",
+     "down_rate": "<integer>",
+     "up_rate": 0,
+     "seeder": true,
+     "progress": "<number>"
+    }
+   ],
+   "up_rate": 0
+  }
+ },
+ "pack: states": [
+  "downloading",
+  "seeding"
+ ],
+ "pack: the event stream": [
+  "retry: 5000",
+  ": connected",
+  "",
+  "id: 1",
+  "event: task.added",
+  "data: {\"id\":1,\"type\":\"task.added\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<pack>\",\"name\":\"Pack\",\"kind\":\"torrent\",\"size\":500100,\"folder\":\"Download\",\"duration_s\":0},\"data\":{\"source\":\"torrent\"}}",
+  "",
+  "id: 2",
+  "event: task.started",
+  "data: {\"id\":2,\"type\":\"task.started\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<pack>\",\"name\":\"Pack\",\"kind\":\"torrent\",\"size\":500100,\"folder\":\"Download\",\"duration_s\":<integer>}}",
+  "",
+  "id: 3",
+  "event: queue.idle",
+  "data: {\"id\":3,\"type\":\"queue.idle\",\"time\":\"<time+08:00>\"}",
+  "",
+  "id: 4",
+  "event: task.completed",
+  "data: {\"id\":4,\"type\":\"task.completed\",\"time\":\"<time+08:00>\",\"owner\":\"admin\",\"task\":{\"id\":\"<pack>\",\"name\":\"Pack\",\"kind\":\"torrent\",\"size\":500100,\"folder\":\"Download\",\"duration_s\":<integer>}}",
+  "",
+  ""
+ ],
+ "pack: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Files moved"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Download finished; moving files"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added (torrent)"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<pack>",
+    "name": "Pack",
+    "kind": "torrent",
+    "proto": "bt",
+    "source": "Pack.torrent",
+    "owner": "admin",
+    "state": "seeding",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 500100,
+    "done": 500100,
+    "progress": 100,
+    "down_rate": "<integer>",
+    "up_rate": 0,
+    "eta": -1,
+    "peers": "<integer>",
+    "seeds": "<integer>",
+    "ratio": "<number>",
+    "up_total": "<integer>",
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/Pack",
+    "auto_remove": "",
+    "files_total": 3,
+    "files_chosen": 3,
+    "is_folder": true,
+    "comment": "",
+    "engine": "libtorrent",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "peers_known": "<integer>",
+    "no_peers_since": 0,
+    "peer_searches": 0,
+    "metadata_since": 0,
+    "tracker_count": 1,
+    "public_missing": 52,
+    "bitfield": "fffffffe",
+    "pieces": 31
+   },
+   "trackers": null
+  }
+ },
+ "pack: files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "Pack/a.bin",
+     "size": 300000,
+     "done": 300000,
+     "priority": 1
+    },
+    {
+     "index": 1,
+     "path": "Pack/b.bin",
+     "size": 200000,
+     "done": 200000,
+     "priority": 1
+    },
+    {
+     "index": 2,
+     "path": "Pack/sub/c.txt",
+     "size": 100,
+     "done": 100,
+     "priority": 1
+    }
+   ]
+  }
+ },
+ "pack: delivered": {
+  "a.bin": {
+   "owner": "0:0",
+   "mode": "664",
+   "names": 2,
+   "right": true
+  },
+  "b.bin": {
+   "owner": "0:0",
+   "mode": "664",
+   "names": 2,
+   "right": true
+  },
+  "sub": {
+   "owner": "0:0",
+   "mode": "775"
+  },
+  "sub/c.txt": {
+   "owner": "0:0",
+   "mode": "664",
+   "names": 2,
+   "right": true
+  }
+ },
+ "pack: seeds from": [
+  "<hash>.seed"
+ ],
+ "pack: preview": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"b.bin\"; filename*=UTF-8''b.bin",
+   "content-length": "200000",
+   "content-security-policy": "sandbox",
+   "content-type": "application/octet-stream",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "200000",
+   "x-dc-size": "200000"
+  },
+  "bytes": {
+   "length": 200000,
+   "sha1": "459cacadd1ccfebd43e27896f4f3ff26bdd73092"
+  }
+ },
+ "pack: seeded to somebody": true,
+ "pack: remove with its files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "pack: left": {
+  "delivered": null,
+  "staging": []
+ },
+ "complete: states": [
+  "seeding"
+ ],
+ "complete: log": [
+  "Added (torrent)",
+  "Checking the files already in the destination folder",
+  "The files already in the destination folder are used",
+  "Download finished; seeding started"
+ ],
+ "complete: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<complete>",
+   "name": "Complete",
+   "kind": "torrent",
+   "proto": "bt",
+   "source": "Complete.torrent",
+   "owner": "admin",
+   "state": "seeding",
+   "user_paused": false,
+   "sched_paused": false,
+   "wake_time": 0,
+   "position": 1,
+   "size": 500100,
+   "done": 500100,
+   "progress": 100,
+   "down_rate": 0,
+   "up_rate": 0,
+   "eta": -1,
+   "peers": "<integer>",
+   "seeds": "<integer>",
+   "ratio": "<number>",
+   "up_total": "<integer>",
+   "active_secs": 0,
+   "created_at": "<unix time>",
+   "started_at": "<integer>",
+   "finished_at": "<unix time>",
+   "error": null,
+   "folder": "Media",
+   "move_to": "",
+   "location": "Media/Complete",
+   "auto_remove": "",
+   "files_total": 3,
+   "files_chosen": 3,
+   "is_folder": true,
+   "comment": "",
+   "engine": "libtorrent",
+   "sequential": false,
+   "caller": "Download Center",
+   "diag_code": "<diagnostic code>",
+   "peers_known": "<integer>",
+   "no_peers_since": 0,
+   "peer_searches": 0,
+   "metadata_since": 0,
+   "tracker_count": 1,
+   "public_missing": 52,
+   "bitfield": "fffffffe",
+   "pieces": 31
+  }
+ },
+ "complete: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 2,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 2,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "755"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 2,
+    "right": true
+   }
+  },
+  "staging": [
+   "<hash>"
+  ]
+ },
+ "complete: seeded to somebody": true,
+ "complete: remove": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "complete: left": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "755"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   }
+  },
+  "staging": []
+ },
+ "complete: undo": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "complete: after undo": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "error",
+   "error": {
+    "code": "add",
+    "message": "The .torrent file of this task cannot be found"
+   },
+   "location": "Media/Complete"
+  }
+ },
+ "partly: states": [
+  "downloading",
+  "seeding"
+ ],
+ "partly: log": [
+  "Added (torrent)",
+  "Checking the files already in the destination folder",
+  "The files already in the destination folder are used",
+  "Download finished; seeding started"
+ ],
+ "partly: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 2,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "755"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   }
+  },
+  "staging": [
+   "<hash>"
+  ]
+ },
+ "partly: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<partly>",
+   "name": "Partly",
+   "kind": "torrent",
+   "proto": "bt",
+   "source": "Partly.torrent",
+   "owner": "admin",
+   "state": "seeding",
+   "user_paused": false,
+   "sched_paused": false,
+   "wake_time": 0,
+   "position": 1,
+   "size": 500100,
+   "done": 500100,
+   "progress": 100,
+   "down_rate": "<integer>",
+   "up_rate": 0,
+   "eta": -1,
+   "peers": "<integer>",
+   "seeds": "<integer>",
+   "ratio": "<number>",
+   "up_total": "<integer>",
+   "active_secs": "<integer>",
+   "created_at": "<unix time>",
+   "started_at": "<integer>",
+   "finished_at": "<unix time>",
+   "error": null,
+   "folder": "Media",
+   "move_to": "",
+   "location": "Media/Partly",
+   "auto_remove": "",
+   "files_total": 3,
+   "files_chosen": 3,
+   "is_folder": true,
+   "comment": "",
+   "engine": "libtorrent",
+   "sequential": false,
+   "caller": "Download Center",
+   "diag_code": "<diagnostic code>",
+   "peers_known": "<integer>",
+   "no_peers_since": 0,
+   "peer_searches": 0,
+   "metadata_since": 0,
+   "tracker_count": 1,
+   "public_missing": 52,
+   "bitfield": "fffffffe",
+   "pieces": 31
+  }
+ },
+ "changed: remove while it is moved": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "task_moving",
+    "message": "The files of this task are being moved. Try again when the move has finished."
+   }
+  }
+ },
+ "changed: states": [
+  "downloading",
+  "seeding"
+ ],
+ "changed: log": [
+  "Added (torrent)",
+  "Checking the files already in the destination folder",
+  "Download finished; moving files",
+  "Files moved"
+ ],
+ "changed: files": {
+  "before": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": false
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "755"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "644",
+    "names": 1,
+    "right": true
+   }
+  },
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "775"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   }
+  }
+ },
+ "changed: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "name": "Changed",
+   "location": "Media/Changed (1)"
+  }
+ },
+ "changed: preview": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"b.bin\"; filename*=UTF-8''b.bin",
+   "content-length": "200000",
+   "content-security-policy": "sandbox",
+   "content-type": "application/octet-stream",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "200000",
+   "x-dc-size": "200000"
+  },
+  "about": "the file that was there"
+ },
+ "changed: remove with its files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "changed: left": [
+  "Changed",
+  "Complete",
+  "Partly"
+ ],
+ "chosen: file list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "<chosen>",
+   "state": "ready",
+   "torrent": {
+    "comment": "",
+    "files": [
+     {
+      "index": 0,
+      "path": "Chosen/a.bin",
+      "size": 300000
+     },
+     {
+      "index": 1,
+      "path": "Chosen/b.bin",
+      "size": 200000
+     },
+     {
+      "index": 2,
+      "path": "Chosen/sub/c.txt",
+      "size": 100
+     }
+    ],
+    "infohash": "<chosen>",
+    "is_folder": true,
+    "name": "Chosen",
+    "private": false,
+    "size": 500100,
+    "trackers": 1
+   }
+  }
+ },
+ "chosen: add": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<chosen>",
+   "merged": false,
+   "name": "Chosen",
+   "results": [
+    {
+     "source": "magnet:?xt=urn:btih:<chosen>&dn=Chosen&tr=http%3A%2F%2Ftracker.lan%3A8000%2Fswarm%2Fannounce",
+     "id": "<chosen>",
+     "name": "Chosen"
+    }
+   ]
+  }
+ },
+ "chosen: states": [
+  "downloading",
+  "seeding"
+ ],
+ "chosen: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "1002:100",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   }
+  },
+  "staging": [
+   "<hash>.seed"
+  ]
+ },
+ "chosen: list of files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "Chosen/a.bin",
+     "size": 300000,
+     "done": 300000,
+     "priority": 1
+    },
+    {
+     "index": 1,
+     "path": "Chosen/b.bin",
+     "size": 200000,
+     "done": 11296,
+     "priority": 0
+    },
+    {
+     "index": 2,
+     "path": "Chosen/sub/c.txt",
+     "size": 100,
+     "done": 0,
+     "priority": 0
+    }
+   ]
+  }
+ },
+ "chosen: the rest too": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "chosen: find peers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "refreshed": true
+  }
+ },
+ "chosen: files after it": {
+  "delivered": {
+   "a.bin": {
+    "owner": "1002:100",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "1002:100",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   },
+   "sub": {
+    "owner": "1002:100",
+    "mode": "775"
+   },
+   "sub/c.txt": {
+    "owner": "1002:100",
+    "mode": "664",
+    "names": 2,
+    "right": true
+   }
+  },
+  "staging": [
+   "<hash>.seed"
+  ]
+ },
+ "chosen: log": [
+  "Added (torrent)",
+  "Download finished; moving files",
+  "Files moved",
+  "Looked for peers again",
+  "Download finished; seeding started"
+ ],
+ "private files: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "600",
+    "names": 2,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "600",
+    "names": 2,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "755"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "600",
+    "names": 2,
+    "right": true
+   }
+  },
+  "staging": [
+   "<hash>"
+  ]
+ },
+ "private files: log": [
+  "Added (torrent)",
+  "Checking the files already in the destination folder",
+  "The files already in the destination folder are used",
+  "Download finished; seeding started"
+ ],
+ "magnet: add": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<magnet>",
+   "merged": false,
+   "name": "",
+   "results": [
+    {
+     "source": "magnet:?xt=urn:btih:<magnet>",
+     "id": "<magnet>",
+     "name": ""
+    }
+   ]
+  }
+ },
+ "magnet: before its file list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "health": "<object>",
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Added (magnet link)"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<magnet>",
+    "name": "",
+    "kind": "magnet",
+    "proto": "bt",
+    "source": "magnet:?xt=urn:btih:<magnet>",
+    "owner": "admin",
+    "state": "metadata",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 3,
+    "size": 0,
+    "done": 0,
+    "progress": 0,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": "<integer>",
+    "seeds": "<integer>",
+    "ratio": "<number>",
+    "up_total": "<integer>",
+    "active_secs": 0,
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": 0,
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "@DownloadCenterTemp/<magnet>",
+    "in_temp": true,
+    "auto_remove": "",
+    "files_total": 0,
+    "files_chosen": 0,
+    "is_folder": false,
+    "comment": "",
+    "engine": "libtorrent",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "peers_known": "<integer>",
+    "no_peers_since": "<unix time>",
+    "peer_searches": 0,
+    "metadata_since": "<integer>",
+    "tracker_count": 0,
+    "public_missing": 52,
+    "source_health": "ok"
+   },
+   "trackers": null
+  }
+ },
+ "magnet: trackers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 1,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "magnet: states": [
+  "metadata",
+  "downloading",
+  "seeding"
+ ],
+ "magnet: log": [
+  "Added (magnet link)",
+  "Added 1 trackers",
+  "Set the largest video to high priority: Magnet/film.mkv",
+  "Download finished; moving files",
+  "Files moved"
+ ],
+ "magnet: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<magnet>",
+   "name": "Magnet",
+   "kind": "magnet",
+   "proto": "bt",
+   "source": "magnet:?xt=urn:btih:<magnet>",
+   "owner": "admin",
+   "state": "seeding",
+   "user_paused": false,
+   "sched_paused": false,
+   "wake_time": 0,
+   "position": 3,
+   "size": 400050,
+   "done": 400050,
+   "progress": 100,
+   "down_rate": "<integer>",
+   "up_rate": 0,
+   "eta": -1,
+   "peers": "<integer>",
+   "seeds": "<integer>",
+   "ratio": "<number>",
+   "up_total": "<integer>",
+   "active_secs": "<integer>",
+   "created_at": "<unix time>",
+   "started_at": "<integer>",
+   "finished_at": "<unix time>",
+   "error": null,
+   "folder": "Download",
+   "move_to": "",
+   "location": "Download/Magnet",
+   "auto_remove": "",
+   "files_total": 2,
+   "files_chosen": 2,
+   "is_folder": true,
+   "comment": "",
+   "engine": "libtorrent",
+   "sequential": false,
+   "caller": "Download Center",
+   "diag_code": "<diagnostic code>",
+   "peers_known": "<integer>",
+   "no_peers_since": 0,
+   "peer_searches": 0,
+   "metadata_since": 0,
+   "tracker_count": 1,
+   "public_missing": 52,
+   "bitfield": "ffffff8",
+   "pieces": 25
+  }
+ },
+ "magnet: files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "Magnet/film.mkv",
+     "size": 400000,
+     "done": 400000,
+     "priority": 7
+    },
+    {
+     "index": 1,
+     "path": "Magnet/film.srt",
+     "size": 50,
+     "done": 50,
+     "priority": 4
+    }
+   ]
+  }
+ },
+ "magnet: delivered": {
+  "film.mkv": {
+   "owner": "0:0",
+   "mode": "664",
+   "names": 2,
+   "right": true
+  },
+  "film.srt": {
+   "owner": "0:0",
+   "mode": "664",
+   "names": 2,
+   "right": true
+  }
+ },
+ "shared: states": [
+  "seeding",
+  "done"
+ ],
+ "shared: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "775"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   }
+  },
+  "staging": []
+ },
+ "gone after: states": [
+  "seeding",
+  "done",
+  "gone"
+ ],
+ "gone after: files": {
+  "delivered": {
+   "a.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   },
+   "b.bin": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   },
+   "sub": {
+    "owner": "0:0",
+    "mode": "775"
+   },
+   "sub/c.txt": {
+    "owner": "0:0",
+    "mode": "664",
+    "names": 1,
+    "right": true
+   }
+  },
+  "staging": []
+ },
+ "shared: detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Files moved"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Download finished; moving files"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added (torrent)"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<shared>",
+    "name": "Shared",
+    "kind": "torrent",
+    "proto": "bt",
+    "source": "Shared.torrent",
+    "owner": "admin",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 4,
+    "size": 500100,
+    "done": 500100,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": "<number>",
+    "up_total": "<integer>",
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/Shared",
+    "auto_remove": "",
+    "files_total": 3,
+    "files_chosen": 3,
+    "is_folder": true,
+    "comment": "",
+    "engine": "libtorrent",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "peers_known": "<integer>",
+    "no_peers_since": 0,
+    "peer_searches": 0,
+    "metadata_since": 0,
+    "tracker_count": 1,
+    "public_missing": 52,
+    "bitfield": "fffffffe",
+    "pieces": 31
+   },
+   "trackers": null
+  }
+ },
+ "shared: without its last file": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "shared: files after it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "Shared/a.bin",
+     "size": 300000,
+     "done": 300000,
+     "priority": 1
+    },
+    {
+     "index": 1,
+     "path": "Shared/b.bin",
+     "size": 200000,
+     "done": 200000,
+     "priority": 1
+    },
+    {
+     "index": 2,
+     "path": "Shared/sub/c.txt",
+     "size": 100,
+     "done": 100,
+     "priority": 0
+    }
+   ]
+  }
+ },
+ "shared: with all again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "shared: no file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Select at least one file"
+   }
+  }
+ },
+ "shared: state after it": {
+  "state": "done"
+ },
+ "history": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "Gone after",
+    "done"
+   ],
+   [
+    "Private files",
+    "seeding"
+   ],
+   [
+    "Changed",
+    "seeding"
+   ],
+   [
+    "Complete",
+    "error"
+   ],
+   [
+    "Pack",
+    "seeding"
+   ]
+  ]
+ },
+ "events": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   [
+    "task.added",
+    "Pack",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.started",
+    "Pack"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Pack"
+   ],
+   [
+    "task.removed",
+    "Pack",
+    {
+     "auto": false,
+     "data_deleted": true
+    }
+   ],
+   [
+    "task.added",
+    "Complete",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.completed",
+    "Complete"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.removed",
+    "Complete",
+    {
+     "auto": false,
+     "data_deleted": false
+    }
+   ],
+   [
+    "task.failed",
+    "Complete",
+    {
+     "error": {
+      "code": "add",
+      "message": "The .torrent file of this task cannot be found",
+      "retryable": true
+     }
+    }
+   ],
+   [
+    "task.removed",
+    "Complete",
+    {
+     "auto": false,
+     "data_deleted": false
+    }
+   ],
+   [
+    "task.added",
+    "Partly",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.started",
+    "Partly"
+   ],
+   [
+    "task.completed",
+    "Partly"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.added",
+    "Changed",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.started",
+    "Changed"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Changed"
+   ],
+   [
+    "task.removed",
+    "Changed",
+    {
+     "auto": false,
+     "data_deleted": true
+    }
+   ],
+   [
+    "task.added",
+    "Chosen",
+    {
+     "source": "magnet"
+    }
+   ],
+   [
+    "task.started",
+    "Chosen"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Chosen"
+   ],
+   [
+    "task.completed",
+    "Chosen"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.added",
+    "Private files",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.completed",
+    "Private files"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.removed",
+    "Private files",
+    {
+     "auto": false,
+     "data_deleted": false
+    }
+   ],
+   [
+    "task.added",
+    "",
+    {
+     "source": "magnet"
+    }
+   ],
+   [
+    "task.started",
+    "Magnet"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Magnet"
+   ],
+   [
+    "task.added",
+    "Shared",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.started",
+    "Shared"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Shared"
+   ],
+   [
+    "task.seeding_finished",
+    "Shared",
+    {
+     "ratio": "<number>"
+    }
+   ],
+   [
+    "task.added",
+    "Gone after",
+    {
+     "source": "torrent"
+    }
+   ],
+   [
+    "task.started",
+    "Gone after"
+   ],
+   [
+    "queue.idle"
+   ],
+   [
+    "task.completed",
+    "Gone after"
+   ],
+   [
+    "task.seeding_finished",
+    "Gone after",
+    {
+     "ratio": "<number>"
+    }
+   ],
+   [
+    "task.removed",
+    "Gone after",
+    {
+     "auto": true,
+     "data_deleted": false
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1187 @@
+{
+ "before a check": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": true,
+   "prerelease": false,
+   "skip": "",
+   "checked_at": 0,
+   "latest": null,
+   "available": false,
+   "releases": [],
+   "job": {
+    "phase": ""
+   },
+   "last": null
+  }
+ },
+ "install: before a check": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "check: status 500": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_check_failed",
+    "message": "Could not get update information"
+   }
+  }
+ },
+ "after status 500": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 500",
+   "latest": null,
+   "available": false,
+   "releases": []
+  }
+ },
+ "check: another schema": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_check_failed",
+    "message": "Could not get update information"
+   }
+  }
+ },
+ "after another schema": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "check_error": "unknown updates.json schema 2",
+   "latest": null,
+   "available": false,
+   "releases": []
+  }
+ },
+ "check: no JSON": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_check_failed",
+    "message": "Could not get update information"
+   }
+  }
+ },
+ "check": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": true,
+   "prerelease": false,
+   "skip": "",
+   "checked_at": "<unix time>",
+   "latest": {
+    "version": "99.1.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.1.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.1.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.1.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "99.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.0.0",
+     "schema": 1,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "<version>",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of <version>",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v<version>",
+     "schema": 6,
+     "relation": "current",
+     "size": 12345678,
+     "installable": false,
+     "needs_restore": false
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 1.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": true
+    },
+    {
+     "version": "0.9.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 0.9.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v0.9.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 0,
+     "installable": false,
+     "needs_restore": true
+    }
+   ],
+   "job": {
+    "phase": ""
+   },
+   "last": null
+  }
+ },
+ "check: gone again": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_check_failed",
+    "message": "Could not get update information"
+   }
+  }
+ },
+ "the list from before stays": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": "99.1.0",
+   "available": true,
+   "releases": [
+    [
+     "99.1.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.0.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "<version>",
+     "current",
+     false,
+     false,
+     false,
+     null
+    ],
+    [
+     "1.0.0",
+     "older",
+     true,
+     false,
+     true,
+     null
+    ],
+    [
+     "0.9.0",
+     "older",
+     false,
+     false,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "settings: nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "auto_check": true,
+   "prerelease": false,
+   "skip": "",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": "99.1.0",
+   "available": true,
+   "releases": [
+    [
+     "99.1.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.0.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "<version>",
+     "current",
+     false,
+     false,
+     false,
+     null
+    ],
+    [
+     "1.0.0",
+     "older",
+     true,
+     false,
+     true,
+     null
+    ],
+    [
+     "0.9.0",
+     "older",
+     false,
+     false,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "settings: with test versions": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "auto_check": true,
+   "prerelease": true,
+   "skip": "",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": "99.2.0-beta1",
+   "available": true,
+   "releases": [
+    [
+     "99.2.0-beta1",
+     "newer",
+     true,
+     true,
+     false,
+     null
+    ],
+    [
+     "99.1.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.0.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "<version>",
+     "current",
+     false,
+     false,
+     false,
+     null
+    ],
+    [
+     "1.5.0-rc1",
+     "older",
+     true,
+     true,
+     false,
+     null
+    ],
+    [
+     "1.0.0",
+     "older",
+     true,
+     false,
+     true,
+     null
+    ],
+    [
+     "0.9.0",
+     "older",
+     false,
+     false,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "settings: skip the newest": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "auto_check": true,
+   "prerelease": true,
+   "skip": "99.2.0-beta1",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": "99.2.0-beta1",
+   "available": false,
+   "releases": [
+    [
+     "99.2.0-beta1",
+     "newer",
+     true,
+     true,
+     false,
+     null
+    ],
+    [
+     "99.1.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.0.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "<version>",
+     "current",
+     false,
+     false,
+     false,
+     null
+    ],
+    [
+     "1.5.0-rc1",
+     "older",
+     true,
+     true,
+     false,
+     null
+    ],
+    [
+     "1.0.0",
+     "older",
+     true,
+     false,
+     true,
+     null
+    ],
+    [
+     "0.9.0",
+     "older",
+     false,
+     false,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "settings: skip anything": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "auto_check": false,
+   "prerelease": false,
+   "skip": "x",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": "99.1.0",
+   "available": true,
+   "releases": [
+    [
+     "99.1.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.0.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "<version>",
+     "current",
+     false,
+     false,
+     false,
+     null
+    ],
+    [
+     "1.0.0",
+     "older",
+     true,
+     false,
+     true,
+     null
+    ],
+    [
+     "0.9.0",
+     "older",
+     false,
+     false,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "settings: of a wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "settings: no JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "install: nothing": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install: no JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "install: not in the list": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install: no version": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install: an entry without a version number": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_not_found",
+    "message": "Version not found"
+   }
+  }
+ },
+ "install: no package": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_no_package",
+    "message": "This version has no package for this NAS"
+   }
+  }
+ },
+ "install: the one that runs": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_same",
+    "message": "This version is already installed"
+   }
+  }
+ },
+ "install: older, without a backup": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_no_backup",
+    "message": "Going back to this version needs a database backup from that time, and there is none"
+   }
+  }
+ },
+ "with a backup that is empty": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "version": "1.0.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 1.0.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+    "schema": 1,
+    "relation": "older",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": true,
+    "backup_at": 1600000000
+   }
+  ]
+ },
+ "with a backup": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "version": "1.0.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 1.0.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+    "schema": 1,
+    "relation": "older",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": true,
+    "backup_at": 1600000000
+   }
+  ]
+ },
+ "install: older, its database not wanted": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_restore_required",
+    "message": "Going back to this version needs the database backup from that time restored"
+   }
+  }
+ },
+ "job: none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": ""
+  }
+ },
+ "install: newer": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": false,
+   "prerelease": false,
+   "skip": "x",
+   "checked_at": "<unix time>",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": {
+    "version": "99.1.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.1.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.1.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.1.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "99.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.0.0",
+     "schema": 1,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "<version>",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of <version>",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v<version>",
+     "schema": 6,
+     "relation": "current",
+     "size": 12345678,
+     "installable": false,
+     "needs_restore": false
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 1.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": true,
+     "backup_at": 1600000000
+    },
+    {
+     "version": "0.9.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 0.9.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v0.9.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 0,
+     "installable": false,
+     "needs_restore": true,
+     "backup_at": 1600000000
+    }
+   ],
+   "job": {
+    "phase": "download",
+    "target": "99.1.0",
+    "total": 12345678,
+    "elapsed": "<integer>"
+   },
+   "last": null
+  }
+ },
+ "install: a second one": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_busy",
+    "message": "An update is already running"
+   }
+  }
+ },
+ "job: under way": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": "download",
+   "target": "99.1.0",
+   "total": 12345678,
+   "elapsed": "<integer>"
+  }
+ },
+ "job: a wrong signature": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": "failed",
+   "target": "99.1.0",
+   "total": 12345678,
+   "error": "signature",
+   "detail": "SHA256SUMS.sig does not match SHA256SUMS",
+   "at": "<unix time>"
+  }
+ },
+ "install: files that are not there": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": false,
+   "prerelease": false,
+   "skip": "x",
+   "checked_at": "<unix time>",
+   "check_error": "https://tasict.github.io/DownloadCenter/updates.json: HTTP 404",
+   "latest": {
+    "version": "99.1.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.1.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.1.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.1.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.1.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "99.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.0.0",
+     "schema": 1,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "<version>",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of <version>",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v<version>",
+     "schema": 6,
+     "relation": "current",
+     "size": 12345678,
+     "installable": false,
+     "needs_restore": false
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 1.0.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v1.0.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": true,
+     "backup_at": 1600000000
+    },
+    {
+     "version": "0.9.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 0.9.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v0.9.0",
+     "schema": 1,
+     "relation": "older",
+     "size": 0,
+     "installable": false,
+     "needs_restore": true,
+     "backup_at": 1600000000
+    }
+   ],
+   "job": {
+    "phase": "download",
+    "target": "99.0.0",
+    "total": 12345678,
+    "elapsed": "<integer>"
+   },
+   "last": null
+  }
+ },
+ "job: no files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": "failed",
+   "target": "99.0.0",
+   "total": 12345678,
+   "error": "download",
+   "detail": "https://github.com/tasict/DownloadCenter/releases/download/v99.0.0/SHA256SUMS: HTTP 404",
+   "at": "<unix time>"
+  }
+ },
+ "nothing was put aside": [],
+ "check: files from elsewhere": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "latest": "99.3.0",
+   "available": true,
+   "releases": [
+    [
+     "99.3.0",
+     "newer",
+     true,
+     false,
+     false,
+     null
+    ],
+    [
+     "99.4.0",
+     "newer",
+     false,
+     false,
+     false,
+     null
+    ]
+   ]
+  }
+ },
+ "install: a package from elsewhere": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "update_no_package",
+    "message": "This version has no package for this NAS"
+   }
+  }
+ },
+ "install: a list of files from elsewhere": {
+  "status": 202,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": false,
+   "prerelease": false,
+   "skip": "x",
+   "checked_at": "<unix time>",
+   "latest": {
+    "version": "99.3.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.3.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.3.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 12345678,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.3.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.3.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.3.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 12345678,
+     "installable": true,
+     "needs_restore": false
+    },
+    {
+     "version": "99.4.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.4.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.4.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 1,
+     "installable": false,
+     "needs_restore": false
+    }
+   ],
+   "job": {
+    "phase": "download",
+    "target": "99.3.0",
+    "total": 12345678,
+    "elapsed": "<integer>"
+   },
+   "last": null
+  }
+ },
+ "job: a list of files from elsewhere": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "phase": "failed",
+   "target": "99.3.0",
+   "total": 12345678,
+   "error": "download",
+   "detail": "release files outside the project's releases",
+   "at": "<unix time>"
+  }
+ },
+ "another list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "current": "<version>",
+   "arch": "x86_64",
+   "schema": 2,
+   "auto_check": false,
+   "prerelease": false,
+   "skip": "x",
+   "checked_at": "<unix time>",
+   "feed": "http://files.lan/s/feed.json",
+   "latest": {
+    "version": "99.4.0",
+    "date": "2026-12-01",
+    "prerelease": false,
+    "notes": "Notes of 99.4.0",
+    "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.4.0",
+    "schema": 6,
+    "relation": "newer",
+    "size": 1,
+    "installable": true,
+    "needs_restore": false
+   },
+   "available": true,
+   "releases": [
+    {
+     "version": "99.4.0",
+     "date": "2026-12-01",
+     "prerelease": false,
+     "notes": "Notes of 99.4.0",
+     "url": "https://github.com/tasict/DownloadCenter/releases/tag/v99.4.0",
+     "schema": 6,
+     "relation": "newer",
+     "size": 1,
+     "installable": true,
+     "needs_restore": false
+    }
+   ],
+   "job": {
+    "phase": ""
+   },
+   "last": null
+  }
+ }
+}

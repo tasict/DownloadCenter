@@ -1,0 +1,1171 @@
+{
+ "1fichier: premium": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<1fichier account>",
+    "owner": "admin",
+    "kind": "1fichier",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "expires_at": 4071006245,
+     "plan": "Premium",
+     "premium": true,
+     "traffic_left": -1,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "1fichier: what it was asked": [
+  {
+   "method": "POST",
+   "host": "api.1fichier.com",
+   "url": "/v1/user/info.cgi",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "type": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": "{}"
+  }
+ ],
+ "1fichier: premium, by the time alone": {
+  "status": 200,
+  "info": {
+   "expires_at": 4071006245,
+   "plan": "Premium",
+   "premium": true,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: credits left": {
+  "status": 200,
+  "info": {
+   "expires_at": 0,
+   "plan": "Access",
+   "premium": true,
+   "traffic_left": 1610612736,
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: free": {
+  "status": 200,
+  "info": {
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: over": {
+  "status": 200,
+  "info": {
+   "error": "File-hosting account expired. Update it under Settings › Site accounts",
+   "expires_at": 1577934245,
+   "plan": "Premium",
+   "premium": true,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: wrong key": {
+  "status": 200,
+  "info": {
+   "error": "File-hosting account verification failed. Check the user name and password or API key",
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: a refusal": {
+  "status": 200,
+  "info": {
+   "error": "1fichier: Something new #42",
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: flood": {
+  "status": 200,
+  "info": {
+   "error": "The file-hosting site cannot provide a download address right now. Try again later",
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: no JSON": {
+  "status": 200,
+  "info": {
+   "error": "Invalid response from the file-hosting site (HTTP 200)",
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: empty": {
+  "status": 200,
+  "info": {
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "1fichier: an error page": {
+  "status": 200,
+  "info": {
+   "error": "Invalid response from the file-hosting site (HTTP 500)",
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: premium": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<rapidgator account>",
+    "owner": "admin",
+    "kind": "rapidgator",
+    "host": "",
+    "username": "me@example.com",
+    "enabled": true,
+    "info": {
+     "expires_at": 4071006245,
+     "plan": "Premium",
+     "premium": true,
+     "traffic_left": 1234567,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "rapidgator: what it was asked": [
+  {
+   "method": "GET",
+   "host": "rapidgator.net",
+   "url": "/api/v2/user/login?login=me%40example.com&password=KEY+1",
+   "accept": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "rapidgator: free": {
+  "status": 200,
+  "info": {
+   "error": "This Rapidgator account is not Premium and cannot download",
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: no user": {
+  "status": 200,
+  "info": {
+   "error": "This Rapidgator account is not Premium and cannot download",
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: wrong password": {
+  "status": 200,
+  "info": {
+   "error": "File-hosting account verification failed. Check the user name and password or API key",
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: another refusal": {
+  "status": 200,
+  "info": {
+   "error": "Rapidgator: Under maintenance",
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: without a word": {
+  "status": 200,
+  "info": {
+   "error": "Rapidgator: Error 503",
+   "verified_at": "<unix time>"
+  }
+ },
+ "realdebrid: premium": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<realdebrid account>",
+    "owner": "admin",
+    "kind": "realdebrid",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "expires_at": 4071006245,
+     "plan": "Premium",
+     "premium": true,
+     "traffic_left": -1,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "realdebrid: what it was asked": [
+  {
+   "method": "GET",
+   "host": "api.real-debrid.com",
+   "url": "/rest/1.0/user",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "realdebrid: free": {
+  "status": 200,
+  "info": {
+   "error": "This Real-Debrid account has no Premium and cannot download",
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "realdebrid: wrong token": {
+  "status": 200,
+  "info": {
+   "error": "File-hosting account verification failed. Check the user name and password or API key",
+   "verified_at": "<unix time>"
+  }
+ },
+ "realdebrid: another refusal": {
+  "status": 200,
+  "info": {
+   "error": "Real-Debrid: service_unavailable",
+   "verified_at": "<unix time>"
+  }
+ },
+ "realdebrid: without a word": {
+  "status": 200,
+  "info": {
+   "error": "Real-Debrid: HTTP 500",
+   "verified_at": "<unix time>"
+  }
+ },
+ "alldebrid: premium": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<alldebrid account>",
+    "owner": "admin",
+    "kind": "alldebrid",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "expires_at": 4071006245,
+     "plan": "Premium",
+     "premium": true,
+     "traffic_left": -1,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "alldebrid: what it was asked": [
+  {
+   "method": "GET",
+   "host": "api.alldebrid.com",
+   "url": "/v4/user?agent=DownloadCenter&apikey=KEY+1",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "alldebrid: free": {
+  "status": 200,
+  "info": {
+   "error": "This AllDebrid account has no Premium and cannot download",
+   "expires_at": 0,
+   "plan": "Free",
+   "premium": false,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "alldebrid: wrong key": {
+  "status": 200,
+  "info": {
+   "error": "File-hosting account verification failed. Check the user name and password or API key",
+   "verified_at": "<unix time>"
+  }
+ },
+ "alldebrid: another refusal": {
+  "status": 200,
+  "info": {
+   "error": "AllDebrid: Something new",
+   "verified_at": "<unix time>"
+  }
+ },
+ "alldebrid: without a word": {
+  "status": 200,
+  "info": {
+   "error": "AllDebrid: Unknown error",
+   "verified_at": "<unix time>"
+  }
+ },
+ "cookies: good": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<cookies account, good>",
+    "owner": "admin",
+    "kind": "cookies",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "cookies": 3,
+     "domains": [
+      "files.example.com"
+     ],
+     "expires_at": 4070908800,
+     "plan": "Cookie",
+     "premium": true,
+     "traffic_left": -1,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "cookies: old": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<cookies account, old>",
+    "owner": "admin",
+    "kind": "cookies",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "cookies": 0,
+     "domains": null,
+     "error": "All cookies have expired. Export them again",
+     "expires_at": 0,
+     "plan": "Cookie",
+     "premium": false,
+     "traffic_left": -1,
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "cookies: no jar": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<cookies account, no jar>",
+    "owner": "admin",
+    "kind": "cookies",
+    "host": "",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "error": "Cannot understand this cookies.txt. Export it in Netscape format",
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "1fichier link": {
+  "added": {
+   "name": "Given name.bin"
+  },
+  "state": "done",
+  "name": "Given name.bin",
+  "size": 2000,
+  "error": null,
+  "source": "https://1fichier.com/?abcdefghij"
+ },
+ "1fichier link: what was asked": [
+  {
+   "method": "GET",
+   "host": "api.real-debrid.com",
+   "url": "/rest/1.0/hosts/domains",
+   "accept": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "host": "api.alldebrid.com",
+   "url": "/v4/hosts/domains?agent=DownloadCenter&apikey=KEY+1",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "POST",
+   "host": "api.1fichier.com",
+   "url": "/v1/download/get_token.cgi",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "type": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": "{\"url\":\"https://1fichier.com/?abcdefghij\"}"
+  },
+  {
+   "method": "POST",
+   "host": "api.1fichier.com",
+   "url": "/v1/file/info.cgi",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "type": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": "{\"url\":\"https://1fichier.com/?abcdefghij\"}"
+  },
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/2000/one.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "an account of another kind by its id: rapidgator": {
+  "added": {
+   "name": "other.bin"
+  },
+  "state": "done",
+  "name": "other.bin",
+  "size": 50,
+  "error": null,
+  "source": "http://files.lan/f/50/other.bin"
+ },
+ "an account of another kind by its id: rapidgator: what was asked": [
+  {
+   "method": "GET",
+   "host": "files.lan",
+   "url": "/f/50/other.bin",
+   "accept": "*/*",
+   "authorization": "Basic bWVAZXhhbXBsZS5jb206S0VZIDE=",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "an account of another kind by its id: cookies": {
+  "added": {
+   "name": "other.bin"
+  },
+  "state": "done",
+  "name": "other.bin",
+  "size": 50,
+  "error": null,
+  "source": "http://files.lan/f/50/other.bin"
+ },
+ "an account of another kind by its id: cookies: what was asked": [
+  {
+   "method": "GET",
+   "host": "files.lan",
+   "url": "/f/50/other.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "1fichier link of an account without one": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Free downloads that require a captcha or a countdown are not supported. Add a file-hosting account for this site under Settings › Site accounts"
+   }
+  }
+ },
+ "1fichier link: missing": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "1fichier link: premium only": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "File-hosting account expired. Update it under Settings › Site accounts"
+   }
+  }
+ },
+ "1fichier link: flood": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting site cannot provide a download address right now. Try again later"
+   }
+  }
+ },
+ "1fichier link: no credit": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting account has used up today's traffic"
+   }
+  }
+ },
+ "1fichier link: wrong key": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "File-hosting account verification failed. Check the user name and password or API key"
+   }
+  }
+ },
+ "1fichier link: other": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "1fichier: Oops"
+   }
+  }
+ },
+ "1fichier link: without a word": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "1fichier: HTTP 500"
+   }
+  }
+ },
+ "1fichier: the account after that": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "error": "The file-hosting account has used up today's traffic",
+    "expires_at": 4071006245,
+    "plan": "Premium",
+    "premium": false,
+    "traffic_left": 0,
+    "verified_at": "<unix time>"
+   }
+  ]
+ },
+ "rapidgator link": {
+  "added": {
+   "name": "From Rapidgator.bin"
+  },
+  "state": "done",
+  "name": "From Rapidgator.bin",
+  "size": 2000,
+  "error": null,
+  "source": "https://rapidgator.net/file/0123456789abcdef/x.rar.html"
+ },
+ "rapidgator link: what was asked": [
+  {
+   "method": "GET",
+   "host": "rapidgator.net",
+   "url": "/api/v2/file/download?file_id=0123456789abcdef&token=T1",
+   "accept": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "host": "rapidgator.net",
+   "url": "/api/v2/file/info?file_id=0123456789abcdef&token=T1",
+   "accept": "application/json",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/2000/two.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "rapidgator link: no file in it": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "rapidgator link: missing": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "rapidgator link: traffic used up": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting account has used up today's traffic"
+   }
+  }
+ },
+ "rapidgator link: session over twice": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "File-hosting account verification failed. Check the user name and password or API key"
+   }
+  }
+ },
+ "realdebrid link": {
+  "added": {
+   "name": "From Real-Debrid.bin"
+  },
+  "state": "done",
+  "name": "From Real-Debrid.bin",
+  "size": 2000,
+  "error": null,
+  "source": "https://two.example.net/file/1"
+ },
+ "realdebrid link: what was asked": [
+  {
+   "method": "POST",
+   "host": "api.real-debrid.com",
+   "url": "/rest/1.0/unrestrict/link",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "type": "application/x-www-form-urlencoded",
+   "agent": "DownloadCenter/1.0",
+   "body": "link=https%3A%2F%2Ftwo.example.net%2Ffile%2F1"
+  },
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/2000/three.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "realdebrid link: missing": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "realdebrid link: not this site": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "This file-hosting account does not support this site"
+   }
+  }
+ },
+ "realdebrid link: traffic": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting account has used up today's traffic"
+   }
+  }
+ },
+ "realdebrid link: premium": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "File-hosting account expired. Update it under Settings › Site accounts"
+   }
+  }
+ },
+ "realdebrid link: later": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting site cannot provide a download address right now. Try again later"
+   }
+  }
+ },
+ "realdebrid link: other": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Real-Debrid: new_error"
+   }
+  }
+ },
+ "alldebrid link": {
+  "added": {
+   "name": "From AllDebrid.bin"
+  },
+  "state": "done",
+  "name": "From AllDebrid.bin",
+  "size": 2000,
+  "error": null,
+  "source": "https://sub.three.example.net/file/1"
+ },
+ "alldebrid link: what was asked": [
+  {
+   "method": "GET",
+   "host": "api.alldebrid.com",
+   "url": "/v4/link/unlock?agent=DownloadCenter&apikey=KEY+1&link=https%3A%2F%2Fsub.three.example.net%2Ffile%2F1",
+   "accept": "application/json",
+   "authorization": "Bearer KEY 1",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/2000/four.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "alldebrid link: missing": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "alldebrid link: later": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting site cannot provide a download address right now. Try again later"
+   }
+  }
+ },
+ "alldebrid link: nothing": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "AllDebrid returned no download address"
+   }
+  }
+ },
+ "alldebrid link: limit": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting account has used up today's traffic"
+   }
+  }
+ },
+ "alldebrid link: not this site": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "This file-hosting account does not support this site"
+   }
+  }
+ },
+ "alldebrid link: other": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "AllDebrid: Something new"
+   }
+  }
+ },
+ "alldebrid link: a redirector": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "AllDebrid: Something new"
+   }
+  }
+ },
+ "cookies link": {
+  "added": {
+   "name": "five.bin"
+  },
+  "state": "done",
+  "name": "five.bin",
+  "size": 7,
+  "error": null,
+  "source": "http://files.example.com/f/7/five.bin"
+ },
+ "cookies link: what was asked": [
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/7/five.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "cookie": "deep=1; sid=abc",
+   "body": ""
+  }
+ ],
+ "cookies link of another account": {
+  "added": {
+   "name": "five.bin"
+  },
+  "state": "done",
+  "name": "five.bin",
+  "size": 7,
+  "error": null,
+  "source": "http://files.example.com/f/7/five.bin"
+ },
+ "cookies link of another account: what was asked": [
+  {
+   "method": "GET",
+   "host": "files.example.com",
+   "url": "/f/7/five.bin",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "drive: a file": {
+  "added": {
+   "name": "電影.bin"
+  },
+  "state": "done",
+  "name": "電影.bin",
+  "size": 3000,
+  "error": null,
+  "source": "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing"
+ },
+ "drive: a file: what was asked": [
+  {
+   "method": "GET",
+   "host": "drive.usercontent.google.com",
+   "url": "/download?confirm=t&export=download&id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "host": "drive.usercontent.google.com",
+   "url": "/download?confirm=t&export=download&id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345",
+   "accept": "*/*",
+   "agent": "DownloadCenter/1.0",
+   "body": ""
+  }
+ ],
+ "drive: open?id=": {
+  "added": {
+   "name": "電影.bin"
+  },
+  "state": "done",
+  "name": "電影.bin",
+  "size": 3000,
+  "error": null,
+  "source": "https://drive.google.com/open?id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345"
+ },
+ "drive: a folder": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Google Drive folder links are not supported yet. Open the folder and add the links of its files"
+   }
+  }
+ },
+ "drive: quota exceeded": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Too many people have downloaded this Google Drive file recently. Try again later"
+   }
+  }
+ },
+ "drive: some page": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Google Drive did not hand out the file (it sent a web page instead)"
+   }
+  }
+ },
+ "drive: the warning again": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Google Drive did not hand out the file (it sent a web page instead)"
+   }
+  }
+ },
+ "drive: a form to elsewhere": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Google Drive did not hand out the file (it sent a web page instead)"
+   }
+  }
+ },
+ "drive: status 401": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "This Google Drive file is not shared publicly. Ask its owner to share it with “Anyone with the link”"
+   }
+  }
+ },
+ "drive: status 403": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "This Google Drive file is not shared publicly. Ask its owner to share it with “Anyone with the link”"
+   }
+  }
+ },
+ "drive: status 404": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file does not exist or has been deleted"
+   }
+  }
+ },
+ "drive: status 429": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Too many people have downloaded this Google Drive file recently. Try again later"
+   }
+  }
+ },
+ "drive: status 500": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "The file-hosting site cannot provide a download address right now. Try again later"
+   }
+  }
+ },
+ "mega: a link": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "MEGA is not supported yet (it uses its own end-to-end encryption)"
+   }
+  }
+ },
+ "an address that is over": {
+  "name": "1fichier.com",
+  "state": "done",
+  "size": 3000000,
+  "error": null,
+  "asked": [
+   "GET files.example.com/s/first.bin?hold=1500000",
+   "POST api.1fichier.com/v1/download/get_token.cgi",
+   "POST api.1fichier.com/v1/file/info.cgi",
+   "GET files.example.com/s/second.bin"
+  ],
+  "location": "Download/first.bin",
+  "there": [
+   "first.bin"
+  ],
+  "right": true
+ },
+ "1fichier: cannot be reached": {
+  "status": 200,
+  "info": {
+   "error": "Cannot connect to the file-hosting site: Post \"https://api.1fichier.com/v1/user/info.cgi\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused",
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator: cannot be reached": {
+  "status": 200,
+  "info": {
+   "error": "Cannot connect to the file-hosting site: Get \"https://rapidgator.net/api/v2/user/login?login=me%40example.com&password=KEY+1\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused",
+   "verified_at": "<unix time>"
+  }
+ },
+ "realdebrid: cannot be reached": {
+  "status": 200,
+  "info": {
+   "error": "Cannot connect to the file-hosting site: Get \"https://api.real-debrid.com/rest/1.0/user\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused",
+   "verified_at": "<unix time>"
+  }
+ },
+ "alldebrid: cannot be reached": {
+  "status": 200,
+  "info": {
+   "error": "Cannot connect to the file-hosting site: Get \"https://api.alldebrid.com/v4/user?agent=DownloadCenter&apikey=KEY+1\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused",
+   "verified_at": "<unix time>"
+  }
+ },
+ "cookies: cannot be reached": {
+  "status": 200,
+  "info": {
+   "cookies": 3,
+   "domains": [
+    "files.example.com"
+   ],
+   "expires_at": 4070908800,
+   "plan": "Cookie",
+   "premium": true,
+   "traffic_left": -1,
+   "verified_at": "<unix time>"
+  }
+ },
+ "rapidgator link: cannot be reached": {
+  "status": 400,
+  "answer": {
+   "error": {
+    "code": "failed",
+    "message": "Cannot connect to the file-hosting site: Get \"https://rapidgator.net/api/v2/file/download?file_id=0123456789abcdef&token=T1\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused"
+   }
+  }
+ },
+ "account events": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "id": 1,
+    "type": "account.expiring",
+    "time": "<time+08:00>",
+    "owner": "admin",
+    "data": {
+     "account": "<1fichier account>",
+     "reason": "expiring",
+     "service": "1fichier",
+     "username": ""
+    }
+   },
+   {
+    "id": 18,
+    "type": "account.expiring",
+    "time": "<time+08:00>",
+    "owner": "admin",
+    "data": {
+     "account": "<rapidgator account>",
+     "reason": "traffic",
+     "service": "rapidgator",
+     "username": "me@example.com"
+    }
+   },
+   {
+    "id": 23,
+    "type": "account.expiring",
+    "time": "<time+08:00>",
+    "owner": "admin",
+    "data": {
+     "account": "<realdebrid account>",
+     "reason": "traffic",
+     "service": "realdebrid",
+     "username": ""
+    }
+   },
+   {
+    "id": 28,
+    "type": "account.expiring",
+    "time": "<time+08:00>",
+    "owner": "admin",
+    "data": {
+     "account": "<alldebrid account>",
+     "reason": "traffic",
+     "service": "alldebrid",
+     "username": ""
+    }
+   }
+  ]
+ }
+}

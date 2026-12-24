@@ -1,0 +1,422 @@
+{
+ "in ENG": [
+  "Task not found",
+  "No links to add",
+  "Sign in first.",
+  {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  [
+   "Error: File not found (404) (status=404)",
+   "Added"
+  ],
+  "The token lacks the scope tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Other sites (cookies)"
+  ]
+ ],
+ "in TCH": [
+  "找不到這個任務",
+  "沒有要加入的連結",
+  "請先登入。",
+  {
+   "code": "dl_3",
+   "message": "找不到檔案（404）（status=404）"
+  },
+  [
+   "錯誤：找不到檔案（404）（status=404）",
+   "已加入"
+  ],
+  "權杖沒有 tasks:read 權限",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "其他網站（Cookie）"
+  ]
+ ],
+ "in SCH": [
+  "找不到这个任务",
+  "没有要添加的链接",
+  "请先登录。",
+  {
+   "code": "dl_3",
+   "message": "找不到文件（404）（status=404）"
+  },
+  [
+   "错误：找不到文件（404）（status=404）",
+   "已添加"
+  ],
+  "令牌没有 tasks:read 权限",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "其他网站（Cookie）"
+  ]
+ ],
+ "in JPN": [
+  "このタスクが見つかりません",
+  "追加するリンクがありません",
+  "先にログインしてください。",
+  {
+   "code": "dl_3",
+   "message": "ファイルが見つかりません（404）（status=404）"
+  },
+  [
+   "エラー：ファイルが見つかりません（404）（status=404）",
+   "追加済み"
+  ],
+  "トークンに tasks:read の権限がありません",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "その他のサイト（Cookie）"
+  ]
+ ],
+ "in KOR": [
+  "작업을 찾을 수 없습니다",
+  "추가할 링크가 없습니다",
+  "먼저 로그인하세요.",
+  {
+   "code": "dl_3",
+   "message": "파일을 찾을 수 없음(404)(status=404)"
+  },
+  [
+   "오류: 파일을 찾을 수 없음(404)(status=404)",
+   "추가됨"
+  ],
+  "토큰에 tasks:read 권한이 없습니다",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "기타 사이트(Cookie)"
+  ]
+ ],
+ "in GER": [
+  "Diese Aufgabe wurde nicht gefunden",
+  "Keine Links zum Hinzufügen",
+  "Bitte melden Sie sich zuerst an.",
+  {
+   "code": "dl_3",
+   "message": "Datei nicht gefunden (404) (status=404)"
+  },
+  [
+   "Fehler: Datei nicht gefunden (404) (status=404)",
+   "Hinzugefügt"
+  ],
+  "Dem Token fehlt die Berechtigung tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Andere Websites (Cookie)"
+  ]
+ ],
+ "in FRE": [
+  "Tâche introuvable",
+  "Aucun lien à ajouter",
+  "Veuillez d'abord vous connecter.",
+  {
+   "code": "dl_3",
+   "message": "Fichier introuvable (404) (status=404)"
+  },
+  [
+   "Erreur : Fichier introuvable (404) (status=404)",
+   "Ajouté"
+  ],
+  "Le jeton n’a pas l’autorisation tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Autres sites (cookie)"
+  ]
+ ],
+ "in SPA": [
+  "No se encontró la tarea",
+  "No hay enlaces para añadir",
+  "Inicia sesión primero.",
+  {
+   "code": "dl_3",
+   "message": "No se encontró el archivo (404) (status=404)"
+  },
+  [
+   "Error: No se encontró el archivo (404) (status=404)",
+   "Añadido"
+  ],
+  "El token no tiene el permiso tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Otros sitios (cookies)"
+  ]
+ ],
+ "in ESM": [
+  "No se encontró la tarea",
+  "No hay enlaces para añadir",
+  "Inicia sesión primero.",
+  {
+   "code": "dl_3",
+   "message": "No se encontró el archivo (404) (status=404)"
+  },
+  [
+   "Error: No se encontró el archivo (404) (status=404)",
+   "Añadido"
+  ],
+  "El token no tiene el permiso tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Otros sitios (cookies)"
+  ]
+ ],
+ "in ITA": [
+  "Attività non trovata",
+  "Nessun link da aggiungere",
+  "Accedere prima.",
+  {
+   "code": "dl_3",
+   "message": "File non trovato (404) (status=404)"
+  },
+  [
+   "Errore: File non trovato (404) (status=404)",
+   "Aggiunto"
+  ],
+  "Al token manca l’autorizzazione tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Altri siti (cookie)"
+  ]
+ ],
+ "in POR": [
+  "Tarefa não encontrada",
+  "Nenhum link para adicionar",
+  "Entre primeiro.",
+  {
+   "code": "dl_3",
+   "message": "Arquivo não encontrado (404) (status=404)"
+  },
+  [
+   "Erro: Arquivo não encontrado (404) (status=404)",
+   "Adicionado"
+  ],
+  "O token não tem a permissão tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Outros sites (cookie)"
+  ]
+ ],
+ "in RUS": [
+  "Задача не найдена",
+  "Нет ссылок для добавления",
+  "Сначала войдите.",
+  {
+   "code": "dl_3",
+   "message": "Файл не найден (404) (status=404)"
+  },
+  [
+   "Ошибка: Файл не найден (404) (status=404)",
+   "Добавлено"
+  ],
+  "У токена нет разрешения tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Другие сайты (cookie)"
+  ]
+ ],
+ "in DUT": [
+  "Taak niet gevonden",
+  "Geen links om toe te voegen",
+  "Meld u eerst aan.",
+  {
+   "code": "dl_3",
+   "message": "Bestand niet gevonden (404) (status=404)"
+  },
+  [
+   "Fout: Bestand niet gevonden (404) (status=404)",
+   "Toegevoegd"
+  ],
+  "Het token mist de machtiging tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Andere sites (cookie)"
+  ]
+ ],
+ "in THA": [
+  "ไม่พบงานนี้",
+  "ไม่มีลิงก์ที่จะเพิ่ม",
+  "โปรดเข้าสู่ระบบก่อน",
+  {
+   "code": "dl_3",
+   "message": "ไม่พบไฟล์ (404) (status=404)"
+  },
+  [
+   "ข้อผิดพลาด: ไม่พบไฟล์ (404) (status=404)",
+   "เพิ่มแล้ว"
+  ],
+  "โทเค็นไม่มีสิทธิ์ tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "เว็บไซต์อื่น (คุกกี้)"
+  ]
+ ],
+ "in HUN": [
+  "A feladat nem található",
+  "Nincs hozzáadható hivatkozás",
+  "Először jelentkezzen be.",
+  {
+   "code": "dl_3",
+   "message": "A fájl nem található (404) (status=404)"
+  },
+  [
+   "Hiba: A fájl nem található (404) (status=404)",
+   "Hozzáadva"
+  ],
+  "A tokenből hiányzik a(z) tasks:read jogosultsági kör",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Egyéb webhelyek (sütik)"
+  ]
+ ],
+ "in GRK": [
+  "Task not found",
+  "No links to add",
+  "Sign in first.",
+  {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  [
+   "Error: File not found (404) (status=404)",
+   "Added"
+  ],
+  "The token lacks the scope tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Other sites (cookies)"
+  ]
+ ],
+ "in tch": [
+  "找不到這個任務",
+  "沒有要加入的連結",
+  "請先登入。",
+  {
+   "code": "dl_3",
+   "message": "找不到檔案（404）（status=404）"
+  },
+  [
+   "錯誤：找不到檔案（404）（status=404）",
+   "已加入"
+  ],
+  "權杖沒有 tasks:read 權限",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "其他網站（Cookie）"
+  ]
+ ],
+ "in zh-TW": [
+  "Task not found",
+  "No links to add",
+  "Sign in first.",
+  {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  [
+   "Error: File not found (404) (status=404)",
+   "Added"
+  ],
+  "The token lacks the scope tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Other sites (cookies)"
+  ]
+ ],
+ "in de": [
+  "Task not found",
+  "No links to add",
+  "Sign in first.",
+  {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  [
+   "Error: File not found (404) (status=404)",
+   "Added"
+  ],
+  "The token lacks the scope tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Other sites (cookies)"
+  ]
+ ],
+ "in nothing": [
+  "Task not found",
+  "No links to add",
+  "Sign in first.",
+  {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  [
+   "Error: File not found (404) (status=404)",
+   "Added"
+  ],
+  "The token lacks the scope tasks:read",
+  [
+   "1fichier",
+   "Rapidgator",
+   "Real-Debrid",
+   "AllDebrid",
+   "Other sites (cookies)"
+  ]
+ ]
+}

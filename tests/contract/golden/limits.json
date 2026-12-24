@@ -1,0 +1,1042 @@
+{
+ "look up: 1": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "1111111111111111111111111111111111111111",
+   "state": "pending"
+  }
+ },
+ "look up: 2": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "2222222222222222222222222222222222222222",
+   "state": "pending"
+  }
+ },
+ "look up: 3": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "3333333333333333333333333333333333333333",
+   "state": "pending"
+  }
+ },
+ "look up: a fourth": {
+  "status": 429,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "probe_limit",
+    "message": "You are already looking up three magnet links. Wait for one to finish."
+   }
+  }
+ },
+ "look up: the first again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "1111111111111111111111111111111111111111",
+   "state": "pending"
+  }
+ },
+ "look up: a fourth, by alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "4444444444444444444444444444444444444444",
+   "state": "pending"
+  }
+ },
+ "look up: no magnet link": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "magnet_invalid",
+    "message": "Invalid magnet link format"
+   }
+  }
+ },
+ "look up: alice ends another's": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "look up: that one still counts": {
+  "status": 429,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "probe_limit",
+    "message": "You are already looking up three magnet links. Wait for one to finish."
+   }
+  }
+ },
+ "look up: ends one": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "look up: then there is room": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "infohash": "5555555555555555555555555555555555555555",
+   "state": "pending"
+  }
+ },
+ "look up: ends what is none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "trackers: 201 at once": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Up to 200 trackers at a time"
+   }
+  }
+ },
+ "trackers: 199": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 199,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "trackers: the same again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 0,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "trackers: one, twice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 1,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "trackers: one too many": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "too_many_trackers",
+    "message": "A task can have up to 200 added trackers"
+   }
+  }
+ },
+ "trackers: nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No trackers to add"
+   }
+  }
+ },
+ "trackers: no list": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No trackers to add"
+   }
+  }
+ },
+ "trackers: on the NAS": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: http://127.0.0.1:18780/announce"
+   }
+  }
+ },
+ "trackers: on the NAS, by its address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: udp://10.77.0.1:8899"
+   }
+  }
+ },
+ "trackers: by its address in another writing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: http://0x7f.1/announce"
+   }
+  }
+ },
+ "trackers: localhost": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: http://localhost/announce"
+   }
+  }
+ },
+ "trackers: another scheme": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_invalid",
+    "message": "Not a valid tracker address: ftp://x.example.org/announce"
+   }
+  }
+ },
+ "trackers: no address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_invalid",
+    "message": "Not a valid tracker address: x"
+   }
+  }
+ },
+ "trackers: no port": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_invalid",
+    "message": "Not a valid tracker address: udp://x.example.org"
+   }
+  }
+ },
+ "trackers: on the NAS, by an administrator": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "too_many_trackers",
+    "message": "A task can have up to 200 added trackers"
+   }
+  }
+ },
+ "trackers: on the NAS, by a tool of the page": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: http://10.77.0.1:8899/a"
+   }
+  }
+ },
+ "trackers: on the NAS, by a token of an administrator": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "tracker_not_allowed",
+    "message": "This tracker address is not allowed: http://10.77.0.1:8899/a"
+   }
+  }
+ },
+ "trackers: a private torrent": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "private_torrent",
+    "message": "Private torrents only use their own trackers"
+   }
+  }
+ },
+ "trackers: no torrent": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "The current engine does not support this operation"
+   }
+  }
+ },
+ "public list: not there": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": true,
+   "count": true,
+   "source": "builtin",
+   "updated_at": 0,
+   "checked_at": "<unix time>",
+   "error": "https://tasict.github.io/DownloadCenter/trackers.json: HTTP 404"
+  }
+ },
+ "public list: fetched": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": [
+    "udp://files.example.com:6969/announce",
+    "http://www.example.com/announce",
+    "http://nowhere.example.com/announce"
+   ],
+   "count": 3,
+   "source": "feed",
+   "updated_at": "<unix time>",
+   "checked_at": "<unix time>"
+  }
+ },
+ "public list: as it is": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": [
+    "udp://files.example.com:6969/announce",
+    "http://www.example.com/announce",
+    "http://nowhere.example.com/announce"
+   ],
+   "count": 3,
+   "source": "feed",
+   "updated_at": "<unix time>",
+   "checked_at": "<unix time>"
+  }
+ },
+ "public list: in the settings": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 3,
+   "source": "feed",
+   "updated_at": "<unix time>",
+   "checked_at": "<unix time>"
+  }
+ },
+ "public list: another schema: the one before stays": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": [
+    "udp://files.example.com:6969/announce",
+    "http://www.example.com/announce",
+    "http://nowhere.example.com/announce"
+   ],
+   "count": 3,
+   "source": "feed",
+   "updated_at": "<unix time>",
+   "checked_at": "<unix time>",
+   "error": "unknown trackers.json schema 2"
+  }
+ },
+ "public list: nothing in it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": [
+    "udp://files.example.com:6969/announce",
+    "http://www.example.com/announce",
+    "http://nowhere.example.com/announce"
+   ],
+   "count": 3,
+   "source": "feed",
+   "updated_at": "<unix time>",
+   "checked_at": "<unix time>",
+   "error": "trackers.json has no usable tracker"
+  }
+ },
+ "trackers: of the public list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 0,
+   "ok": true,
+   "public_added": true
+  }
+ },
+ "trackers: of the public list, to another torrent": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 0,
+   "ok": true,
+   "public_added": true
+  }
+ },
+ "trackers: a name of the NAS, by a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 1,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "trackers: of the public list, again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "added": 0,
+   "ok": true,
+   "public_added": false
+  }
+ },
+ "trackers: what the task shows": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": [
+    "http://nas.lan:8899/announce"
+   ],
+   "public_trackers": [
+    "udp://files.example.com:6969/announce",
+    "http://www.example.com/announce",
+    "http://nowhere.example.com/announce"
+   ],
+   "tracker_count": 5,
+   "public_missing": 0
+  }
+ },
+ "check: nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": null
+  }
+ },
+ "check: of a wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "check: too many": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": 201
+ },
+ "check: there already": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "http://files.lan/f/10/u.bin",
+     "kind": "url",
+     "status": "in_list",
+     "task_id": "<url>",
+     "task_name": "u.bin",
+     "name": "u.bin"
+    },
+    {
+     "source": "magnet:?xt=urn:btih:9999999999999999999999999999999999999999",
+     "kind": "magnet",
+     "status": "new"
+    },
+    {
+     "source": "magnet:?xt=urn:btih:<torrent>",
+     "kind": "magnet",
+     "status": "same_torrent",
+     "task_id": "<torrent>",
+     "task_name": "Set 1"
+    },
+    {
+     "source": "ed2k://x",
+     "kind": "url",
+     "status": "new"
+    },
+    {
+     "source": "",
+     "kind": "url",
+     "status": "new"
+    },
+    {
+     "source": "http://files.lan/f/10/new.bin",
+     "kind": "url",
+     "status": "new",
+     "name": "new.bin"
+    }
+   ]
+  }
+ },
+ "check: there already, by alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "http://files.lan/f/10/u.bin",
+     "kind": "url",
+     "status": "in_list",
+     "name": "u.bin"
+    },
+    {
+     "source": "magnet:?xt=urn:btih:<torrent>",
+     "kind": "magnet",
+     "status": "same_torrent",
+     "task_id": "<torrent>",
+     "task_name": "Set 1"
+    }
+   ]
+  }
+ },
+ "port test: without consent": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "consent_required",
+    "message": "Testing the incoming port requires your consent to let an external service check the NAS's public IP and ports"
+   }
+  }
+ },
+ "port test: no answer": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "port check: unexpected answer (HTTP 404)"
+   }
+  }
+ },
+ "port test: open": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ip": "198.51.100.7",
+   "results": [
+    {
+     "port": 16891,
+     "reachable": true
+    }
+   ]
+  }
+ },
+ "port test: closed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ip": "198.51.100.7",
+   "results": [
+    {
+     "port": 16891,
+     "reachable": false
+    }
+   ]
+  }
+ },
+ "port test: busy": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "port check: unexpected answer (HTTP 503)"
+   }
+  }
+ },
+ "picture: none": {
+  "status": 404,
+  "headers": {
+   "cache-control": "private, max-age=300",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "no_portrait",
+    "message": "No profile picture"
+   }
+  }
+ },
+ "picture: a PNG": {
+  "status": 200,
+  "headers": {
+   "cache-control": "private, max-age=300",
+   "content-length": "116",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "bytes": {
+   "length": 116,
+   "sha1": "69394216cfa5c80b28c7c28c5e94dae24e34c33c"
+  }
+ },
+ "picture: a JPEG": {
+  "status": 200,
+  "headers": {
+   "cache-control": "private, max-age=300",
+   "content-type": "image/jpeg",
+   "x-content-type-options": "nosniff"
+  },
+  "bytes": {
+   "length": 110,
+   "sha1": "77318f00f472c34875b6b8416af826ad1f9f2f83"
+  }
+ },
+ "picture: an SVG": {
+  "status": 404,
+  "headers": {
+   "cache-control": "private, max-age=300",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "no_portrait",
+    "message": "No profile picture"
+   }
+  }
+ },
+ "picture: too small": {
+  "status": 404,
+  "headers": {
+   "cache-control": "private, max-age=300",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "no_portrait",
+    "message": "No profile picture"
+   }
+  }
+ },
+ "picture: what QTS was asked": [
+  "GET /cgi-bin/userConfig.cgi?func=outputBgImgTh&imgbgName=portrait.jpg&sid=<sid>"
+ ],
+ "picture: QTS does not answer": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unavailable",
+    "message": "QTS did not answer"
+   }
+  }
+ },
+ "token: over": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "token_expired",
+    "message": "The token has expired"
+   }
+  }
+ },
+ "token: over, before what it may": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "token_expired",
+    "message": "The token has expired"
+   }
+  }
+ },
+ "token: over, its event stream": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "use_ticket",
+    "message": "Use POST /events/ticket and pass ?ticket="
+   }
+  }
+ },
+ "token: over, in the list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "expires_at": 1700000000
+   }
+  ]
+ },
+ "no dc-dl: http": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_unavailable",
+    "message": "This NAS cannot download this kind of URL (the download component dc-dl is unavailable)"
+   }
+  }
+ },
+ "no dc-dl: ftp": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_unavailable",
+    "message": "This NAS cannot download this kind of URL (the download component dc-dl is unavailable)"
+   }
+  }
+ },
+ "no dc-dl: a magnet link": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "id",
+   "merged",
+   "name",
+   "results"
+  ]
+ },
+ "no dc-dl: no address at all": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_not_supported",
+    "message": "This type of URL is not supported"
+   }
+  }
+ },
+ "no dc-dl: several": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/10/a1.bin",
+     "error": {
+      "code": "url_unavailable",
+      "message": "This NAS cannot download this kind of URL (the download component dc-dl is unavailable)"
+     }
+    },
+    {
+     "source": "http://files.lan/f/10/a2.bin",
+     "error": {
+      "code": "url_unavailable",
+      "message": "This NAS cannot download this kind of URL (the download component dc-dl is unavailable)"
+     }
+    }
+   ]
+  }
+ },
+ "no dc-dl: what is said about it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "engines": [
+    "builtin",
+    "libtorrent"
+   ]
+  }
+ },
+ "no dc-dl: a task from before": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "state": "paused",
+   "error": null
+  }
+ }
+}

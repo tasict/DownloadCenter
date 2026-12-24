@@ -1,0 +1,1473 @@
+{
+ "manifest: what breaks a rule": [],
+ "manifest": [
+  {
+   "id": "queue",
+   "kind": "data",
+   "sizes": {
+    "desktop": [
+     "s",
+     "m",
+     "l"
+    ],
+    "phone": [
+     "s",
+     "m"
+    ]
+   },
+   "url": "api/v1/widget/queue",
+   "refresh": 15,
+   "languages": "DUT FRE GER HUN ITA JPN KOR POR RUS SCH SPA TCH THA en",
+   "options": [
+    {
+     "id": "show",
+     "type": "choice",
+     "default": "active",
+     "choices": [
+      "active",
+      "all"
+     ],
+     "languages": "DUT FRE GER HUN ITA JPN KOR POR RUS SCH SPA TCH THA en"
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "kind": "module",
+   "element": "downloadcenter-add",
+   "sizes": [
+    "s",
+    "m"
+   ],
+   "url": "widgets/add.js",
+   "languages": "DUT FRE GER HUN ITA JPN KOR POR RUS SCH SPA TCH THA en",
+   "options": [
+    {
+     "id": "start",
+     "type": "switch",
+     "default": true,
+     "languages": "DUT FRE GER HUN ITA JPN KOR POR RUS SCH SPA TCH THA en"
+    }
+   ]
+  }
+ ],
+ "widget: nothing there, s": {
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "No downloads yet"
+ },
+ "widget: nothing there, m": {
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "No downloads yet"
+ },
+ "widget: nothing there, l": {
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "No downloads yet"
+ },
+ "in every language: nothing there": {
+  "ENG": "No downloads yet",
+  "TCH": "還沒有下載",
+  "SCH": "还没有下载",
+  "JPN": "まだダウンロードはありません",
+  "KOR": "아직 다운로드가 없습니다",
+  "GER": "Noch keine Downloads",
+  "FRE": "Aucun téléchargement pour l'instant",
+  "SPA": "Aún no hay descargas",
+  "ESM": "Aún no hay descargas",
+  "ITA": "Ancora nessun download",
+  "POR": "Nenhum download ainda",
+  "RUS": "Загрузок пока нет",
+  "DUT": "Nog geen downloads",
+  "THA": "ยังไม่มีการดาวน์โหลด",
+  "HUN": "Még nincsenek letöltések"
+ },
+ "language": {
+  "QTS \"jpn\"": "まだダウンロードはありません",
+  "QTS \" JPN \"": "まだダウンロードはありません",
+  "QTS \"CZE\"": "No downloads yet",
+  "QTS \"x\"": "No downloads yet",
+  "QTS \"AUTO\"": "還沒有下載",
+  "QTS \"\"": "還沒有下載",
+  "browser de-AT,de;q=0.9": "Noch keine Downloads",
+  "browser zh-TW": "還沒有下載",
+  "browser zh-Hant-HK": "還沒有下載",
+  "browser zh-CN,zh;q=0.8": "还没有下载",
+  "browser zh": "还没有下载",
+  "browser es-MX": "Aún no hay descargas",
+  "browser es": "Aún no hay descargas",
+  "browser pt-BR": "Nenhum download ainda",
+  "browser nb-NO": "No downloads yet",
+  "browser ja": "まだダウンロードはありません",
+  "browser en-GB,de": "還沒有下載",
+  "browser cs": "No downloads yet",
+  "browser *": "還沒有下載",
+  "browser x": "還沒有下載",
+  "Deskpane \"zh-TW\"": "還沒有下載",
+  "Deskpane \"en\"": "No downloads yet",
+  "Deskpane \"de\"": "Noch keine Downloads",
+  "Deskpane \"TCH\"": "No downloads yet",
+  "Deskpane \"\"": "No downloads yet",
+  "QTS and the browser": "Aucun téléchargement pour l'instant",
+  "X-DC-Lang counts for nothing": "No downloads yet"
+ },
+ "widget: every state, s, active": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, m, active": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, l, active": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   },
+   {
+    "title": "error.bin",
+    "detail": "Invalid server response (status=500)",
+    "level": "bad",
+    "icon": "alert",
+    "open": "/DownloadCenter/#task/5266ec5d3470ad127490ebec3b1daa5c7e98d374"
+   },
+   {
+    "title": "queued.bin",
+    "detail": "Waiting, #1 in the queue",
+    "progress": 0,
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/60fe76561ec0802534425a92ff9044f012e67ef2"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, s, all": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, m, all": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, l, all": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   },
+   {
+    "title": "error.bin",
+    "detail": "Invalid server response (status=500)",
+    "level": "bad",
+    "icon": "alert",
+    "open": "/DownloadCenter/#task/5266ec5d3470ad127490ebec3b1daa5c7e98d374"
+   },
+   {
+    "title": "queued.bin",
+    "detail": "Waiting, #1 in the queue",
+    "progress": 0,
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/60fe76561ec0802534425a92ff9044f012e67ef2"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, on a phone": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, an unknown size": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: every state, no parameters": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "4 downloading, 1 waiting",
+   "progress": 0.792
+  },
+  "status": {
+   "level": "bad",
+   "text": "1 download failed"
+  },
+  "items": [
+   {
+    "title": "http://files.lan/f/1000/metadata.bin",
+    "detail": "Getting the file list",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61"
+   },
+   {
+    "title": "downloading.bin",
+    "detail": "1.4 MB of 3.8 MB",
+    "value": "37%",
+    "progress": 0.375,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/19a5cd7a583b4b5b026b91092d8aac2b358902af"
+   },
+   {
+    "title": "checking.bin",
+    "detail": "Checking the files",
+    "progress": 1,
+    "icon": "refresh",
+    "open": "/DownloadCenter/#task/865bb55d4bf3dc282ce4e64a1c851393365798c3"
+   },
+   {
+    "title": "moving.bin",
+    "detail": "Moving the files",
+    "icon": "folder",
+    "open": "/DownloadCenter/#task/335db787d9b185820035e6d5895205a8cf6055c4"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/error",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "in every language: states": {
+  "ENG": [
+   "4 downloading, 1 waiting",
+   "1 download failed",
+   "Getting the file list",
+   "1.4 MB of 3.8 MB",
+   "Checking the files",
+   "Moving the files",
+   "Invalid server response (status=500)",
+   "Waiting, #1 in the queue"
+  ],
+  "TCH": [
+   "4 個下載中、1 個等待中",
+   "1 個下載失敗",
+   "正在取得檔案清單",
+   "1.4 MB／3.8 MB",
+   "正在檢查檔案",
+   "正在搬移檔案",
+   "伺服器回應不正確（status=500）",
+   "等待中，佇列第 1 位"
+  ],
+  "SCH": [
+   "4 个下载中，1 个等待中",
+   "1 个下载失败",
+   "正在获取文件列表",
+   "1.4 MB/3.8 MB",
+   "正在检查文件",
+   "正在移动文件",
+   "服务器响应不正确（status=500）",
+   "等待中，队列第 1 位"
+  ],
+  "JPN": [
+   "4 件ダウンロード中、1 件待機中",
+   "1 件のダウンロードが失敗しました",
+   "ファイルリストを取得中",
+   "1.4 MB / 3.8 MB",
+   "ファイルをチェック中",
+   "ファイルを移動中",
+   "サーバーの応答が正しくありません（status=500）",
+   "待機中、キューの 1 番目"
+  ],
+  "KOR": [
+   "4개 다운로드 중, 1개 대기 중",
+   "다운로드 1개 실패",
+   "파일 목록을 가져오는 중",
+   "1.4 MB / 3.8 MB",
+   "파일 확인 중",
+   "파일 이동 중",
+   "서버 응답이 올바르지 않습니다(status=500)",
+   "대기 중, 대기열 1번째"
+  ],
+  "GER": [
+   "4 werden geladen, 1 warten",
+   "1 Download fehlgeschlagen",
+   "Dateiliste wird abgerufen",
+   "1.4 MB von 3.8 MB",
+   "Dateien werden geprüft",
+   "Dateien werden verschoben",
+   "Ungültige Serverantwort (status=500)",
+   "Wartend, Platz 1 in der Warteschlange"
+  ],
+  "FRE": [
+   "4 en cours, 1 en attente",
+   "1 téléchargement a échoué",
+   "Récupération de la liste des fichiers",
+   "1.4 MB sur 3.8 MB",
+   "Vérification des fichiers",
+   "Déplacement des fichiers",
+   "Réponse du serveur incorrecte (status=500)",
+   "En attente, n° 1 dans la file"
+  ],
+  "SPA": [
+   "4 descargando, 1 en espera",
+   "1 descarga falló",
+   "Obteniendo la lista de archivos",
+   "1.4 MB de 3.8 MB",
+   "Comprobando los archivos",
+   "Moviendo los archivos",
+   "Respuesta no válida del servidor (status=500)",
+   "En espera, n.º 1 en la cola"
+  ],
+  "ESM": [
+   "4 descargando, 1 en espera",
+   "1 descarga falló",
+   "Obteniendo la lista de archivos",
+   "1.4 MB de 3.8 MB",
+   "Comprobando los archivos",
+   "Moviendo los archivos",
+   "Respuesta no válida del servidor (status=500)",
+   "En espera, n.º 1 en la cola"
+  ],
+  "ITA": [
+   "4 in download, 1 in attesa",
+   "1 download non riuscito",
+   "Recupero dell'elenco dei file",
+   "1.4 MB di 3.8 MB",
+   "Controllo dei file",
+   "Spostamento dei file",
+   "Risposta del server non valida (status=500)",
+   "In attesa, n. 1 in coda"
+  ],
+  "POR": [
+   "4 baixando, 1 aguardando",
+   "1 download falhou",
+   "Obtendo a lista de arquivos",
+   "1.4 MB de 3.8 MB",
+   "Verificando os arquivos",
+   "Movendo os arquivos",
+   "Resposta inválida do servidor (status=500)",
+   "Aguardando, nº 1 na fila"
+  ],
+  "RUS": [
+   "Загружается: 4, ожидает: 1",
+   "1 загрузка не удалась",
+   "Получение списка файлов",
+   "1.4 MB из 3.8 MB",
+   "Проверка файлов",
+   "Перемещение файлов",
+   "Неверный ответ сервера (status=500)",
+   "Ожидание, № 1 в очереди"
+  ],
+  "DUT": [
+   "4 bezig, 1 wachtend",
+   "1 download mislukt",
+   "Bestandslijst ophalen",
+   "1.4 MB van 3.8 MB",
+   "Bestanden controleren",
+   "Bestanden verplaatsen",
+   "Ongeldig antwoord van de server (status=500)",
+   "Wachten, nr. 1 in de wachtrij"
+  ],
+  "THA": [
+   "กำลังดาวน์โหลด 4 รายการ รอ 1 รายการ",
+   "ดาวน์โหลดล้มเหลว 1 รายการ",
+   "กำลังดึงรายการไฟล์",
+   "1.4 MB จาก 3.8 MB",
+   "กำลังตรวจสอบไฟล์",
+   "กำลังย้ายไฟล์",
+   "การตอบกลับของเซิร์ฟเวอร์ไม่ถูกต้อง (status=500)",
+   "กำลังรอ ลำดับที่ 1 ในคิว"
+  ],
+  "HUN": [
+   "4 letöltés folyamatban, 1 várakozik",
+   "1 letöltés nem sikerült",
+   "Fájllista lekérése",
+   "1.4 MB / 3.8 MB",
+   "Fájlok ellenőrzése",
+   "Fájlok áthelyezése",
+   "Érvénytelen szerverválasz (status=500)",
+   "Várakozás, 1. hely a várólistán"
+  ]
+ },
+ "widget: those that do not run": {
+  "items": [
+   {
+    "title": "queued.bin",
+    "detail": "Waiting, #1 in the queue",
+    "progress": 0,
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/60fe76561ec0802534425a92ff9044f012e67ef2"
+   },
+   {
+    "title": "paused.bin",
+    "detail": "Paused",
+    "progress": 0.5,
+    "icon": "pause",
+    "open": "/DownloadCenter/#task/a6766026366694dbe616bf7b4fcfcef3b5deb451"
+   },
+   {
+    "title": "done.bin",
+    "detail": "Finished, 3.8 MB",
+    "icon": "check",
+    "open": "/DownloadCenter/#task/b21e32b30d2d4ee97a42cacab86fd1a8530c5c81"
+   },
+   {
+    "title": "seeding.bin",
+    "detail": "Seeding, ratio 1.50",
+    "icon": "upload",
+    "open": "/DownloadCenter/#task/15be375ea6eb315c91706b79b59e81015f32e3c9"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "Nothing is in progress"
+ },
+ "in every language: those that do not run": {
+  "ENG": [
+   [
+    "Waiting, #1 in the queue",
+    "Paused",
+    "Finished, 3.8 MB",
+    "Seeding, ratio 1.50"
+   ],
+   "Nothing is in progress"
+  ],
+  "TCH": [
+   [
+    "等待中，佇列第 1 位",
+    "已暫停",
+    "已完成，3.8 MB",
+    "做種中，分享率 1.50"
+   ],
+   "沒有進行中的下載"
+  ],
+  "SCH": [
+   [
+    "等待中，队列第 1 位",
+    "已暂停",
+    "已完成，3.8 MB",
+    "做种中，分享率 1.50"
+   ],
+   "没有进行中的下载"
+  ],
+  "JPN": [
+   [
+    "待機中、キューの 1 番目",
+    "一時停止中",
+    "完了、3.8 MB",
+    "シード中、共有比 1.50"
+   ],
+   "進行中のダウンロードはありません"
+  ],
+  "KOR": [
+   [
+    "대기 중, 대기열 1번째",
+    "일시 중지됨",
+    "완료됨, 3.8 MB",
+    "시딩 중, 공유 비율 1.50"
+   ],
+   "진행 중인 다운로드가 없습니다"
+  ],
+  "GER": [
+   [
+    "Wartend, Platz 1 in der Warteschlange",
+    "Angehalten",
+    "Fertig, 3.8 MB",
+    "Seeding, Verhältnis 1.50"
+   ],
+   "Keine laufenden Downloads"
+  ],
+  "FRE": [
+   [
+    "En attente, n° 1 dans la file",
+    "En pause",
+    "Terminé, 3.8 MB",
+    "En partage, ratio 1.50"
+   ],
+   "Aucun téléchargement en cours"
+  ],
+  "SPA": [
+   [
+    "En espera, n.º 1 en la cola",
+    "En pausa",
+    "Terminada, 3.8 MB",
+    "Sembrando, proporción 1.50"
+   ],
+   "No hay descargas en curso"
+  ],
+  "ESM": [
+   [
+    "En espera, n.º 1 en la cola",
+    "En pausa",
+    "Terminada, 3.8 MB",
+    "Sembrando, proporción 1.50"
+   ],
+   "No hay descargas en curso"
+  ],
+  "ITA": [
+   [
+    "In attesa, n. 1 in coda",
+    "In pausa",
+    "Completato, 3.8 MB",
+    "In seeding, rapporto 1.50"
+   ],
+   "Nessun download in corso"
+  ],
+  "POR": [
+   [
+    "Aguardando, nº 1 na fila",
+    "Pausado",
+    "Concluído, 3.8 MB",
+    "Semeando, proporção 1.50"
+   ],
+   "Nenhum download em andamento"
+  ],
+  "RUS": [
+   [
+    "Ожидание, № 1 в очереди",
+    "Приостановлено",
+    "Завершено, 3.8 MB",
+    "Раздача, рейтинг 1.50"
+   ],
+   "Нет текущих загрузок"
+  ],
+  "DUT": [
+   [
+    "Wachten, nr. 1 in de wachtrij",
+    "Gepauzeerd",
+    "Voltooid, 3.8 MB",
+    "Seeden, ratio 1.50"
+   ],
+   "Er is niets bezig"
+  ],
+  "THA": [
+   [
+    "กำลังรอ ลำดับที่ 1 ในคิว",
+    "หยุดชั่วคราวแล้ว",
+    "เสร็จแล้ว 3.8 MB",
+    "กำลังซีด อัตราส่วน 1.50"
+   ],
+   "ไม่มีดาวน์โหลดที่กำลังดำเนินอยู่"
+  ],
+  "HUN": [
+   [
+    "Várakozás, 1. hely a várólistán",
+    "Szüneteltetve",
+    "Befejezve: 3.8 MB",
+    "Visszaosztás, arány: 1.50"
+   ],
+   "Nincs folyamatban lévő művelet"
+  ]
+ },
+ "widget: all finished, not asked for them": {
+  "status": {
+   "level": "ok",
+   "text": "All downloads finished"
+  },
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "Nothing is in progress"
+ },
+ "widget: all finished": {
+  "status": {
+   "level": "ok",
+   "text": "All downloads finished"
+  },
+  "items": [
+   {
+    "title": "done.bin",
+    "detail": "Finished, 3.8 MB",
+    "icon": "check",
+    "open": "/DownloadCenter/#task/b21e32b30d2d4ee97a42cacab86fd1a8530c5c81"
+   },
+   {
+    "title": "seeding.bin",
+    "detail": "Seeding, ratio 1.50",
+    "icon": "upload",
+    "open": "/DownloadCenter/#task/15be375ea6eb315c91706b79b59e81015f32e3c9"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "Nothing is in progress"
+ },
+ "in every language: all finished": {
+  "ENG": [
+   "All downloads finished",
+   "Nothing is in progress"
+  ],
+  "TCH": [
+   "全部下載完成",
+   "沒有進行中的下載"
+  ],
+  "SCH": [
+   "全部下载完成",
+   "没有进行中的下载"
+  ],
+  "JPN": [
+   "すべてのダウンロードが完了しました",
+   "進行中のダウンロードはありません"
+  ],
+  "KOR": [
+   "모든 다운로드 완료",
+   "진행 중인 다운로드가 없습니다"
+  ],
+  "GER": [
+   "Alle Downloads abgeschlossen",
+   "Keine laufenden Downloads"
+  ],
+  "FRE": [
+   "Tous les téléchargements sont terminés",
+   "Aucun téléchargement en cours"
+  ],
+  "SPA": [
+   "Todas las descargas completadas",
+   "No hay descargas en curso"
+  ],
+  "ESM": [
+   "Todas las descargas completadas",
+   "No hay descargas en curso"
+  ],
+  "ITA": [
+   "Tutti i download completati",
+   "Nessun download in corso"
+  ],
+  "POR": [
+   "Todos os downloads concluídos",
+   "Nenhum download em andamento"
+  ],
+  "RUS": [
+   "Все загрузки завершены",
+   "Нет текущих загрузок"
+  ],
+  "DUT": [
+   "Alle downloads voltooid",
+   "Er is niets bezig"
+  ],
+  "THA": [
+   "ดาวน์โหลดเสร็จทั้งหมดแล้ว",
+   "ไม่มีดาวน์โหลดที่กำลังดำเนินอยู่"
+  ],
+  "HUN": [
+   "Minden letöltés befejeződött",
+   "Nincs folyamatban lévő művelet"
+  ]
+ },
+ "widget: one that stands still": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "1 downloading",
+   "progress": 0.318
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "1.9 MB of 6.0 MB",
+    "value": "31%",
+    "progress": 0.318,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/down",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: two running, one waiting, s": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "2 downloading, 1 waiting",
+   "progress": 0.318
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "1.9 MB of 6.0 MB",
+    "value": "31%",
+    "progress": 0.318,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   },
+   {
+    "title": "endless.bin",
+    "detail": "977 KB downloaded",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/15cfddec3973d342aceb5fec75b87c06960cbe61"
+   },
+   {
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…",
+    "detail": "Waiting, #1 in the queue",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/748fd058baca69a23decb8ca0a1afd41a3658490"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks/down",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: two running, one waiting, m": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "2 downloading, 1 waiting",
+   "progress": 0.318
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "1.9 MB of 6.0 MB",
+    "value": "31%",
+    "progress": 0.318,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   },
+   {
+    "title": "endless.bin",
+    "detail": "977 KB downloaded",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/15cfddec3973d342aceb5fec75b87c06960cbe61"
+   },
+   {
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…",
+    "detail": "Waiting, #1 in the queue",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/748fd058baca69a23decb8ca0a1afd41a3658490"
+   },
+   {
+    "title": "theirs.bin",
+    "detail": "alice: Paused",
+    "icon": "pause",
+    "open": "/DownloadCenter/#task/21f266b91fd39c0d03a68dc1a77bdcc9569f7df7"
+   }
+  ],
+  "series": {
+   "label": "Download speed, last 15 minutes",
+   "points": 90,
+   "moving": true
+  },
+  "open": "/DownloadCenter/#tasks/down",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "widget: two running, one waiting, l": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "2 downloading, 1 waiting",
+   "progress": 0.318
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "1.9 MB of 6.0 MB",
+    "value": "31%",
+    "progress": 0.318,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   },
+   {
+    "title": "endless.bin",
+    "detail": "977 KB downloaded",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/15cfddec3973d342aceb5fec75b87c06960cbe61"
+   },
+   {
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…",
+    "detail": "Waiting, #1 in the queue",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/748fd058baca69a23decb8ca0a1afd41a3658490"
+   }
+  ],
+  "series": {
+   "label": "Download speed, last 15 minutes",
+   "points": 90,
+   "moving": true
+  },
+  "open": "/DownloadCenter/#tasks/down",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "in every language: chart and queue": {
+  "ENG": [
+   "Download speed, last 15 minutes",
+   "2 downloading, 1 waiting",
+   [
+    "1.9 MB of 6.0 MB",
+    "977 KB downloaded",
+    "Waiting, #1 in the queue"
+   ]
+  ],
+  "TCH": [
+   "最近 15 分鐘的下載速度",
+   "2 個下載中、1 個等待中",
+   [
+    "1.9 MB／6.0 MB",
+    "已下載 977 KB",
+    "等待中，佇列第 1 位"
+   ]
+  ],
+  "SCH": [
+   "最近 15 分钟的下载速度",
+   "2 个下载中，1 个等待中",
+   [
+    "1.9 MB/6.0 MB",
+    "已下载 977 KB",
+    "等待中，队列第 1 位"
+   ]
+  ],
+  "JPN": [
+   "過去 15 分間のダウンロード速度",
+   "2 件ダウンロード中、1 件待機中",
+   [
+    "1.9 MB / 6.0 MB",
+    "977 KB ダウンロード済み",
+    "待機中、キューの 1 番目"
+   ]
+  ],
+  "KOR": [
+   "최근 15분 다운로드 속도",
+   "2개 다운로드 중, 1개 대기 중",
+   [
+    "1.9 MB / 6.0 MB",
+    "977 KB 다운로드됨",
+    "대기 중, 대기열 1번째"
+   ]
+  ],
+  "GER": [
+   "Downloadrate der letzten 15 Minuten",
+   "2 werden geladen, 1 warten",
+   [
+    "1.9 MB von 6.0 MB",
+    "977 KB heruntergeladen",
+    "Wartend, Platz 1 in der Warteschlange"
+   ]
+  ],
+  "FRE": [
+   "Vitesse des 15 dernières minutes",
+   "2 en cours, 1 en attente",
+   [
+    "1.9 MB sur 6.0 MB",
+    "977 KB téléchargés",
+    "En attente, n° 1 dans la file"
+   ]
+  ],
+  "SPA": [
+   "Velocidad, últimos 15 minutos",
+   "2 descargando, 1 en espera",
+   [
+    "1.9 MB de 6.0 MB",
+    "977 KB descargados",
+    "En espera, n.º 1 en la cola"
+   ]
+  ],
+  "ESM": [
+   "Velocidad, últimos 15 minutos",
+   "2 descargando, 1 en espera",
+   [
+    "1.9 MB de 6.0 MB",
+    "977 KB descargados",
+    "En espera, n.º 1 en la cola"
+   ]
+  ],
+  "ITA": [
+   "Velocità degli ultimi 15 minuti",
+   "2 in download, 1 in attesa",
+   [
+    "1.9 MB di 6.0 MB",
+    "977 KB scaricati",
+    "In attesa, n. 1 in coda"
+   ]
+  ],
+  "POR": [
+   "Velocidade, últimos 15 minutos",
+   "2 baixando, 1 aguardando",
+   [
+    "1.9 MB de 6.0 MB",
+    "977 KB baixados",
+    "Aguardando, nº 1 na fila"
+   ]
+  ],
+  "RUS": [
+   "Скорость за последние 15 минут",
+   "Загружается: 2, ожидает: 1",
+   [
+    "1.9 MB из 6.0 MB",
+    "Загружено 977 KB",
+    "Ожидание, № 1 в очереди"
+   ]
+  ],
+  "DUT": [
+   "Snelheid, laatste 15 minuten",
+   "2 bezig, 1 wachtend",
+   [
+    "1.9 MB van 6.0 MB",
+    "977 KB gedownload",
+    "Wachten, nr. 1 in de wachtrij"
+   ]
+  ],
+  "THA": [
+   "ความเร็ว 15 นาทีล่าสุด",
+   "กำลังดาวน์โหลด 2 รายการ รอ 1 รายการ",
+   [
+    "1.9 MB จาก 6.0 MB",
+    "ดาวน์โหลดแล้ว 977 KB",
+    "กำลังรอ ลำดับที่ 1 ในคิว"
+   ]
+  ],
+  "HUN": [
+   "Letöltési sebesség az elmúlt 15 percben",
+   "2 letöltés folyamatban, 1 várakozik",
+   [
+    "1.9 MB / 6.0 MB",
+    "977 KB letöltve",
+    "Várakozás, 1. hely a várólistán"
+   ]
+  ]
+ },
+ "widget: of alice": {
+  "items": [
+   {
+    "title": "theirs.bin",
+    "detail": "Paused",
+    "icon": "pause",
+    "open": "/DownloadCenter/#task/21f266b91fd39c0d03a68dc1a77bdcc9569f7df7"
+   }
+  ],
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "Nothing is in progress"
+ },
+ "widget: of another administrator": {
+  "value": {
+   "text": "0 KB/s",
+   "caption": "2 downloading, 1 waiting",
+   "progress": 0.318
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "admin: 1.9 MB of 6.0 MB",
+    "value": "31%",
+    "progress": 0.318,
+    "icon": "download",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   },
+   {
+    "title": "endless.bin",
+    "detail": "admin: 977 KB downloaded",
+    "icon": "download",
+    "open": "/DownloadCenter/#task/15cfddec3973d342aceb5fec75b87c06960cbe61"
+   },
+   {
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…",
+    "detail": "admin: Waiting, #1 in the queue",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/748fd058baca69a23decb8ca0a1afd41a3658490"
+   },
+   {
+    "title": "theirs.bin",
+    "detail": "alice: Paused",
+    "icon": "pause",
+    "open": "/DownloadCenter/#task/21f266b91fd39c0d03a68dc1a77bdcc9569f7df7"
+   }
+  ],
+  "series": {
+   "label": "Download speed, last 15 minutes",
+   "points": 90,
+   "moving": true
+  },
+  "open": "/DownloadCenter/#tasks/down",
+  "refresh": 15,
+  "empty": "Nothing is in progress"
+ },
+ "paused for half an hour": [
+  "1.9 MB of 6.0 MB",
+  "977 KB downloaded",
+  "Paused until <that time>"
+ ],
+ "paused for three days": [
+  "1.9 MB of 6.0 MB",
+  "977 KB downloaded",
+  "Paused until <that time>"
+ ],
+ "status: nothing to say": null,
+ "status: limited, always": {
+  "level": "warn",
+  "text": "Limited speed by the schedule"
+ },
+ "status: limited, not said when small": null,
+ "status: limited for now": {
+  "level": "warn",
+  "text": "Limited speed until <that time>"
+ },
+ "in every language: limited for now": {
+  "ENG": "Limited speed until <that time>",
+  "TCH": "排程限速到 <that time>",
+  "SCH": "计划限速至 <that time>",
+  "JPN": "スケジュールにより <that time> まで速度制限中",
+  "KOR": "일정에 따라 <that time>까지 속도 제한",
+  "GER": "Begrenzte Geschwindigkeit bis <that time>",
+  "FRE": "Vitesse limitée jusqu'à <that time>",
+  "SPA": "Velocidad limitada hasta las <that time>",
+  "ESM": "Velocidad limitada hasta las <that time>",
+  "ITA": "Velocità limitata fino alle <that time>",
+  "POR": "Velocidade limitada até <that time>",
+  "RUS": "Ограничение скорости до <that time>",
+  "DUT": "Beperkte snelheid tot <that time>",
+  "THA": "จำกัดความเร็วถึง <that time>",
+  "HUN": "Korlátozott sebesség eddig: <that time>"
+ },
+ "status: off, always": {
+  "level": "warn",
+  "text": "Paused by the schedule"
+ },
+ "widget: off, always": {
+  "status": {
+   "level": "warn",
+   "text": "Paused by the schedule"
+  },
+  "items": [
+   {
+    "title": "half.bin",
+    "detail": "Paused by the schedule",
+    "progress": 0.167,
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/455ac7eb4327c994645def6d81dcd9b807384f89"
+   },
+   {
+    "title": "endless.bin",
+    "detail": "Paused by the schedule",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/15cfddec3973d342aceb5fec75b87c06960cbe61"
+   },
+   {
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…",
+    "detail": "Paused by the schedule",
+    "icon": "clock",
+    "open": "/DownloadCenter/#task/748fd058baca69a23decb8ca0a1afd41a3658490"
+   }
+  ],
+  "series": {
+   "label": "Download speed, last 15 minutes",
+   "points": 90,
+   "moving": true
+  },
+  "open": "/DownloadCenter/#tasks",
+  "refresh": 60,
+  "empty": "Nothing is in progress"
+ },
+ "status: off for now": {
+  "level": "warn",
+  "text": "Paused by the schedule until <that time>"
+ },
+ "in every language: off for now": {
+  "ENG": "Paused by the schedule until <that time>",
+  "TCH": "排程暫停到 <that time>",
+  "SCH": "计划暂停至 <that time>",
+  "JPN": "スケジュールにより <that time> まで一時停止中",
+  "KOR": "일정에 따라 <that time>까지 일시 중지됨",
+  "GER": "Durch Zeitplan pausiert bis <that time>",
+  "FRE": "En pause (planification) jusqu'à <that time>",
+  "SPA": "En pausa por la programación hasta las <that time>",
+  "ESM": "En pausa por la programación hasta las <that time>",
+  "ITA": "In pausa per pianificazione fino alle <that time>",
+  "POR": "Pausado pelo agendamento até <that time>",
+  "RUS": "Пауза по расписанию до <that time>",
+  "DUT": "Gepauzeerd volgens planning tot <that time>",
+  "THA": "หยุดชั่วคราวตามตารางเวลาถึง <that time>",
+  "HUN": "Az ütemezés szüneteltette eddig: <that time>"
+ },
+ "status: low on space": {
+  "level": "warn",
+  "text": "Low on space: <size> free in Download"
+ },
+ "status: low on space, for alice": "Low on space: <size> free in home/Download",
+ "status: one failed": {
+  "level": "bad",
+  "text": "1 download failed"
+ },
+ "status: two failed": {
+  "level": "bad",
+  "text": "2 downloads failed"
+ },
+ "in every language: two failed": {
+  "ENG": "2 downloads failed",
+  "TCH": "2 個下載失敗",
+  "SCH": "2 个下载失败",
+  "JPN": "2 件のダウンロードが失敗しました",
+  "KOR": "다운로드 2개 실패",
+  "GER": "2 Downloads fehlgeschlagen",
+  "FRE": "2 téléchargements ont échoué",
+  "SPA": "2 descargas fallaron",
+  "ESM": "2 descargas fallaron",
+  "ITA": "2 download non riusciti",
+  "POR": "2 downloads falharam",
+  "RUS": "Не удалось загрузок: 2",
+  "DUT": "2 downloads mislukt",
+  "THA": "ดาวน์โหลดล้มเหลว 2 รายการ",
+  "HUN": "2 letöltés nem sikerült"
+ },
+ "widget: nobody": {
+  "status": 401,
+  "answer": {
+   "error": {
+    "code": "not_signed_in",
+    "message": "Sign in first."
+   }
+  }
+ },
+ "widget: without the privilege": {
+  "status": 403,
+  "answer": {
+   "error": {
+    "code": "not_on_list",
+    "message": "This account does not have access to Download Center yet. Contact your administrator."
+   }
+  }
+ },
+ "widget: with a token": {
+  "status": 403,
+  "answer": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "module": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-cache",
+   "content-type": "text/javascript; charset=utf-8",
+   "last-modified": "<a date>",
+   "referrer-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "about": {
+   "element": true,
+   "import_or_export": false
+  }
+ },
+ "module: its languages": {
+  "ENG": "404 text/plain; charset=utf-8",
+  "TCH": "200 application/json, 25 texts",
+  "SCH": "200 application/json, 25 texts",
+  "JPN": "200 application/json, 25 texts",
+  "KOR": "200 application/json, 25 texts",
+  "GER": "200 application/json, 25 texts",
+  "FRE": "200 application/json, 25 texts",
+  "SPA": "200 application/json, 25 texts",
+  "ESM": "404 text/plain; charset=utf-8",
+  "ITA": "200 application/json, 25 texts",
+  "POR": "200 application/json, 25 texts",
+  "RUS": "200 application/json, 25 texts",
+  "DUT": "200 application/json, 25 texts",
+  "THA": "200 application/json, 25 texts",
+  "HUN": "200 application/json, 25 texts",
+  "CZE": "404 text/plain; charset=utf-8"
+ },
+ "module: links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/5/dropped.bin",
+     "id": "4d7502d576b70e81215d69763173da5d7a23277d",
+     "name": "dropped.bin"
+    },
+    {
+     "source": "x",
+     "error": {
+      "code": "url_not_supported",
+      "message": "不支援這種網址"
+     }
+    }
+   ]
+  }
+ },
+ "module: where the task came from": {
+  "caller": "Deskpane"
+ },
+ "status: no engine": {
+  "level": "bad",
+  "text": "The URL download engine is not running"
+ },
+ "status: no engine, for alice": null,
+ "documents that break a rule": []
+}

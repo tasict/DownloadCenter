@@ -1,0 +1,247 @@
+{
+ "import offered": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "import_available": true
+  }
+ },
+ "found": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "available": true,
+   "official": {
+    "enabled": true,
+    "installed": true,
+    "running": true
+   },
+   "settings": {
+    "found": true
+   },
+   "volumes": [],
+   "users_missing": [],
+   "warnings": null,
+   "migrated": false
+  }
+ },
+ "import": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "official_running",
+    "message": "Stop the official Download Station first"
+   }
+  }
+ },
+ "import with an unknown field": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "official_running",
+    "message": "Stop the official Download Station first"
+   }
+  }
+ },
+ "import no JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "its ports": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "port_in_use",
+    "message": "The official Download Station is using 6881–6889. Use other ports"
+   }
+  }
+ },
+ "ports that touch them": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "from": 6880,
+   "to": 6885
+  }
+ },
+ "the last of them": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "port_in_use",
+    "message": "The official Download Station is using 6881–6889. Use other ports"
+   }
+  }
+ },
+ "ports beside them": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "from": 6890,
+   "to": 6899
+  }
+ },
+ "stop it: no script": {
+  "status": 500,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "The official Download Station service script was not found. Disable it in App Center"
+   }
+  }
+ },
+ "stop it: no script: what was run": [
+  "qpkg_service stop DownloadStation",
+  "qpkg_service disable DownloadStation"
+ ],
+ "found after that": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "enabled": false,
+   "installed": true,
+   "running": true
+  }
+ },
+ "stop it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "running": false
+  }
+ },
+ "stop it: what was run": [
+  "qpkg_service stop DownloadStation",
+  "qpkg_service disable DownloadStation",
+  "qpkg_service stop DownloadStation",
+  "dsd.sh stop",
+  "qpkg_service disable DownloadStation"
+ ],
+ "found once it is stopped": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "available": true,
+   "official": {
+    "enabled": false,
+    "installed": true,
+    "running": false
+   },
+   "settings": {
+    "found": true
+   },
+   "volumes": [],
+   "users_missing": [],
+   "warnings": null,
+   "migrated": false
+  }
+ },
+ "its ports once it is stopped": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "from": 6881,
+   "to": 6889
+  }
+ },
+ "import once it is stopped": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "summary": {
+    "settings": true,
+    "tasks_added": 0,
+    "tasks_skipped": 0,
+    "history_added": 0,
+    "accounts_added": 0,
+    "users_added": 0,
+    "warnings": [],
+    "time": "<unix time>"
+   }
+  }
+ },
+ "stop it again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "running": false
+  }
+ }
+}

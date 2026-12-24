@@ -1,0 +1,3161 @@
+{
+ "code: installed earlier": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": [
+    {
+     "id": "addon-old",
+     "name": "old",
+     "version": "1.00",
+     "description": "An old one",
+     "homepage": "https://www.example.com/x",
+     "type": "qnap-addon",
+     "kind": "qnap-addon",
+     "builtin": false,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "www.example.com",
+     "headers": [],
+     "settings": [],
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books",
+      "other"
+     ],
+     "audience": "admins",
+     "secret_bearing": false,
+     "runs_code": true,
+     "consent": {
+      "user": "admin",
+      "time": 1790000000
+     },
+     "runtime": {
+      "ok": false,
+      "code": "php_missing",
+      "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+     },
+     "site": [
+      "www.example.com"
+     ],
+     "key_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+     "id": "dlm-old-module",
+     "name": "Old module",
+     "version": "1.0",
+     "homepage": "https://www.example.com/",
+     "type": "dlm",
+     "kind": "dlm",
+     "builtin": false,
+     "enabled": true,
+     "needs_setup": false,
+     "host": "www.example.com",
+     "headers": [],
+     "settings": [
+      {
+       "id": "username",
+       "label": "User name",
+       "secret": false,
+       "required": false,
+       "set": true,
+       "value": "hal"
+      },
+      {
+       "id": "password",
+       "label": "Password",
+       "secret": true,
+       "required": false,
+       "set": true
+      }
+     ],
+     "categories": [
+      "video",
+      "audio",
+      "software",
+      "books",
+      "other"
+     ],
+     "audience": "admins",
+     "secret_bearing": true,
+     "runs_code": true,
+     "consent": {
+      "user": "admin",
+      "time": 1790000000
+     },
+     "runtime": {
+      "ok": false,
+      "code": "php_missing",
+      "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+     },
+     "site": [
+      "https://www.example.com/"
+     ]
+    }
+   ],
+   "limit": 50,
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   }
+  }
+ },
+ "code: the reason in Chinese": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "code": "php_missing",
+   "reason": "在 /usr/local/apache/bin/php 找不到 QTS 內建的 PHP"
+  }
+ },
+ "code: export": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "This source has no plugin file to export"
+   }
+  }
+ },
+ "code: test": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "This NAS cannot run this plugin: QTS's built-in PHP was not found at /usr/local/apache/bin/php",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "code: does its account work": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": "This NAS cannot run this plugin: QTS's built-in PHP was not found at /usr/local/apache/bin/php",
+   "ok": false
+  }
+ },
+ "code: one without an account": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "invalid_request",
+    "message": "This source has no account to check"
+   }
+  }
+ },
+ "code: not offered while it cannot run": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "archlinux",
+   "fedora",
+   "internet-archive",
+   "kiwix"
+  ]
+ },
+ "search: only what cannot run": {
+  "status": 409,
+  "answer": {
+   "error": {
+    "code": "search_no_sources",
+    "message": "No search source is enabled"
+   }
+  }
+ },
+ "code: another account": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "dlm-old-module",
+   "name": "Old module",
+   "version": "1.0",
+   "homepage": "https://www.example.com/",
+   "type": "dlm",
+   "kind": "dlm",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [],
+   "settings": [
+    {
+     "id": "username",
+     "label": "User name",
+     "secret": false,
+     "required": false,
+     "set": true,
+     "value": "ada"
+    },
+    {
+     "id": "password",
+     "label": "Password",
+     "secret": true,
+     "required": false,
+     "set": true
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "audience": "all",
+   "secret_bearing": true,
+   "runs_code": true,
+   "consent": {
+    "user": "admin",
+    "time": 1790000000
+   },
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   },
+   "site": [
+    "https://www.example.com/"
+   ]
+  }
+ },
+ "code: a new name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field name is not valid"
+   }
+  }
+ },
+ "code: look at a module": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": true,
+   "description": "What it does",
+   "exists": false,
+   "id": "dlm-example-module",
+   "key_changed": false,
+   "kind": "dlm",
+   "name": "Example",
+   "runs_code": true,
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   },
+   "sha256": "e1f5402b4ee2d94739d0cdbd54b33d380e34940db4efb9c68db754dbbc45933e",
+   "site": [
+    "https://www.example.com/"
+   ],
+   "version": "1.5"
+  }
+ },
+ "code: its sha256": {
+  "of_the_file": true
+ },
+ "code: look at an add-on": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": false,
+   "description": "An add-on",
+   "exists": false,
+   "id": "addon-example-addon",
+   "key_changed": false,
+   "key_fingerprint": "<the key's sha256>",
+   "kind": "qnap-addon",
+   "name": "example_addon",
+   "runs_code": true,
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   },
+   "sha256": "<the add-on's sha256>",
+   "site": [
+    "www.example.com",
+    "files.example.com"
+   ],
+   "version": "1.01"
+  }
+ },
+ "code: look at a new version signed by another": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": true,
+   "description": "An add-on",
+   "exists": true,
+   "id": "addon-old",
+   "key_changed": true,
+   "key_fingerprint": "<the key's sha256>",
+   "kind": "qnap-addon",
+   "name": "old",
+   "runs_code": true,
+   "runtime": {
+    "ok": false,
+    "code": "php_missing",
+    "reason": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   },
+   "sha256": "<the new version's sha256>",
+   "site": [
+    "www.example.com",
+    "files.example.com"
+   ],
+   "version": "1.01"
+  }
+ },
+ "code: no such file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "This is not a search module or add-on file"
+   }
+  }
+ },
+ "code: not Base64": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "This is not a search module or add-on file"
+   }
+  }
+ },
+ "code: a host file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Only search modules can be installed"
+   }
+  }
+ },
+ "code: over 2 MiB": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The file is larger than 2 MiB"
+   }
+  }
+ },
+ "code: no INFO": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The package lacks INFO"
+   }
+  }
+ },
+ "code: INFO is no JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field INFO of the package is not valid"
+   }
+  }
+ },
+ "code: another type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Only search modules can be installed"
+   }
+  }
+ },
+ "code: no name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field name of the package is not valid"
+   }
+  }
+ },
+ "code: no module in it": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The package lacks search.php"
+   }
+  }
+ },
+ "code: a module outside": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field module of the package is not valid"
+   }
+  }
+ },
+ "code: a bad class": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field class of the package is not valid"
+   }
+  }
+ },
+ "code: a link": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The package contains a link, a device or an unsafe file name"
+   }
+  }
+ },
+ "code: a file outside": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The package contains a link, a device or an unsafe file name"
+   }
+  }
+ },
+ "code: 65 files": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The package has too many files"
+   }
+  }
+ },
+ "code: an add-on that was changed": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The add-on is damaged or was modified"
+   }
+  }
+ },
+ "code: an add-on without search": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The add-on does not offer search"
+   }
+  }
+ },
+ "code: an add-on with a bad version": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field version of the package is not valid"
+   }
+  }
+ },
+ "code: an add-on without a description": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field description of the package is not valid"
+   }
+  }
+ },
+ "code: install without consent": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_consent_required",
+    "message": "Agree to the terms for this exact file before installing it"
+   }
+  }
+ },
+ "code: consent to another file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_consent_required",
+    "message": "Agree to the terms for this exact file before installing it"
+   }
+  }
+ },
+ "code: consent without the sum": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_consent_required",
+    "message": "Agree to the terms for this exact file before installing it"
+   }
+  }
+ },
+ "code: consent refused": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_consent_required",
+    "message": "Agree to the terms for this exact file before installing it"
+   }
+  }
+ },
+ "code: consent": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_runtime_unavailable",
+    "message": "QTS's built-in PHP was not found at /usr/local/apache/bin/php"
+   }
+  }
+ },
+ "code: consent, in Chinese": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_runtime_unavailable",
+    "message": "在 /usr/local/apache/bin/php 找不到 QTS 內建的 PHP"
+   }
+  }
+ },
+ "code: a plugin file with the id of a program": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_exists",
+    "message": "A search source with this id already exists"
+   }
+  }
+ },
+ "code: and in its place": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_exists",
+    "message": "A search source with this id already exists"
+   }
+  }
+ },
+ "code: delete": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "code: its files": {
+  "left": [
+   "dlm-old-module"
+  ]
+ },
+ "nothing there: GET {id}": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search source not found"
+   }
+  }
+ },
+ "nothing there: POST {id}/test": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search source not found"
+   }
+  }
+ },
+ "nothing there: POST {id}/verify": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search source not found"
+   }
+  }
+ },
+ "nothing there: DELETE {id}": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search source not found"
+   }
+  }
+ },
+ "example: check": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "exists": false,
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "homepage": "https://www.example.com/",
+   "hosts": [
+    "www.example.com"
+   ],
+   "id": "example-library",
+   "keeps_settings": false,
+   "match": "",
+   "name": "Example Library",
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": false
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": false
+    }
+   ],
+   "sha256": "",
+   "type": "json",
+   "version": "1.2"
+  }
+ },
+ "example: install": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": true,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": false
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": false
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "admins",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "example: switch on without the key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": true,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": false
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": false
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "admins",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "search: a source without its key": {
+  "status": 409,
+  "answer": {
+   "error": {
+    "code": "search_no_sources",
+    "message": "No search source is enabled"
+   }
+  }
+ },
+ "example: the key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": true
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": true,
+     "value": "en"
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "admins",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "search: example": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search example>",
+   "q": "big  \"buck\" (bunny)",
+   "category": "video",
+   "done": true,
+   "sources": [
+    {
+     "id": "example-library",
+     "name": "Example Library",
+     "state": "done",
+     "count": 2
+    }
+   ],
+   "results": [
+    {
+     "title": "Big Buck Bunny (1080p)",
+     "size": 276445467,
+     "seeders": 31,
+     "leechers": 2,
+     "webseed": true,
+     "date": 1211241600,
+     "category": "video",
+     "sources": [
+      "example-library"
+     ],
+     "page": "https://www.example.com/films/big-buck-bunny-1080p",
+     "infohash": "3f9a2c0b7d5e41a8b6c2e9f0d1a47b3c5e8f2a61",
+     "torrent_url": "https://files.example.com/torrents/big-buck-bunny-1080p.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Field Recordings, Vol. 2",
+     "seeders": 0,
+     "webseed": true,
+     "date": 1717401600,
+     "category": "audio",
+     "sources": [
+      "example-library"
+     ],
+     "infohash": "9b2e4d6f8a0c1e3b5d7f9a1c3e5b7d9f0a2c4e6b",
+     "magnet": "magnet:?xt=urn:btih:9b2e4d6f8a0c1e3b5d7f9a1c3e5b7d9f0a2c4e6b&dn=Field+Recordings%2C+Vol.+2&tr=udp%3A%2F%2Ftracker.example.org%3A6969%2Fannounce"
+    }
+   ],
+   "total": 2
+  }
+ },
+ "example: what was asked": [
+  {
+   "method": "GET",
+   "host": "www.example.com",
+   "url": "/v2/search?q=big+buck+bunny&kind=film&rows=100&page=1&lang=en",
+   "headers": {
+    "host": "www.example.com",
+    "user-agent": "DownloadCenter/<version> (+https://github.com/tasict/DownloadCenter)",
+    "connection": "close",
+    "accept": "application/json",
+    "authorization": "Bearer secret",
+    "accept-encoding": "gzip"
+   }
+  }
+ ],
+ "search: a category it does not have": {
+  "status": 409,
+  "answer": {
+   "error": {
+    "code": "search_no_sources",
+    "message": "No search source is enabled"
+   }
+  }
+ },
+ "search: nothing left of the keyword": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search nothing left of the keyword>",
+   "q": "\"*\"",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "example-library",
+     "name": "Example Library",
+     "state": "done",
+     "count": 0
+    }
+   ],
+   "results": [],
+   "total": 0
+  }
+ },
+ "replace: for everyone": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": true
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": true,
+     "value": "en"
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "all",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "replace: another version": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: another host": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: another path": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: another parameter": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: other variables": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: the host in capitals": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: other headers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: other links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: other fields": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: a setting more": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: the key no longer secret": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: another label": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": true
+  }
+ },
+ "replace: another type": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": true,
+   "keeps_settings": false
+  }
+ },
+ "replace: keeping": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "New name",
+   "version": "2.0",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": true
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": true,
+     "value": "en"
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "x",
+   "audience": "all",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "replace: a test of one that keeps them": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ms": "<integer>",
+   "ok": true
+  }
+ },
+ "replace: a test of one that does not": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "Fill in the settings of this source first",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "replace: with settings": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": true,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": true
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": true,
+     "value": "de"
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "all",
+   "secret_bearing": true,
+   "runs_code": false
+  }
+ },
+ "replace: starting anew": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": true,
+   "host": "www.example.com",
+   "headers": [
+    "Accept",
+    "Authorization"
+   ],
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true,
+     "set": false
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)",
+     "secret": false,
+     "required": false,
+     "set": false
+    }
+   ],
+   "categories": [
+    "video",
+    "audio",
+    "books",
+    "other"
+   ],
+   "webseed": true,
+   "test_query": "big buck bunny",
+   "audience": "admins",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "replace: by a Torznab file": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_exists",
+    "message": "A search source with this id already exists"
+   }
+  }
+ },
+ "replace: export": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"example-library.json\"",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "schema": 1,
+   "id": "example-library",
+   "name": "Example Library",
+   "version": "1.2",
+   "description": "Openly licensed films, music and books from the Example Library.",
+   "homepage": "https://www.example.com/",
+   "type": "json",
+   "prefer": "torrent",
+   "webseed": true,
+   "request": {
+    "url": "https://www.example.com/v2/search?q={query}&kind={category}&rows={limit}&page={page}&lang={setting:language}",
+    "headers": {
+     "Accept": "application/json",
+     "Authorization": "Bearer {setting:apikey}"
+    },
+    "strip": "\"*:()"
+   },
+   "settings": [
+    {
+     "id": "apikey",
+     "label": "API key",
+     "secret": true,
+     "required": true
+    },
+    {
+     "id": "language",
+     "label": "Language (optional, for example en)"
+    }
+   ],
+   "categories": {
+    "audio": "music",
+    "books": "text",
+    "other": "",
+    "video": "film"
+   },
+   "test_query": "big buck bunny",
+   "response": {
+    "items": "data.results",
+    "require": [
+     "available"
+    ],
+    "fields": {
+     "title": "title",
+     "size": "files.total_bytes",
+     "infohash": "torrent.btih",
+     "magnet": "torrent.magnet",
+     "torrent": "https://files.example.com/t/{id}.torrent",
+     "page": {
+      "from": "links.details",
+      "replace": [
+       "http://",
+       "https://"
+      ]
+     },
+     "date": "published",
+     "seeders": "stats.seeders",
+     "leechers": "stats.leechers",
+     "category": "kind"
+    }
+   }
+  }
+ },
+ "refused: schema": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field schema has an unsupported value: 2"
+   }
+  }
+ },
+ "refused: a short id": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The id must be 2 to 40 lower-case letters, digits or hyphens, starting with a letter or digit"
+   }
+  }
+ },
+ "refused: no name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field name is missing"
+   }
+  }
+ },
+ "refused: a long name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field name is too long"
+   }
+  }
+ },
+ "refused: a control character": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field name is not valid"
+   }
+  }
+ },
+ "refused: homepage": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field homepage is not valid"
+   }
+  }
+ },
+ "refused: prefer": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field prefer has an unsupported value: x"
+   }
+  }
+ },
+ "refused: match": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field match has an unsupported value: x"
+   }
+  }
+ },
+ "refused: no request": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field request.url is missing"
+   }
+  }
+ },
+ "refused: no query": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address must contain the search keyword"
+   }
+  }
+ },
+ "refused: a query in a catalogue": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address of a source matched on the NAS cannot contain the search keyword"
+   }
+  }
+ },
+ "refused: the host in a variable": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The host name of the request address must be written out, not taken from a variable"
+   }
+  }
+ },
+ "refused: an address with a user": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address is not valid"
+   }
+  }
+ },
+ "refused: an IP address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address must name a host, not an IP address or localhost"
+   }
+  }
+ },
+ "refused: an unknown variable": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown variable x"
+   }
+  }
+ },
+ "refused: an undeclared setting": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown variable setting:x"
+   }
+  }
+ },
+ "refused: an open brace": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The request address is not valid"
+   }
+  }
+ },
+ "refused: a forbidden header": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The header Cookie is not allowed"
+   }
+  }
+ },
+ "refused: the keyword in a header": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown variable query"
+   }
+  }
+ },
+ "refused: 11 headers": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field request.headers is too long"
+   }
+  }
+ },
+ "refused: a setting twice": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field settings.apikey is not valid"
+   }
+  }
+ },
+ "refused: a setting without a label": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field settings.apikey.label is missing"
+   }
+  }
+ },
+ "refused: a bad setting id": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field settings.API is not valid"
+   }
+  }
+ },
+ "refused: an unknown category": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field categories has an unsupported value: all"
+   }
+  }
+ },
+ "refused: no title": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field mapping must give a title"
+   }
+  }
+ },
+ "refused: nothing to download": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field mapping must give an infohash, a magnet link or a .torrent address"
+   }
+  }
+ },
+ "refused: a bad path": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The path a..b is not valid"
+   }
+  }
+ },
+ "refused: a bad replacement": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The field response.fields.page.replace is not valid"
+   }
+  }
+ },
+ "refused: an unknown field": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown field \"more\""
+   }
+  }
+ },
+ "refused: an unknown key": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown field \"more\""
+   }
+  }
+ },
+ "refused: a wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The plugin is not valid JSON: <what the parser says>"
+   }
+  }
+ },
+ "refused: over 64 KiB": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The plugin is larger than 64 KiB"
+   }
+  }
+ },
+ "refused: a setting that is not there": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Unknown setting x"
+   }
+  }
+ },
+ "from an address: http address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The plugin address must be an https address"
+   }
+  }
+ },
+ "from an address: on the NAS": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "Could not get the plugin: This address is not allowed: a search source cannot be on this NAS or a local address"
+   }
+  }
+ },
+ "from an address: not there": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "Could not get the plugin: The source answered with HTTP 404"
+   }
+  }
+ },
+ "torznab: no name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Enter a name for the Torznab server"
+   }
+  }
+ },
+ "torznab: no address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "Enter the address of the Torznab server"
+   }
+  }
+ },
+ "torznab: a wrong address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The server address must be an http or https address"
+   }
+  }
+ },
+ "torznab: a user in it": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_invalid",
+    "message": "The server address must be an http or https address"
+   }
+  }
+ },
+ "search: a feed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search a feed>",
+   "q": "any",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "feed",
+     "name": "Feed feed",
+     "state": "done",
+     "count": 3
+    }
+   ],
+   "results": [
+    {
+     "title": "Café & bar",
+     "size": 1000,
+     "seeders": 7,
+     "leechers": 3,
+     "date": 1767323045,
+     "category": "other",
+     "sources": [
+      "feed"
+     ],
+     "page": "https://www.example.com/page",
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=Caf%C3%A9+%26+bar",
+     "torrent_url": "https://www.example.com/t/a.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Base32",
+     "category": "other",
+     "sources": [
+      "feed"
+     ],
+     "infohash": "0000000000000000000000000000000000000000",
+     "magnet": "magnet:?xt=urn:btih:0000000000000000000000000000000000000000&dn=Base32"
+    },
+    {
+     "title": "Odd <i> values",
+     "category": "other",
+     "sources": [
+      "feed"
+     ],
+     "infohash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "magnet": "magnet:?xt=urn:btih:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&dn=Odd+%3Ci%3E+values"
+    }
+   ],
+   "total": 3
+  }
+ },
+ "search: a catalogue": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search a catalogue>",
+   "q": "RELEASE first",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "atom",
+     "name": "Feed atom",
+     "state": "done",
+     "count": 1
+    }
+   ],
+   "results": [
+    {
+     "title": "First Release 1.0",
+     "size": 5,
+     "date": 1767323045,
+     "category": "software",
+     "sources": [
+      "atom"
+     ],
+     "page": "https://www.example.com/first",
+     "torrent_url": "https://files.example.com/first.torrent",
+     "ref": "<string>"
+    }
+   ],
+   "total": 1
+  }
+ },
+ "search: a catalogue, kept": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search a catalogue, kept>",
+   "q": "second",
+   "category": "software",
+   "done": true,
+   "sources": [
+    {
+     "id": "atom",
+     "name": "Feed atom",
+     "state": "done",
+     "count": 1
+    }
+   ],
+   "results": [
+    {
+     "title": "Second release",
+     "category": "software",
+     "sources": [
+      "atom"
+     ],
+     "torrent_url": "https://files.example.com/second.torrent",
+     "ref": "<string>"
+    }
+   ],
+   "total": 1
+  }
+ },
+ "catalogue: asked for once": [
+  {
+   "url": "/atom",
+   "headers": {
+    "host": "www.example.com",
+    "user-agent": "DownloadCenter/<version> (+https://github.com/tasict/DownloadCenter)",
+    "connection": "close",
+    "accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8",
+    "accept-encoding": "gzip"
+   }
+  }
+ ],
+ "catalogue: test": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ms": "<integer>",
+   "ok": true
+  }
+ },
+ "search: failures": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search failures>",
+   "q": "some words",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "away",
+     "name": "Source away",
+     "state": "failed",
+     "count": 0,
+     "error": "The source is busy, try again later"
+    },
+    {
+     "id": "bad-certificate",
+     "name": "Source bad-certificate",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not connect"
+    },
+    {
+     "id": "busy",
+     "name": "Source busy",
+     "state": "failed",
+     "count": 0,
+     "error": "The source is busy, try again later"
+    },
+    {
+     "id": "denied",
+     "name": "Source denied",
+     "state": "failed",
+     "count": 0,
+     "error": "The source answered with HTTP 403"
+    },
+    {
+     "id": "denied-key",
+     "name": "Source denied-key",
+     "state": "failed",
+     "count": 0,
+     "error": "The server refused the API key"
+    },
+    {
+     "id": "error-404",
+     "name": "Source error-404",
+     "state": "failed",
+     "count": 0,
+     "error": "The source answered with HTTP 404"
+    },
+    {
+     "id": "error-500",
+     "name": "Source error-500",
+     "state": "failed",
+     "count": 0,
+     "error": "The source answered with HTTP 500"
+    },
+    {
+     "id": "no-json",
+     "name": "Source no-json",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not read the answer"
+    },
+    {
+     "id": "no-list",
+     "name": "Source no-list",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not read the answer"
+    },
+    {
+     "id": "no-name",
+     "name": "Source no-name",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not connect"
+    },
+    {
+     "id": "silent",
+     "name": "Source silent",
+     "state": "failed",
+     "count": 0,
+     "error": "Timed out"
+    },
+    {
+     "id": "to-a-file",
+     "name": "Source to-a-file",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not connect"
+    },
+    {
+     "id": "to-a-magnet",
+     "name": "Source to-a-magnet",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not read the answer"
+    },
+    {
+     "id": "to-itself",
+     "name": "Source to-itself",
+     "state": "failed",
+     "count": 0,
+     "error": "Could not connect"
+    },
+    {
+     "id": "to-the-nas",
+     "name": "Source to-the-nas",
+     "state": "failed",
+     "count": 0,
+     "error": "This address is not allowed: a search source cannot be on this NAS or a local address"
+    },
+    {
+     "id": "too-large",
+     "name": "Source too-large",
+     "state": "failed",
+     "count": 0,
+     "error": "The answer is too large"
+    }
+   ],
+   "results": [],
+   "total": 0
+  }
+ },
+ "torznab: answers an error, key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "The server refused the API key",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "torznab: answers an error, busy": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "The source is busy, try again later",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "torznab: answers an error, other": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "The source reported an error: Function not available for some words at … and k",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "torznab: answers an error, html": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 0,
+   "error": "Could not read the answer",
+   "ms": "<integer>",
+   "ok": false
+  }
+ },
+ "search: the same from two": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search the same from two>",
+   "q": "same",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "one",
+     "name": "Source one",
+     "state": "done",
+     "count": 3
+    },
+    {
+     "id": "two",
+     "name": "Source two",
+     "state": "done",
+     "count": 2
+    }
+   ],
+   "results": [
+    {
+     "title": "Same",
+     "size": 77,
+     "seeders": 5,
+     "leechers": 9,
+     "category": "other",
+     "sources": [
+      "one",
+      "two"
+     ],
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=Same",
+     "torrent_url": "http://files.example.com/x.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Only one",
+     "category": "other",
+     "sources": [
+      "one"
+     ],
+     "infohash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "magnet": "magnet:?xt=urn:btih:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&dn=Only+one"
+    },
+    {
+     "title": "No hash",
+     "category": "other",
+     "sources": [
+      "one"
+     ],
+     "torrent_url": "https://files.example.com/n.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "No hash",
+     "category": "other",
+     "sources": [
+      "two"
+     ],
+     "torrent_url": "https://files.example.com/n.torrent",
+     "ref": "<string>"
+    }
+   ],
+   "total": 4
+  }
+ },
+ "search: more than 100": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "total": 100,
+   "results": 100,
+   "last": "Result 99",
+   "count": 100
+  }
+ },
+ "results: some of them": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "id",
+   "q",
+   "category",
+   "done",
+   "sources",
+   "results",
+   "total"
+  ]
+ },
+ "searches: while it runs": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<the first search>",
+   "q": "first",
+   "category": "all",
+   "done": false,
+   "sources": [
+    {
+     "id": "one",
+     "name": "Source one",
+     "state": "done",
+     "count": 3
+    },
+    {
+     "id": "silent",
+     "name": "Source silent",
+     "state": "running",
+     "count": 0
+    }
+   ],
+   "results": [
+    {
+     "title": "Same",
+     "seeders": 1,
+     "leechers": 9,
+     "category": "other",
+     "sources": [
+      "one"
+     ],
+     "infohash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "magnet": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=Same",
+     "torrent_url": "http://files.example.com/x.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Only one",
+     "category": "other",
+     "sources": [
+      "one"
+     ],
+     "infohash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "magnet": "magnet:?xt=urn:btih:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&dn=Only+one"
+    },
+    {
+     "title": "No hash",
+     "category": "other",
+     "sources": [
+      "one"
+     ],
+     "torrent_url": "https://files.example.com/n.torrent",
+     "ref": "<string>"
+    }
+   ],
+   "total": 3
+  }
+ },
+ "searches: the first after a second": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "done": true,
+   "sources": [
+    {
+     "id": "one",
+     "name": "Source one",
+     "state": "done",
+     "count": 3
+    },
+    {
+     "id": "silent",
+     "name": "Source silent",
+     "state": "cancelled",
+     "count": 0
+    }
+   ]
+  }
+ },
+ "searches: three are kept": {
+  "first": 404,
+  "second": 200
+ },
+ "searches: another account's token": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ },
+ "searches: 21 in a minute": [
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  202,
+  429
+ ],
+ "searches: the 22nd": {
+  "status": 429,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "rate_limited",
+    "message": "Too many requests"
+   }
+  }
+ },
+ "search: results with files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<search results with files>",
+   "q": "files",
+   "category": "all",
+   "done": true,
+   "sources": [
+    {
+     "id": "files",
+     "name": "Source files",
+     "state": "done",
+     "count": 10
+    }
+   ],
+   "results": [
+    {
+     "title": "Good",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/good.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Slow",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/slow.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Slow2",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/slow.torrent?2",
+     "ref": "<string>"
+    },
+    {
+     "title": "Slow3",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/slow.torrent?3",
+     "ref": "<string>"
+    },
+    {
+     "title": "Gone",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/gone.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "A magnet link",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/magnet.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "To the LAN",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.example.com/lan.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Another port",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "ref": "<string>"
+    },
+    {
+     "title": "In the LAN",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://files.lan/s/lan.torrent",
+     "ref": "<string>"
+    },
+    {
+     "title": "Rebinding",
+     "category": "other",
+     "sources": [
+      "files"
+     ],
+     "torrent_url": "http://rebind.example.com/x.torrent",
+     "ref": "<string>"
+    }
+   ],
+   "total": 10
+  }
+ },
+ "file: Good": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"15535c902bf9425c41d42722ee127041e9ee54d9.torrent\"",
+   "content-type": "application/x-bittorrent",
+   "x-content-type-options": "nosniff"
+  },
+  "bytes": {
+   "length": 96,
+   "sha1": "703f887f11494e741f2ce04f01b85fc9d76fb0e6"
+  }
+ },
+ "file: Gone": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "file: A magnet link": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "magnet": "magnet:?xt=urn:btih:cccccccccccccccccccccccccccccccccccccccc&dn=A+magnet+link&tr=http%3A%2F%2Ftracker.example.org%2Fa"
+  }
+ },
+ "file: To the LAN": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "file: Another port": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "file: In the LAN": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "file: Rebinding": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_torrent_failed",
+    "message": "This source did not give a valid .torrent file"
+   }
+  }
+ },
+ "file: by another account": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ },
+ "file: a third at once": {
+  "status": 429,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "rate_limited",
+    "message": "Too many requests"
+   }
+  }
+ },
+ "file: the first two": [
+  200,
+  200
+ ],
+ "file: kept": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"15535c902bf9425c41d42722ee127041e9ee54d9.torrent\"",
+   "content-length": "96",
+   "content-type": "application/x-bittorrent",
+   "x-content-type-options": "nosniff"
+  },
+  "about": "the file"
+ },
+ "file: the source for administrators": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "files",
+   "name": "Source files",
+   "type": "json",
+   "kind": "custom",
+   "builtin": false,
+   "enabled": false,
+   "needs_setup": false,
+   "host": "www.example.com",
+   "headers": [],
+   "settings": [],
+   "categories": [
+    "video",
+    "audio",
+    "software",
+    "books",
+    "other"
+   ],
+   "audience": "all",
+   "secret_bearing": false,
+   "runs_code": false
+  }
+ },
+ "file: of a source that is off": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ },
+ "limit: one more": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_limit",
+    "message": "There can be at most 50 search sources"
+   }
+  }
+ },
+ "limit: a Torznab server more": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "search_plugin_limit",
+    "message": "There can be at most 50 search sources"
+   }
+  }
+ },
+ "limit: the check does not tell": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "exists": false
+  }
+ },
+ "limit: a new version": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "two",
+   "enabled": true
+  }
+ },
+ "limit: how many there are": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": 50,
+   "limit": 50
+  }
+ },
+ "not written": {
+  "status": 500,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "internal",
+    "message": "Internal error"
+   }
+  }
+ },
+ "after a restart: a source": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "id": "dlm-old-module",
+    "enabled": true,
+    "audience": "all",
+    "settings": [
+     {
+      "id": "username",
+      "label": "User name",
+      "secret": false,
+      "required": false,
+      "set": true,
+      "value": "ada"
+     },
+     {
+      "id": "password",
+      "label": "Password",
+      "secret": true,
+      "required": false,
+      "set": true
+     }
+    ]
+   }
+  ]
+ },
+ "after a restart: a search": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Search not found"
+   }
+  }
+ }
+}

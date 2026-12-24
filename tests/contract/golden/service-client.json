@@ -1,0 +1,727 @@
+{
+ "the token looks as documented": true,
+ "me": {
+  "user": "admin",
+  "admin": true,
+  "via": "token",
+  "scopes": [
+   "tasks:read",
+   "tasks:add",
+   "tasks:remove",
+   "files:delete"
+  ],
+  "token": {
+   "expires_at": 0,
+   "folders": [],
+   "id": "<tok 1>",
+   "ip_allow": [],
+   "name": "service",
+   "rate_limit": 120,
+   "sources": []
+  },
+  "home_folder": "",
+  "version": "<version>"
+ },
+ "add": {
+  "status": 200,
+  "json": {
+   "id": "4a21910735ceb751b893c222f6f103e8b43b6e36",
+   "merged": false,
+   "name": "show.mkv",
+   "results": [
+    {
+     "source": "http://files.lan/f/7000000/show.mkv?hold=2500000",
+     "id": "4a21910735ceb751b893c222f6f103e8b43b6e36",
+     "name": "show.mkv"
+    }
+   ]
+  }
+ },
+ "its id": true,
+ "add again": {
+  "status": 409,
+  "code": "duplicate",
+  "message": "This task is already in the list",
+  "id": "4a21910735ceb751b893c222f6f103e8b43b6e36"
+ },
+ "while it downloads": {
+  "id": "4a21910735ceb751b893c222f6f103e8b43b6e36",
+  "name": "show.mkv",
+  "source": "http://files.lan/f/7000000/show.mkv?hold=2500000",
+  "state": "downloading",
+  "progress": 35.7,
+  "size": 7000000,
+  "done": 2500000,
+  "error": null,
+  "location": "@DownloadCenterTemp/4a21910735ceb751b893c222f6f103e8b43b6e36",
+  "in_temp": true
+ },
+ "the list says the same": {
+  "same": true,
+  "keys": [
+   "counts",
+   "down_rate",
+   "next",
+   "tasks",
+   "up_rate"
+  ]
+ },
+ "done": {
+  "id": "4a21910735ceb751b893c222f6f103e8b43b6e36",
+  "name": "show.mkv",
+  "source": "http://files.lan/f/7000000/show.mkv?hold=2500000",
+  "state": "done",
+  "progress": 100,
+  "size": 7000000,
+  "done": 7000000,
+  "error": null,
+  "location": "Download/show.mkv"
+ },
+ "remove, the file stays": {
+  "status": 200,
+  "json": {
+   "ok": true
+  }
+ },
+ "the file is there": true,
+ "remove again": {
+  "status": 404,
+  "code": "not_found",
+  "message": "Task not found"
+ },
+ "ask for it": {
+  "status": 404,
+  "code": "not_found",
+  "message": "Task not found"
+ },
+ "remove with the file": {
+  "status": 200,
+  "json": {
+   "ok": true
+  }
+ },
+ "the file is gone": true,
+ "refusal: token_invalid": {
+  "status": 401,
+  "code": "token_invalid",
+  "message": "Invalid token"
+ },
+ "refusal: token_expired": {
+  "status": 401,
+  "code": "token_expired",
+  "message": "The token has expired"
+ },
+ "refusal: not_signed_in": {
+  "status": 401,
+  "code": "not_signed_in",
+  "message": "Sign in first."
+ },
+ "refusal: ip_not_allowed": {
+  "status": 403,
+  "code": "ip_not_allowed",
+  "message": "The token is not allowed from this address"
+ },
+ "refusal: rate_limited": {
+  "status": 429,
+  "code": "rate_limited",
+  "message": "Too many requests"
+ },
+ "refusal: duplicate_other_owner": {
+  "status": 409,
+  "code": "duplicate_other_owner",
+  "message": "Another user is already downloading this torrent"
+ },
+ "refusal: folder_not_allowed": {
+  "status": 403,
+  "code": "folder_not_allowed",
+  "message": "The token may not use this folder"
+ },
+ "refusal: a folder that is not there": {
+  "status": 403,
+  "code": "folder_not_allowed",
+  "message": "This folder cannot be used"
+ },
+ "refusal: source_not_allowed": {
+  "status": 403,
+  "code": "source_not_allowed",
+  "message": "The token may not add URLs"
+ },
+ "refusal: magnet_invalid": {
+  "status": 400,
+  "code": "magnet_invalid",
+  "message": "Invalid magnet link format"
+ },
+ "refusal: bt_unavailable": {
+  "status": 400,
+  "code": "bt_unavailable",
+  "message": "This NAS cannot download torrents (the BT engine is missing)"
+ },
+ "refusal: url_not_supported": {
+  "status": 400,
+  "code": "url_not_supported",
+  "message": "This type of URL is not supported"
+ },
+ "refusal: not_found": {
+  "status": 404,
+  "code": "not_found",
+  "message": "Task not found"
+ },
+ "refusal: another account's task": {
+  "status": 404,
+  "code": "not_found",
+  "message": "Task not found"
+ },
+ "missing scope: read": {
+  "status": 403,
+  "code": "insufficient_scope",
+  "message": "The token lacks the scope tasks:read",
+  "read": "tasks:read"
+ },
+ "missing scope: add": {
+  "status": 403,
+  "code": "insufficient_scope",
+  "message": "The token lacks the scope tasks:add",
+  "read": "tasks:add"
+ },
+ "missing scope: remove": {
+  "status": 403,
+  "code": "insufficient_scope",
+  "message": "The token lacks the scope tasks:remove",
+  "read": "tasks:remove"
+ },
+ "missing scope: files": {
+  "status": 403,
+  "code": "insufficient_scope",
+  "message": "Deleting data needs the files:delete scope",
+  "read": "files:delete"
+ },
+ "state: queued": {
+  "id": "60fe76561ec0802534425a92ff9044f012e67ef2",
+  "name": "queued.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/queued.bin",
+  "owner": "admin",
+  "state": "queued",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 2,
+  "size": 4000000,
+  "done": 0,
+  "progress": 0,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/60fe76561ec0802534425a92ff9044f012e67ef2/queued.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "queue_rank": 1,
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: queued, alone": {
+  "same": true
+ },
+ "state: metadata": {
+  "id": "de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61",
+  "name": "",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/metadata.bin",
+  "owner": "admin",
+  "state": "metadata",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 3,
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/de8b29fc1fb340b7bea54c1861d46ea4e1a7fe61",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: metadata, alone": {
+  "same": true
+ },
+ "state: downloading": {
+  "id": "19a5cd7a583b4b5b026b91092d8aac2b358902af",
+  "name": "downloading.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/downloading.bin",
+  "owner": "admin",
+  "state": "downloading",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 4,
+  "size": 4000000,
+  "done": 1500000,
+  "progress": 37.5,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 1790000000,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/19a5cd7a583b4b5b026b91092d8aac2b358902af/downloading.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: downloading, alone": {
+  "same": true
+ },
+ "state: checking": {
+  "id": "865bb55d4bf3dc282ce4e64a1c851393365798c3",
+  "name": "checking.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/checking.bin",
+  "owner": "admin",
+  "state": "checking",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 5,
+  "size": 4000000,
+  "done": 3999999,
+  "progress": 100,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/865bb55d4bf3dc282ce4e64a1c851393365798c3/checking.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: checking, alone": {
+  "same": true
+ },
+ "state: paused": {
+  "id": "a6766026366694dbe616bf7b4fcfcef3b5deb451",
+  "name": "paused.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/paused.bin",
+  "owner": "admin",
+  "state": "paused",
+  "user_paused": true,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 6,
+  "size": 4000000,
+  "done": 2000000,
+  "progress": 50,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/a6766026366694dbe616bf7b4fcfcef3b5deb451/paused.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: paused, alone": {
+  "same": true
+ },
+ "state: seeding": {
+  "id": "15be375ea6eb315c91706b79b59e81015f32e3c9",
+  "name": "seeding.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/seeding.bin",
+  "owner": "admin",
+  "state": "seeding",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 7,
+  "size": 4000000,
+  "done": 4000000,
+  "progress": 100,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 1.5,
+  "up_total": 6000000,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 1790000100,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "Download/seeding.bin",
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: seeding, alone": {
+  "same": true
+ },
+ "state: moving": {
+  "id": "335db787d9b185820035e6d5895205a8cf6055c4",
+  "name": "moving.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/moving.bin",
+  "owner": "admin",
+  "state": "moving",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 8,
+  "size": 4000000,
+  "done": 4000000,
+  "progress": 100,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/335db787d9b185820035e6d5895205a8cf6055c4/moving.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: moving, alone": {
+  "same": true
+ },
+ "state: done": {
+  "id": "b21e32b30d2d4ee97a42cacab86fd1a8530c5c81",
+  "name": "done.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/done.bin",
+  "owner": "admin",
+  "state": "done",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 9,
+  "size": 4000000,
+  "done": 4000000,
+  "progress": 100,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 1790000200,
+  "error": null,
+  "folder": "Download",
+  "move_to": "",
+  "location": "Download/done.bin",
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: done, alone": {
+  "same": true
+ },
+ "state: error": {
+  "id": "5266ec5d3470ad127490ebec3b1daa5c7e98d374",
+  "name": "error.bin",
+  "kind": "torrent",
+  "proto": "bt",
+  "source": "http://files.lan/f/1000/error.bin",
+  "owner": "admin",
+  "state": "error",
+  "user_paused": false,
+  "sched_paused": false,
+  "wake_time": 0,
+  "position": 10,
+  "size": 4000000,
+  "done": 1,
+  "progress": 0,
+  "down_rate": 0,
+  "up_rate": 0,
+  "eta": -1,
+  "peers": 0,
+  "seeds": 0,
+  "ratio": 0,
+  "up_total": 0,
+  "active_secs": 0,
+  "created_at": "<unix time>",
+  "started_at": 0,
+  "finished_at": 0,
+  "error": {
+   "code": "dl_22",
+   "message": "Invalid server response (status=500)"
+  },
+  "folder": "Download",
+  "move_to": "",
+  "location": "@DownloadCenterTemp/5266ec5d3470ad127490ebec3b1daa5c7e98d374/error.bin",
+  "in_temp": true,
+  "auto_remove": "",
+  "files_total": 0,
+  "files_chosen": 0,
+  "is_folder": false,
+  "comment": "",
+  "engine": "libtorrent",
+  "sequential": false,
+  "caller": "Download Center",
+  "peers_known": 0,
+  "no_peers_since": 0,
+  "peer_searches": 0,
+  "metadata_since": 0
+ },
+ "state: error, alone": {
+  "same": true
+ },
+ "states: limits": {
+  "0": 10,
+  "1": 1,
+  "1000": 10,
+  "1001": 10,
+  "-1": 10,
+  "x": 10,
+  "": 10
+ },
+ "states: counted": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": 0,
+   "downloading": 1,
+   "engines": {
+    "builtin": "up"
+   },
+   "folders": [
+    {
+     "free": "<integer>",
+     "path": "Download"
+    }
+   ],
+   "schedule": {
+    "enabled": false,
+    "mode": "full"
+   },
+   "up_rate": 0
+  }
+ },
+ "states: as filters": {
+  "queued": [
+   "queued"
+  ],
+  "metadata": [
+   "metadata"
+  ],
+  "downloading": [
+   "checking",
+   "downloading",
+   "metadata",
+   "moving"
+  ],
+  "checking": [
+   "checking"
+  ],
+  "paused": [
+   "alices.bin",
+   "paused"
+  ],
+  "seeding": [
+   "seeding"
+  ],
+  "moving": [
+   "moving"
+  ],
+  "done": [
+   "done"
+  ],
+  "error": [
+   "error"
+  ],
+  "active": [],
+  "all": [
+   "alices.bin",
+   "checking",
+   "done",
+   "downloading",
+   "error",
+   "metadata",
+   "moving",
+   "paused",
+   "queued",
+   "seeding"
+  ],
+  "down": [],
+  "x": []
+ },
+ "QTS does not answer": {
+  "GET me": "200",
+  "GET tasks?limit=1000": "200",
+  "POST tasks": "200",
+  "GET tasks/{id}": "200",
+  "DELETE tasks/{missing}?delete_files=false": "404 not_found"
+ },
+ "no download engine": {
+  "GET me": "200",
+  "GET tasks?limit=1000": "200",
+  "POST tasks": "400 url_unavailable",
+  "GET tasks/{id}": "200",
+  "DELETE tasks/{missing}?delete_files=false": "404 not_found"
+ },
+ "no daemon": {
+  "GET me": "gone ECONNREFUSED",
+  "GET tasks?limit=1000": "gone ECONNREFUSED",
+  "POST tasks": "gone ECONNREFUSED",
+  "GET tasks/{id}": "gone ECONNREFUSED",
+  "DELETE tasks/{missing}?delete_files=false": "gone ECONNREFUSED"
+ }
+}

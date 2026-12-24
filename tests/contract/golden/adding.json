@@ -1,0 +1,1556 @@
+{
+ "text: nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": []
+  }
+ },
+ "text: no links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": []
+  }
+ },
+ "text: one of each": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "http://files.lan/a.zip",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "HTTPS://Files.LAN/B.TAR.GZ",
+     "kind": "url",
+     "name": "B.TAR.GZ",
+     "ext": "tar.gz"
+    },
+    {
+     "url": "ftp://u:p@files.lan/c.iso",
+     "kind": "url",
+     "name": "c.iso",
+     "ext": "iso"
+    },
+    {
+     "url": "sftp://files.lan/d",
+     "kind": "url",
+     "name": "d",
+     "ext": ""
+    },
+    {
+     "url": "ftps://files.lan/e.bin",
+     "kind": "url",
+     "name": "e.bin",
+     "ext": "bin"
+    },
+    {
+     "url": "scp://files.lan/f",
+     "kind": "url",
+     "name": "f",
+     "ext": ""
+    },
+    {
+     "url": "magnet:?xt=urn:btih:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&dn=A%20Name",
+     "kind": "magnet",
+     "name": "A Name",
+     "ext": ""
+    },
+    {
+     "url": "http://files.lan/g.mp4",
+     "kind": "url",
+     "name": "g.mp4",
+     "ext": "mp4"
+    }
+   ]
+  }
+ },
+ "text: what follows a link": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "http://files.lan/a.zip",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/b.zip",
+     "kind": "url",
+     "name": "b.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/c.zip",
+     "kind": "url",
+     "name": "c.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/d.zip",
+     "kind": "url",
+     "name": "d.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/e.zip?x=1&y=2",
+     "kind": "url",
+     "name": "e.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/f_(1).zip",
+     "kind": "url",
+     "name": "f_(1).zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/g.zip",
+     "kind": "url",
+     "name": "g.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/h.zip",
+     "kind": "url",
+     "name": "h.zip",
+     "ext": "zip"
+    }
+   ]
+  }
+ },
+ "text: names": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "http://files.lan/",
+     "kind": "page",
+     "name": "files.lan",
+     "ext": ""
+    },
+    {
+     "url": "http://files.lan",
+     "kind": "page",
+     "name": "files.lan",
+     "ext": ""
+    },
+    {
+     "url": "http://files.lan/page",
+     "kind": "url",
+     "name": "page",
+     "ext": ""
+    },
+    {
+     "url": "http://files.lan/a%20b%2Fc.zip",
+     "kind": "url",
+     "name": "c.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/x.html",
+     "kind": "page",
+     "name": "x.html",
+     "ext": "html"
+    },
+    {
+     "url": "http://files.lan/x.php?id=1",
+     "kind": "page",
+     "name": "x.php",
+     "ext": "php"
+    },
+    {
+     "url": "http://files.lan/x.torrent?a=b",
+     "kind": "torrent",
+     "name": "x.torrent",
+     "ext": "torrent"
+    },
+    {
+     "url": "http://files.lan/%E9%9B%BB.mkv",
+     "kind": "url",
+     "name": "電.mkv",
+     "ext": "mkv"
+    },
+    {
+     "url": "http://files.lan/%zz.zip",
+     "kind": "url",
+     "name": "",
+     "ext": ""
+    },
+    {
+     "url": "http://files.lan/a.zip#part",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    }
+   ]
+  }
+ },
+ "text: twice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "http://files.lan/a.zip",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://files.lan/a.zip#x",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    }
+   ]
+  }
+ },
+ "text: a file hoster": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "https://mega.nz/file/abc#key",
+     "kind": "url",
+     "name": "abc",
+     "ext": "",
+     "hoster": "mega"
+    },
+    {
+     "url": "https://www.mediafire.com/file/x/y.zip/file",
+     "kind": "url",
+     "name": "file",
+     "ext": ""
+    },
+    {
+     "url": "https://drive.google.com/file/d/abc/view",
+     "kind": "url",
+     "name": "view",
+     "ext": ""
+    }
+   ]
+  }
+ },
+ "text: 2001 links": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": 2000,
+   "last": "1999.zip"
+  }
+ },
+ "text: of a wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format: <what the parser says>"
+   }
+  }
+ },
+ "page: links of all kinds": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [
+    {
+     "url": "http://www.example.com/s/a.zip",
+     "kind": "url",
+     "name": "a.zip",
+     "ext": "zip"
+    },
+    {
+     "url": "http://www.example.com/b.iso",
+     "kind": "url",
+     "name": "b.iso",
+     "ext": "iso"
+    },
+    {
+     "url": "http://www.example.com/c.tar.gz",
+     "kind": "url",
+     "name": "c.tar.gz",
+     "ext": "tar.gz"
+    },
+    {
+     "url": "http://files.lan/d.mkv?x=1&y=2",
+     "kind": "url",
+     "name": "d.mkv",
+     "ext": "mkv"
+    },
+    {
+     "url": "http://www.example.com/s/i.jpg",
+     "kind": "url",
+     "name": "i.jpg",
+     "ext": "jpg"
+    },
+    {
+     "url": "http://www.example.com/s/v.mp4",
+     "kind": "url",
+     "name": "v.mp4",
+     "ext": "mp4"
+    },
+    {
+     "url": "magnet:?xt=urn:btih:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&dn=B",
+     "kind": "magnet",
+     "name": "B",
+     "ext": ""
+    },
+    {
+     "url": "http://www.example.com/s/t.torrent",
+     "kind": "torrent",
+     "name": "t.torrent",
+     "ext": "torrent"
+    },
+    {
+     "url": "http://files.lan/s.7z",
+     "kind": "url",
+     "name": "s.7z",
+     "ext": "7z"
+    },
+    {
+     "url": "http://files.lan/script.exe",
+     "kind": "url",
+     "name": "script.exe",
+     "ext": "exe"
+    },
+    {
+     "url": "http://files.lan/bare.zip",
+     "kind": "url",
+     "name": "bare.zip",
+     "ext": "zip"
+    }
+   ],
+   "page": "http://www.example.com/s/links.html"
+  }
+ },
+ "page: how it was asked for": [
+  {
+   "method": "GET",
+   "host": "www.example.com",
+   "url": "/s/links.html",
+   "headers": {
+    "host": "www.example.com",
+    "user-agent": "Mozilla/5.0 (compatible; DownloadCenter/1.0)",
+    "accept-encoding": "gzip"
+   }
+  }
+ ],
+ "page: nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [],
+   "page": "http://www.example.com/s/none.html"
+  }
+ },
+ "page: after a redirect": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [],
+   "page": "http://www.example.com/s/none.html"
+  }
+ },
+ "page: spaces around the address": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [],
+   "page": "http://www.example.com/s/none.html"
+  }
+ },
+ "page: address and text": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "links": [],
+   "page": "http://www.example.com/s/none.html"
+  }
+ },
+ "page: ftp": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_not_supported",
+    "message": "Only http/https web pages can be read"
+   }
+  }
+ },
+ "page: no address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_not_supported",
+    "message": "Only http/https web pages can be read"
+   }
+  }
+ },
+ "page: not there": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "The web page responded with 404 Not Found"
+   }
+  }
+ },
+ "page: no such name": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "Cannot read this web page: Get \"http://nowhere.lan/\": lookup nowhere.lan on 10.77.0.2:53: no such host"
+   }
+  }
+ },
+ "page: refused": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "Cannot read this web page: Get \"http://files.lan:9/\": dial tcp 10.77.0.2:9: connect: connection refused"
+   }
+  }
+ },
+ "page: wrong certificate": {
+  "status": 502,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "fetch_failed",
+    "message": "Cannot read this web page: Get \"https://selfsigned.example.com/\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+   }
+  }
+ },
+ "look at: a folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "8d0df40a1cfc123a66a25841b0cc8662524ac164",
+   "state": "ready",
+   "torrent": {
+    "comment": "A comment",
+    "files": [
+     {
+      "index": 0,
+      "path": "Album/a.bin",
+      "size": 40000
+     },
+     {
+      "index": 1,
+      "path": "Album/sub/b.txt",
+      "size": 3000
+     }
+    ],
+    "infohash": "8d0df40a1cfc123a66a25841b0cc8662524ac164",
+    "is_folder": true,
+    "name": "Album",
+    "private": false,
+    "size": 43000,
+    "trackers": 3
+   }
+  }
+ },
+ "look at: a private one": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "be934b37fda28b259a3febfc81d3e2737d496b60",
+   "state": "ready",
+   "torrent": {
+    "comment": "",
+    "files": [
+     {
+      "index": 0,
+      "path": "Private/a.bin",
+      "size": 40000
+     },
+     {
+      "index": 1,
+      "path": "Private/sub/b.txt",
+      "size": 3000
+     }
+    ],
+    "infohash": "be934b37fda28b259a3febfc81d3e2737d496b60",
+    "is_folder": true,
+    "name": "Private",
+    "private": true,
+    "size": 43000,
+    "trackers": 1
+   }
+  }
+ },
+ "look at: a single file, as file[]": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "626bc83a30af3d272e5ab02d098886ce88dd402f",
+   "state": "ready",
+   "torrent": {
+    "comment": "",
+    "files": [
+     {
+      "index": 0,
+      "path": "one.bin",
+      "size": 100
+     }
+    ],
+    "infohash": "626bc83a30af3d272e5ab02d098886ce88dd402f",
+    "is_folder": false,
+    "name": "one.bin",
+    "private": false,
+    "size": 100,
+    "trackers": 0
+   }
+  }
+ },
+ "look at: two: the first counts": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": "Album"
+ },
+ "look at: garbage": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "torrent_invalid",
+    "message": "Invalid torrent file format"
+   }
+  }
+ },
+ "look at: no file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No .torrent file received"
+   }
+  }
+ },
+ "look at: by a token without torrents": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "source_not_allowed",
+    "message": "The token may not add torrent files"
+   }
+  }
+ },
+ "look at: no form": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid upload format"
+   }
+  }
+ },
+ "look at: a form without a boundary": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid upload format"
+   }
+  }
+ },
+ "check: the same, other content, garbage": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "a.torrent",
+     "kind": "torrent",
+     "status": "same_torrent",
+     "task_id": "<album>",
+     "task_name": "Album",
+     "name": "Album"
+    },
+    {
+     "source": "x.torrent",
+     "kind": "torrent",
+     "status": "new"
+    },
+    {
+     "source": "p.torrent",
+     "kind": "torrent",
+     "status": "new",
+     "name": "Private",
+     "private": true
+    }
+   ]
+  }
+ },
+ "check: the same content in another torrent": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "again.torrent",
+     "kind": "torrent",
+     "status": "same_content",
+     "task_id": "<album>",
+     "name": "Album"
+    },
+    {
+     "source": "other.torrent",
+     "kind": "torrent",
+     "status": "new",
+     "name": "Album"
+    }
+   ]
+  }
+ },
+ "check: the same content, by alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "again.torrent",
+     "kind": "torrent",
+     "status": "new",
+     "name": "Album"
+    }
+   ]
+  }
+ },
+ "check: no file": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": null
+  }
+ },
+ "check: by a token without torrents": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "source_not_allowed",
+    "message": "The token may not add torrent files"
+   }
+  }
+ },
+ "merge: other files": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "The file lists differ, so they cannot be merged"
+   }
+  }
+ },
+ "merge: no such task": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "merge: by alice": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_owner",
+    "message": "This is not your task"
+   }
+  }
+ },
+ "merge: the same torrent": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "duplicate",
+    "message": "This task is already in the list"
+   },
+   "id": "<album>"
+  }
+ },
+ "merge: a private one": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "private_torrent",
+    "message": "Private torrents are not merged with other torrents"
+   }
+  }
+ },
+ "merge: added": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<album>",
+   "merged": true,
+   "name": "Album",
+   "results": [
+    {
+     "source": "x.torrent",
+     "id": "<album>",
+     "name": "Album",
+     "merged": true
+    }
+   ]
+  }
+ },
+ "merge: added again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<album>",
+   "merged": true,
+   "name": "Album",
+   "results": [
+    {
+     "source": "x.torrent",
+     "id": "<album>",
+     "name": "Album",
+     "merged": true
+    }
+   ]
+  }
+ },
+ "merge: what the task shows": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "sources": [
+    {
+     "hash": "<album>",
+     "kind": "torrent",
+     "source": "Album.torrent",
+     "name": "Album",
+     "active": true,
+     "added_at": "<unix time>"
+    },
+    {
+     "hash": "<again>",
+     "kind": "torrent",
+     "source": "Album.torrent",
+     "name": "Album",
+     "active": false,
+     "added_at": "<unix time>"
+    }
+   ],
+   "log": [
+    "Added (torrent)",
+    "Added another torrent with the same content as a backup source"
+   ]
+  }
+ },
+ "merge: the source as a task of its own": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<again>",
+   "merged": false,
+   "name": "Album",
+   "results": [
+    {
+     "source": "x.torrent",
+     "id": "<again>",
+     "name": "Album"
+    }
+   ]
+  }
+ },
+ "merge: with a missing task, as an address": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "id",
+   "merged",
+   "name",
+   "results"
+  ]
+ },
+ "torrent by address: by a token without torrents": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "source_not_allowed",
+    "message": "The token may not add torrent files"
+   }
+  }
+ },
+ "torrent by address": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "<linked>",
+   "merged": false,
+   "name": "linked.bin",
+   "results": [
+    {
+     "source": "http://files.lan/s/linked.torrent",
+     "id": "<linked>",
+     "name": "linked.bin"
+    }
+   ]
+  }
+ },
+ "torrent by address: shown as": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "kind": "torrent",
+   "source": "linked.bin.torrent",
+   "name": "linked.bin"
+  }
+ },
+ "torrent by address: no torrent there": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "97b447c74b35319646149698f4fd5cc0b03eb97b",
+   "merged": false,
+   "name": "page.torrent",
+   "results": [
+    {
+     "source": "http://files.lan/s/page.torrent",
+     "id": "97b447c74b35319646149698f4fd5cc0b03eb97b",
+     "name": "page.torrent"
+    }
+   ]
+  }
+ },
+ "torrent by address: on the NAS, by alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "3c464763e60a0d24fe818a9700e27c9c0f9321c6",
+   "merged": false,
+   "name": "x.torrent",
+   "results": [
+    {
+     "source": "http://10.77.0.1:8899/x.torrent",
+     "id": "3c464763e60a0d24fe818a9700e27c9c0f9321c6",
+     "name": "x.torrent"
+    }
+   ]
+  }
+ },
+ "token for magnet links: an address": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "source_not_allowed",
+    "message": "The token may not add URLs"
+   }
+  }
+ },
+ "token for magnet links: both": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/5/token.bin",
+     "error": {
+      "code": "source_not_allowed",
+      "message": "The token may not add URLs"
+     }
+    },
+    {
+     "source": "magnet:?xt=urn:btih:dddddddddddddddddddddddddddddddddddddddd",
+     "id": "dddddddddddddddddddddddddddddddddddddddd",
+     "name": ""
+    }
+   ]
+  }
+ },
+ "token for addresses: a magnet link": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "source_not_allowed",
+    "message": "The token may not add magnet links"
+   }
+  }
+ },
+ "token for a folder: check with Media": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "a.torrent",
+     "kind": "torrent",
+     "status": "new",
+     "name": "Looked at"
+    }
+   ]
+  }
+ },
+ "token for a folder: probe with Media": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "7661c9aa611884f37570877fe11d2ced2d6b07bc",
+   "state": "ready",
+   "torrent": {
+    "comment": "",
+    "files": [
+     {
+      "index": 0,
+      "path": "Looked at/a.bin",
+      "size": 10
+     }
+    ],
+    "infohash": "7661c9aa611884f37570877fe11d2ced2d6b07bc",
+    "is_folder": true,
+    "name": "Looked at",
+    "private": false,
+    "size": 10,
+    "trackers": 0
+   }
+  }
+ },
+ "token for a folder: check with Download": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "items": [
+    {
+     "source": "a.torrent",
+     "kind": "torrent",
+     "status": "new",
+     "name": "Looked at"
+    }
+   ]
+  }
+ },
+ "token for a folder: probe with Download": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>",
+   "infohash": "7661c9aa611884f37570877fe11d2ced2d6b07bc",
+   "state": "ready",
+   "torrent": {
+    "comment": "",
+    "files": [
+     {
+      "index": 0,
+      "path": "Looked at/a.bin",
+      "size": 10
+     }
+    ],
+    "infohash": "7661c9aa611884f37570877fe11d2ced2d6b07bc",
+    "is_folder": true,
+    "name": "Looked at",
+    "private": false,
+    "size": 10,
+    "trackers": 0
+   }
+  }
+ },
+ "token for a folder: another": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "The token may not use this folder"
+   }
+  }
+ },
+ "token for a folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "4468be25ab180fcaa6e15e3236d572adadeac920",
+   "merged": false,
+   "name": "token.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/5/token.bin",
+     "id": "4468be25ab180fcaa6e15e3236d572adadeac920",
+     "name": "token.bin"
+    }
+   ]
+  }
+ },
+ "login: none given": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  }
+ },
+ "login: given": {
+  "state": "done",
+  "error": null
+ },
+ "login: given, by alice": {
+  "state": "done",
+  "error": null
+ },
+ "login: given, wrong": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  }
+ },
+ "login: of the site, by itself": {
+  "state": "done",
+  "error": null
+ },
+ "login: of the site, not wanted": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  }
+ },
+ "login: of the site, chosen": {
+  "state": "done",
+  "error": null
+ },
+ "login: of the site, one that is not there": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  }
+ },
+ "login: of the site, another account's": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=401)"
+  }
+ },
+ "added via webmcp": {
+  "caller": "AI agent"
+ },
+ "added via link": {
+  "caller": "Link"
+ },
+ "added via widget": {
+  "caller": "Deskpane"
+ },
+ "added via x": {
+  "caller": "Download Center"
+ },
+ "files from the widget": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "via-widget-1.torrent",
+     "id": "ee936dbc44695d59a3c4adf69e00220fa6210f3b",
+     "name": "via-widget-1"
+    },
+    {
+     "source": "via-widget-2.torrent",
+     "id": "8ad774dba36d08c75a2bf0b92e31fb1be39a57cc",
+     "name": "via-widget-2"
+    },
+    {
+     "source": "x.torrent",
+     "error": {
+      "code": "torrent_invalid",
+      "message": "種子檔格式不正確"
+     }
+    }
+   ]
+  }
+ },
+ "files from the widget: their caller": [
+  [
+   "via-widget-1",
+   "Deskpane",
+   "paused"
+  ],
+  [
+   "via-widget-2",
+   "Deskpane",
+   "paused"
+  ]
+ ],
+ "added by a token": {
+  "caller": "API: My <app>"
+ },
+ "several: added": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/9/bulk1.bin",
+     "id": "86807aafbaee26e220bf5f66320b3753dcf65e08",
+     "name": "bulk1.bin"
+    },
+    {
+     "source": "http://files.lan/f/9/bulk2.bin",
+     "id": "5ec6746500878c0da08f31134989fcbf282e1f4b",
+     "name": "bulk2.bin"
+    },
+    {
+     "source": "http://files.lan/f/9/bulk1.bin",
+     "id": "86807aafbaee26e220bf5f66320b3753dcf65e08",
+     "name": "bulk1.bin",
+     "duplicate": true,
+     "error": {
+      "code": "duplicate",
+      "message": "This task is already in the list"
+     }
+    },
+    {
+     "source": "x",
+     "error": {
+      "code": "url_not_supported",
+      "message": "This type of URL is not supported"
+     }
+    },
+    {
+     "source": "http://files.lan/f/9/bulk3.bin?status=404",
+     "id": "d4add67110e5fd250f6b953b3eb2dd466180b13c",
+     "name": "bulk3.bin"
+    }
+   ]
+  }
+ },
+ "several: start": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 3,
+   "ok": true
+  }
+ },
+ "several: after that": {
+  "bulk1.bin": "done",
+  "bulk2.bin": "done",
+  "bulk3.bin": "error"
+ },
+ "several: retry, of which one failed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 3,
+   "ok": true
+  }
+ },
+ "several: pause, of which none runs": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 3,
+   "ok": true
+  }
+ },
+ "failed: pause": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "id": "<failed>",
+    "name": "failed.bin",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/5/failed.bin?status=404",
+    "owner": "admin",
+    "state": "paused",
+    "user_paused": true,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 28,
+    "size": 0,
+    "done": 0,
+    "progress": 0,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": 0,
+    "created_at": "<unix time>",
+    "started_at": 0,
+    "finished_at": 0,
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "@DownloadCenterTemp/<failed>",
+    "in_temp": true,
+    "auto_remove": "",
+    "files_total": 0,
+    "files_chosen": 0,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false
+   }
+  }
+ },
+ "failed: after it": {
+  "state": "error",
+  "user_paused": true,
+  "error": {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  }
+ },
+ "failed: its events": [
+  "task.added",
+  "task.failed",
+  "task.paused",
+  "task.failed"
+ ],
+ "several: pause for a time": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "several: paused 1": {
+  "user_paused": true,
+  "until": true
+ },
+ "several: paused 2": {
+  "user_paused": true,
+  "until": true
+ },
+ "several: resume": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 2,
+   "ok": true
+  }
+ },
+ "several: resumed 1": {
+  "user_paused": false,
+  "wake_time": 0
+ },
+ "several: resumed 2": {
+  "user_paused": false,
+  "wake_time": 0
+ },
+ "several: remove completed": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "count": 6,
+   "ok": true
+  }
+ },
+ "several: left": {
+  "bulk3.bin": "error"
+ }
+}

@@ -1,0 +1,1261 @@
+{
+ "one field": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_down": 1000
+   }
+  }
+ },
+ "fields of two objects": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "ftp.max_num": 7,
+    "history_days": 30,
+    "http.max_up": 2000
+   }
+  }
+ },
+ "null for an object": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "other letter case": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "history_days": 31,
+    "http.max_down": 3
+   }
+  }
+ },
+ "both cases": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_down": 4
+   }
+  }
+ },
+ "unknown fields": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "a key twice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_up": 7
+   }
+  }
+ },
+ "wrapped": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_down": 8
+   }
+  }
+ },
+ "wrapped, and fields beside it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "ftp.max_num": 8,
+    "http.max_down": 9
+   }
+  }
+ },
+ "wrapper of another type": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "ftp.max_num": 9
+   }
+  }
+ },
+ "null in the wrapper": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "all of what GET answered": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "places: none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "ftp.max_num": 2
+   }
+  }
+ },
+ "places: too many": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "bt.max_num": 50,
+    "ftp.max_num": 50,
+    "http.max_num": 50
+   }
+  }
+ },
+ "limits below zero": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_down": -1,
+    "http.max_up": -1
+   }
+  }
+ },
+ "auto_remove unknown": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "auto_remove seeded": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "auto_remove": "seeded"
+   }
+  }
+ },
+ "auto_remove nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "auto_remove": ""
+   }
+  }
+ },
+ "history: none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "history_days": 90
+   }
+  }
+ },
+ "disk below zero": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "disk_low_mb": -5
+   }
+  }
+ },
+ "disk": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "disk_low_mb": 2048
+   }
+  }
+ },
+ "ports turned round": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.lt_port_from": 27405,
+    "torrent.lt_port_to": 27405
+   }
+  }
+ },
+ "port 0": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.lt_port_from": 16891,
+    "torrent.lt_port_to": 16899
+   }
+  }
+ },
+ "port too high": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "last port too high": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.lt_port_from": 27401,
+    "torrent.lt_port_to": 99999
+   }
+  }
+ },
+ "seeding places": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.max_seeding": 50
+   }
+  }
+ },
+ "seeding places below zero": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.max_seeding": 0
+   }
+  }
+ },
+ "hours and days": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.likely_dead_days": 30,
+    "torrent.no_sharing_hours": 1
+   }
+  }
+ },
+ "hours and days, the other way": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.likely_dead_days": 1,
+    "torrent.no_sharing_hours": 168
+   }
+  }
+ },
+ "client names": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.peer_agent": "Agentxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "torrent.peer_version": "12"
+   }
+  }
+ },
+ "two letters": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "torrent.peer_id": "AB"
+   }
+  }
+ },
+ "address with the page": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "external_url": "https://nas.example.com:8081"
+   }
+  }
+ },
+ "address with the page, in small letters": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "external_url": "https://nas.example.com"
+   }
+  }
+ },
+ "address of something else": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "external_url": "ftp://x"
+   }
+  }
+ },
+ "no address": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "external_url": ""
+   }
+  }
+ },
+ "a fraction": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid settings format: <what the parser says>"
+   }
+  }
+ },
+ "a number as text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid settings format: <what the parser says>"
+   }
+  }
+ },
+ "an object as text": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid settings format: <what the parser says>"
+   }
+  }
+ },
+ "too big a number": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid settings format: <what the parser says>"
+   }
+  }
+ },
+ "three profiles": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.bt": "b",
+    "proxy.notify_profile": "c",
+    "proxy.profiles": "(gone)",
+    "proxy.url_default": "a",
+    "proxy.profiles.0.for_users": true,
+    "proxy.profiles.0.has_password": true,
+    "proxy.profiles.0.host": "a.lan",
+    "proxy.profiles.0.id": "a",
+    "proxy.profiles.0.name": "Name a",
+    "proxy.profiles.0.no_proxy": "x.lan",
+    "proxy.profiles.0.port": 3128,
+    "proxy.profiles.0.remote_dns": true,
+    "proxy.profiles.0.sites": "a.example.com",
+    "proxy.profiles.0.type": "http",
+    "proxy.profiles.0.user": "u-a",
+    "proxy.profiles.1.for_users": true,
+    "proxy.profiles.1.has_password": true,
+    "proxy.profiles.1.host": "b.lan",
+    "proxy.profiles.1.id": "b",
+    "proxy.profiles.1.name": "Name b",
+    "proxy.profiles.1.no_proxy": "x.lan",
+    "proxy.profiles.1.port": 1080,
+    "proxy.profiles.1.remote_dns": true,
+    "proxy.profiles.1.sites": "b.example.com",
+    "proxy.profiles.1.type": "socks5",
+    "proxy.profiles.1.user": "u-b",
+    "proxy.profiles.2.for_users": true,
+    "proxy.profiles.2.has_password": false,
+    "proxy.profiles.2.host": "c.lan",
+    "proxy.profiles.2.id": "c",
+    "proxy.profiles.2.name": "Name c",
+    "proxy.profiles.2.no_proxy": "x.lan",
+    "proxy.profiles.2.port": 3128,
+    "proxy.profiles.2.remote_dns": true,
+    "proxy.profiles.2.sites": "c.example.com",
+    "proxy.profiles.2.type": "http",
+    "proxy.profiles.2.user": "u-c"
+   }
+  }
+ },
+ "the second of them": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.profiles.1.name": "Second"
+   }
+  }
+ },
+ "a password left as it is": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "passwords in the wrapper": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.profiles.2.has_password": true
+   }
+  }
+ },
+ "passwords of a wrong type": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_num": 4
+   }
+  }
+ },
+ "has_password is not for writing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "a list one shorter": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.notify_profile": "",
+    "proxy.profiles.2.for_users": "(gone)",
+    "proxy.profiles.2.has_password": "(gone)",
+    "proxy.profiles.2.host": "(gone)",
+    "proxy.profiles.2.id": "(gone)",
+    "proxy.profiles.2.name": "(gone)",
+    "proxy.profiles.2.no_proxy": "(gone)",
+    "proxy.profiles.2.port": "(gone)",
+    "proxy.profiles.2.remote_dns": "(gone)",
+    "proxy.profiles.2.sites": "(gone)",
+    "proxy.profiles.2.type": "(gone)",
+    "proxy.profiles.2.user": "(gone)"
+   }
+  }
+ },
+ "a list one longer": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.profiles.2.for_users": false,
+    "proxy.profiles.2.has_password": false,
+    "proxy.profiles.2.host": "",
+    "proxy.profiles.2.id": "d",
+    "proxy.profiles.2.name": "",
+    "proxy.profiles.2.no_proxy": "",
+    "proxy.profiles.2.port": 8080,
+    "proxy.profiles.2.remote_dns": false,
+    "proxy.profiles.2.sites": "",
+    "proxy.profiles.2.type": "http",
+    "proxy.profiles.2.user": ""
+   }
+  }
+ },
+ "the second taken out": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.bt": "",
+    "proxy.profiles.1.has_password": false,
+    "proxy.profiles.1.id": "d",
+    "proxy.profiles.1.name": "D",
+    "proxy.profiles.2.for_users": "(gone)",
+    "proxy.profiles.2.has_password": "(gone)",
+    "proxy.profiles.2.host": "(gone)",
+    "proxy.profiles.2.id": "(gone)",
+    "proxy.profiles.2.name": "(gone)",
+    "proxy.profiles.2.no_proxy": "(gone)",
+    "proxy.profiles.2.port": "(gone)",
+    "proxy.profiles.2.remote_dns": "(gone)",
+    "proxy.profiles.2.sites": "(gone)",
+    "proxy.profiles.2.type": "(gone)",
+    "proxy.profiles.2.user": "(gone)"
+   }
+  }
+ },
+ "back without its password": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.bt": "b",
+    "proxy.profiles.1.id": "b",
+    "proxy.profiles.1.name": "Name b",
+    "proxy.profiles.1.port": 3128,
+    "proxy.profiles.1.type": "http"
+   }
+  }
+ },
+ "no id, the same id, a long id": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.bt": "",
+    "proxy.profiles.1.host": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.lan",
+    "proxy.profiles.1.id": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "proxy.profiles.1.name": "Name yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "proxy.profiles.1.port": 8080,
+    "proxy.profiles.1.sites": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.example.com",
+    "proxy.profiles.1.user": "u-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "proxy.profiles.2.for_users": true,
+    "proxy.profiles.2.has_password": false,
+    "proxy.profiles.2.host": "z.lan",
+    "proxy.profiles.2.id": "z",
+    "proxy.profiles.2.name": "z.lan",
+    "proxy.profiles.2.no_proxy": "x.lan",
+    "proxy.profiles.2.port": 1080,
+    "proxy.profiles.2.remote_dns": true,
+    "proxy.profiles.2.sites": "z.example.com",
+    "proxy.profiles.2.type": "socks5",
+    "proxy.profiles.2.user": "u- z",
+    "proxy.profiles.3.for_users": true,
+    "proxy.profiles.3.has_password": false,
+    "proxy.profiles.3.host": "w.lan",
+    "proxy.profiles.3.id": "w",
+    "proxy.profiles.3.name": "Name w",
+    "proxy.profiles.3.no_proxy": "x.lan",
+    "proxy.profiles.3.port": 3128,
+    "proxy.profiles.3.remote_dns": true,
+    "proxy.profiles.3.sites": "w.example.com",
+    "proxy.profiles.3.type": "http",
+    "proxy.profiles.3.user": "u-w"
+   }
+  }
+ },
+ "defaults of missing profiles": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.url_default": ""
+   }
+  }
+ },
+ "null for the list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "proxy.profiles.0.for_users": "(gone)",
+    "proxy.profiles.0.has_password": "(gone)",
+    "proxy.profiles.0.host": "(gone)",
+    "proxy.profiles.0.id": "(gone)",
+    "proxy.profiles.0.name": "(gone)",
+    "proxy.profiles.0.no_proxy": "(gone)",
+    "proxy.profiles.0.port": "(gone)",
+    "proxy.profiles.0.remote_dns": "(gone)",
+    "proxy.profiles.0.sites": "(gone)",
+    "proxy.profiles.0.type": "(gone)",
+    "proxy.profiles.0.user": "(gone)",
+    "proxy.profiles.1.for_users": "(gone)",
+    "proxy.profiles.1.has_password": "(gone)",
+    "proxy.profiles.1.host": "(gone)",
+    "proxy.profiles.1.id": "(gone)",
+    "proxy.profiles.1.name": "(gone)",
+    "proxy.profiles.1.no_proxy": "(gone)",
+    "proxy.profiles.1.port": "(gone)",
+    "proxy.profiles.1.remote_dns": "(gone)",
+    "proxy.profiles.1.sites": "(gone)",
+    "proxy.profiles.1.type": "(gone)",
+    "proxy.profiles.1.user": "(gone)",
+    "proxy.profiles.2.for_users": "(gone)",
+    "proxy.profiles.2.has_password": "(gone)",
+    "proxy.profiles.2.host": "(gone)",
+    "proxy.profiles.2.id": "(gone)",
+    "proxy.profiles.2.name": "(gone)",
+    "proxy.profiles.2.no_proxy": "(gone)",
+    "proxy.profiles.2.port": "(gone)",
+    "proxy.profiles.2.remote_dns": "(gone)",
+    "proxy.profiles.2.sites": "(gone)",
+    "proxy.profiles.2.type": "(gone)",
+    "proxy.profiles.2.user": "(gone)",
+    "proxy.profiles.3.for_users": "(gone)",
+    "proxy.profiles.3.has_password": "(gone)",
+    "proxy.profiles.3.host": "(gone)",
+    "proxy.profiles.3.id": "(gone)",
+    "proxy.profiles.3.name": "(gone)",
+    "proxy.profiles.3.no_proxy": "(gone)",
+    "proxy.profiles.3.port": "(gone)",
+    "proxy.profiles.3.remote_dns": "(gone)",
+    "proxy.profiles.3.sites": "(gone)",
+    "proxy.profiles.3.type": "(gone)",
+    "proxy.profiles.3.user": "(gone)",
+    "proxy.profiles": null
+   }
+  }
+ },
+ "seven days": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "schedule.days.0": "000000000000000000000000",
+    "schedule.days.2": "222222222222222222222222",
+    "schedule.days.3": "000000000000000000000000",
+    "schedule.days.5": "222222222222222222222222",
+    "schedule.enabled": true
+   }
+  }
+ },
+ "two days": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "schedule.days.0": "222222222222222222222222",
+    "schedule.days.1": "222222222222222222222222",
+    "schedule.days.2": "111111111111111111111111",
+    "schedule.days.3": "111111111111111111111111",
+    "schedule.days.5": "111111111111111111111111"
+   }
+  }
+ },
+ "nine days": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "schedule.days.0": "111111111111111111111111",
+    "schedule.days.1": "111111111111111111111111"
+   }
+  }
+ },
+ "days that are none": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "schedule.days.0": "000000000000000000000000",
+    "schedule.days.5": "000000000000000000000000",
+    "schedule.days.6": "000000000000000000000000"
+   }
+  }
+ },
+ "a day of a wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid settings format: <what the parser says>"
+   }
+  }
+ },
+ "schedule off": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "schedule.enabled": false
+   }
+  }
+ },
+ "schedule events": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "by": "settings",
+    "mode": true
+   },
+   {
+    "by": "settings",
+    "mode": true
+   },
+   {
+    "by": "settings",
+    "mode": true
+   },
+   {
+    "by": "settings",
+    "mode": true
+   },
+   {
+    "by": "settings",
+    "mode": true
+   }
+  ]
+ },
+ "folders": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "move_dir": "Download",
+    "temp_dir": "Media"
+   }
+  }
+ },
+ "a folder given with slashes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "move_dir": ""
+   }
+  }
+ },
+ "a folder by its path": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "temp_dir": "Public"
+   }
+  }
+ },
+ "no folder": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Temporary location folder not found"
+   }
+  }
+ },
+ "a folder that is not there": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Temporary location folder not found"
+   }
+  }
+ },
+ "a read-only folder": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_read_only",
+    "message": "This folder cannot be written to"
+   }
+  }
+ },
+ "a read-only folder to move to": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_read_only",
+    "message": "This folder cannot be written to"
+   }
+  }
+ },
+ "the homes to move to": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "a folder that is not there, to move to": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "“Move to when finished” folder not found"
+   }
+  }
+ },
+ "both": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Temporary location folder not found"
+   }
+  }
+ },
+ "to move out of the shares": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "“Move to when finished” folder not found"
+   }
+  }
+ },
+ "body: empty": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format"
+   }
+  }
+ },
+ "body: an array": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format"
+   }
+  }
+ },
+ "body: not JSON": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format"
+   }
+  }
+ },
+ "body: text behind it": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format"
+   }
+  }
+ },
+ "body: null": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "body: over 1 MiB": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid JSON format"
+   }
+  }
+ },
+ "fields only the answer has": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "by a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_num": 12
+   }
+  }
+ },
+ "by a regular user": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "admin_only",
+    "message": "Administrators only"
+   }
+  }
+ },
+ "after a restart: changed": {},
+ "the file of secrets is closed": "600",
+ "make a folder in a read-only one": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_read_only",
+    "message": "This folder cannot be written to"
+   }
+  }
+ },
+ "add into a read-only folder": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_read_only",
+    "message": "This folder cannot be written to"
+   }
+  }
+ },
+ "add and move to a read-only folder": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_read_only",
+    "message": "This folder cannot be written to"
+   }
+  }
+ }
+}

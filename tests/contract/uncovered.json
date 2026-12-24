@@ -1,0 +1,10 @@
+{
+  "POST /events/ticket: a refusal of its own": "The route has none: whoever may ask gets a ticket.",
+  "POST /logout: a refusal of its own": "The route has none: it only forgets the session, known or not.",
+  "DELETE /tokens/{id}: a refusal of its own": "The route has none: a token that is not there, or another account's, is answered like a revoked one (isolation shows that nothing is revoked).",
+  "DELETE /adapters/{id}: a refusal of its own": "The route has none: an adapter that is not there is answered like a removed one.",
+  "POST /trackers/public/refresh: a refusal of its own": "A failed download of the list is answered 200 with the reason in error; the 503 is for a daemon without the list's module, which 1.5.1 always has.",
+  "error unavailable 503": "Only the answer about the public tracker list in a daemon without that module, which 1.5.1 always has.",
+  "error no_flush 500": "Only when the HTTP library cannot send a part of an answer, which Go's server always can.",
+  "error update_failed 500": "Every reason not to start an update has a code of its own; this is the answer to one that nobody thought of."
+}

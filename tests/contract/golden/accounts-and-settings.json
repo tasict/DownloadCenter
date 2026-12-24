@@ -1,0 +1,3609 @@
+{
+ "me admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": true,
+   "analytics": {
+    "asked": false,
+    "enabled": true
+   },
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "",
+   "hosters": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google Drive"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {},
+   "qts_admin": true,
+   "role": "admin",
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use",
+    "settings:read",
+    "settings:write"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "all",
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "admin",
+   "via": "session"
+  }
+ },
+ "me carol": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": true,
+   "analytics": {
+    "asked": false,
+    "enabled": true
+   },
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "",
+   "hosters": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google Drive"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {},
+   "qts_admin": true,
+   "role": "admin",
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use",
+    "settings:read",
+    "settings:write"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "all",
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "carol",
+   "via": "session"
+  }
+ },
+ "me alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": false,
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "home/Download",
+   "hosters": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google Drive"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {},
+   "qts_admin": false,
+   "role": "user",
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "own",
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "alice",
+   "via": "session"
+  }
+ },
+ "me bob": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": false,
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "Public",
+   "hosters": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google Drive"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {},
+   "qts_admin": false,
+   "role": "user",
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "own",
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "bob",
+   "via": "session"
+  }
+ },
+ "me in Chinese": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": true,
+   "analytics": {
+    "asked": false,
+    "enabled": true
+   },
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "",
+   "hosters": [
+    {
+     "help": "在 1fichier 的帳號設定 › API 產生金鑰（需要 Premium 或 Access 方案）。",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API 金鑰",
+     "title": "1fichier"
+    },
+    {
+     "help": "用 Rapidgator 的帳號（電子郵件）與密碼登入官方 API；需要 Premium 帳號。",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "密碼",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "到 real-debrid.com/apitoken 複製 API 權杖。一個帳號可以下載多個免空網站。",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API 權杖",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "到 alldebrid.com/apikeys 建立 API 金鑰。一個帳號可以下載多個免空網站。",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API 金鑰",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "用瀏覽器擴充功能匯出登入後的 cookies.txt（Netscape 格式）並貼上；適用其他需要登入的網站。",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt 內容",
+     "title": "其他網站（Cookie）"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google 雲端硬碟"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {
+    "lang": "TCH"
+   },
+   "qts_admin": true,
+   "role": "admin",
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use",
+    "settings:read",
+    "settings:write"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "all",
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "admin",
+   "via": "session"
+  }
+ },
+ "token full": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "hide",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "me with it": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "admin": true,
+   "analytics": {
+    "asked": false,
+    "enabled": true
+   },
+   "bt_engine": "",
+   "caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": false,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": false,
+    "torrents": false,
+    "ftp": false,
+    "sftp": false,
+    "scp": false,
+    "socks5_urls": false,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "defaults": {
+    "auto_remove": "",
+    "folder": "Download",
+    "move_to": ""
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "home_folder": "",
+   "hosters": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    },
+    {
+     "hosts": [
+      "drive.google.com",
+      "drive.usercontent.google.com"
+     ],
+     "id": "gdrive",
+     "no_account": true,
+     "title": "Google Drive"
+    }
+   ],
+   "nas": {
+    "firmware": "5.2.10",
+    "hostname": "nas-test",
+    "time": "<integer>",
+    "tz_offset": 28800,
+    "version": "<version>"
+   },
+   "prefs": {
+    "lang": "TCH"
+   },
+   "qts_admin": true,
+   "role": "admin",
+   "scopes": [
+    "tasks:read",
+    "tasks:add"
+   ],
+   "search": {
+    "available": true
+   },
+   "tasks": "all",
+   "token": {
+    "expires_at": "<unix time>",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "id": "<tok 1>",
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "name": "hide",
+    "rate_limit": 5,
+    "sources": [
+     "http",
+     "magnet"
+    ]
+   },
+   "url_caps": {
+    "socks5_peers": false,
+    "socks5_trackers": false,
+    "http_proxy": true,
+    "upnp": false,
+    "file_priority_levels": false,
+    "global_conn_limit": false,
+    "sequential": false,
+    "move_while_seeding": false,
+    "webseeds": false,
+    "resume_import_official": false,
+    "urls": true,
+    "torrents": false,
+    "ftp": true,
+    "sftp": true,
+    "scp": true,
+    "socks5_urls": true,
+    "peer_refresh": false,
+    "adopt_data": false
+   },
+   "user": "admin",
+   "via": "token"
+  }
+ },
+ "token plain": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 2>",
+    "owner": "admin",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token no name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Enter a name"
+   }
+  }
+ },
+ "token no scopes": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Choose at least one permission"
+   }
+  }
+ },
+ "token unknown scope": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "unknown scope x:y"
+   }
+  }
+ },
+ "token unknown and known scope": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "unknown scope x:y"
+   }
+  }
+ },
+ "token unknown source": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 3>",
+    "owner": "admin",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": [
+     "gopher"
+    ],
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token bad address": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Invalid IP format: x"
+   }
+  }
+ },
+ "token bad folder": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Folder Nowhere not found"
+   }
+  }
+ },
+ "token negative limit": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 4>",
+    "owner": "admin",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token settings for a regular user": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Only administrators can create tokens with settings permissions"
+   }
+  }
+ },
+ "token all tasks for a regular user": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 5>",
+    "owner": "alice",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token folders for a regular user": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 6>",
+    "owner": "alice",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token by a token": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "session_required",
+    "message": "This endpoint is available to the web UI only"
+   }
+  }
+ },
+ "tokens": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use",
+    "settings:read",
+    "settings:write"
+   ],
+   "tokens": [
+    {
+     "id": "<tok 1>",
+     "owner": "admin",
+     "name": "hide",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "all",
+     "folders": [
+      "Download",
+      "/Media"
+     ],
+     "sources": [
+      "http",
+      "magnet"
+     ],
+     "ip_allow": [
+      "10.0.0.0/8"
+     ],
+     "expires_at": "<unix time>",
+     "rate_limit": 5,
+     "created_at": "<unix time>",
+     "last_used_at": "<unix time>",
+     "last_used_ip": "10.1.1.1",
+     "use_count": 2
+    },
+    {
+     "id": "<tok 2>",
+     "owner": "admin",
+     "name": "a",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "own",
+     "folders": [],
+     "sources": [],
+     "ip_allow": [],
+     "expires_at": 0,
+     "rate_limit": 120,
+     "created_at": "<unix time>",
+     "last_used_at": 0,
+     "last_used_ip": "",
+     "use_count": 0
+    },
+    {
+     "id": "<tok 3>",
+     "owner": "admin",
+     "name": "a",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "own",
+     "folders": [],
+     "sources": [
+      "gopher"
+     ],
+     "ip_allow": [],
+     "expires_at": 0,
+     "rate_limit": 120,
+     "created_at": "<unix time>",
+     "last_used_at": 0,
+     "last_used_ip": "",
+     "use_count": 0
+    },
+    {
+     "id": "<tok 4>",
+     "owner": "admin",
+     "name": "a",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "own",
+     "folders": [],
+     "sources": [],
+     "ip_allow": [],
+     "expires_at": 0,
+     "rate_limit": 120,
+     "created_at": "<unix time>",
+     "last_used_at": 0,
+     "last_used_ip": "",
+     "use_count": 0
+    }
+   ]
+  }
+ },
+ "tokens of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "scopes": [
+    "tasks:read",
+    "tasks:add",
+    "tasks:control",
+    "tasks:remove",
+    "files:delete",
+    "events:read",
+    "notify:manage",
+    "stats:read",
+    "search:use",
+    "settings:read",
+    "settings:write"
+   ],
+   "tokens": [
+    {
+     "id": "<tok 6>",
+     "owner": "alice",
+     "name": "a",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "own",
+     "folders": [],
+     "sources": [],
+     "ip_allow": [],
+     "expires_at": 0,
+     "rate_limit": 120,
+     "created_at": "<unix time>",
+     "last_used_at": 0,
+     "last_used_ip": "",
+     "use_count": 0
+    },
+    {
+     "id": "<tok 5>",
+     "owner": "alice",
+     "name": "a",
+     "scopes": [
+      "tasks:read",
+      "tasks:add"
+     ],
+     "tasks": "own",
+     "folders": [],
+     "sources": [],
+     "ip_allow": [],
+     "expires_at": 0,
+     "rate_limit": 120,
+     "created_at": "<unix time>",
+     "last_used_at": 0,
+     "last_used_ip": "",
+     "use_count": 0
+    }
+   ]
+  }
+ },
+ "all tokens": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": 6
+ },
+ "edit token name": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token scopes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token no scopes": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Choose at least one permission"
+   }
+  }
+ },
+ "edit token forever": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": 0,
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token days": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "all",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "own",
+    "folders": [
+     "Download",
+     "/Media"
+    ],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [
+     "10.0.0.0/8"
+    ],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "edit token lists": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 1>",
+    "owner": "admin",
+    "name": "renamed",
+    "scopes": [
+     "stats:read"
+    ],
+    "tasks": "own",
+    "folders": [],
+    "sources": [
+     "http",
+     "magnet"
+    ],
+    "ip_allow": [],
+    "expires_at": "<unix time>",
+    "rate_limit": 5,
+    "created_at": "<unix time>",
+    "last_used_at": "<unix time>",
+    "last_used_ip": "10.1.1.1",
+    "use_count": 2
+   }
+  }
+ },
+ "alice edits admin's token": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Token not found"
+   }
+  }
+ },
+ "carol edits admin's token": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Token not found"
+   }
+  }
+ },
+ "regenerate": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "value": "<token value>"
+  }
+ },
+ "the old value": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "token_invalid",
+    "message": "Invalid token"
+   }
+  }
+ },
+ "the new value": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": 0,
+   "downloading": 0,
+   "engines": {
+    "builtin": "up"
+   },
+   "folders": [
+    {
+     "free": "<integer>",
+     "path": "Download"
+    }
+   ],
+   "schedule": {
+    "enabled": false,
+    "mode": "full"
+   },
+   "up_rate": 0
+  }
+ },
+ "audit": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "keys": [
+    "audit"
+   ],
+   "first": {
+    "time": "<unix time>",
+    "token_id": "<tok 1>",
+    "owner": "admin",
+    "ip": "127.0.0.1",
+    "method": "GET",
+    "path": "/DownloadCenter/api/v1/stats",
+    "status": 200
+   }
+  }
+ },
+ "revoke": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "revoke again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "the revoked value": {
+  "status": 401,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "token_invalid",
+    "message": "Invalid token"
+   }
+  }
+ },
+ "token huge limit": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 7>",
+    "owner": "admin",
+    "name": "a",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 100000,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "token long name": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "token": {
+    "id": "<tok 8>",
+    "owner": "admin",
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "scopes": [
+     "tasks:read",
+     "tasks:add"
+    ],
+    "tasks": "own",
+    "folders": null,
+    "sources": null,
+    "ip_allow": null,
+    "expires_at": 0,
+    "rate_limit": 120,
+    "created_at": "<unix time>",
+    "last_used_at": 0,
+    "last_used_ip": "",
+    "use_count": 0
+   },
+   "value": "<token value>"
+  }
+ },
+ "prefs": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "prefs merge": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "prefs now": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "deep": {
+    "a": [
+     1,
+     null
+    ]
+   },
+   "notice": 3,
+   "theme": "light"
+  }
+ },
+ "prefs too large": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "prefs too large"
+   }
+  }
+ },
+ "users": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "access": {
+    "available": true,
+    "registered": true,
+    "members": [
+     {
+      "name": "admin",
+      "admin": true,
+      "last_login_at": "<unix time>"
+     },
+     {
+      "name": "alice",
+      "admin": false,
+      "last_login_at": "<unix time>"
+     },
+     {
+      "name": "bob",
+      "admin": false,
+      "last_login_at": "<unix time>"
+     },
+     {
+      "name": "carol",
+      "admin": true,
+      "last_login_at": "<unix time>"
+     }
+    ],
+    "groups": [
+     "administrators"
+    ]
+   },
+   "homes_enabled": true
+  }
+ },
+ "stats admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": 0,
+   "downloading": 0,
+   "engines": {
+    "builtin": "up"
+   },
+   "folders": [
+    {
+     "free": "<integer>",
+     "path": "Download"
+    }
+   ],
+   "schedule": {
+    "enabled": false,
+    "mode": "full"
+   },
+   "up_rate": 0
+  }
+ },
+ "stats alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": 0,
+   "downloading": 0,
+   "folders": [
+    {
+     "free": "<integer>",
+     "path": "home/Download"
+    }
+   ],
+   "schedule": {
+    "enabled": false,
+    "mode": "full"
+   },
+   "up_rate": 0
+  }
+ },
+ "folders top": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "folders": [
+    {
+     "name": "Download",
+     "path": "Download",
+     "writable": true,
+     "choosable": true,
+     "free": "<integer>"
+    },
+    {
+     "name": "Media",
+     "path": "Media",
+     "writable": true,
+     "choosable": true,
+     "free": "<integer>"
+    },
+    {
+     "name": "Public",
+     "path": "Public",
+     "writable": true,
+     "choosable": true,
+     "free": "<integer>"
+    },
+    {
+     "name": "Web",
+     "path": "Web",
+     "writable": true,
+     "choosable": true,
+     "free": "<integer>"
+    },
+    {
+     "name": "homes",
+     "path": "homes",
+     "writable": true,
+     "choosable": false,
+     "free": "<integer>"
+    }
+   ]
+  }
+ },
+ "folders of alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "folders": [
+    {
+     "name": "Download",
+     "path": "home/Download",
+     "writable": true,
+     "choosable": true
+    }
+   ]
+  }
+ },
+ "folders of bob": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "folders": [
+    {
+     "name": "Public",
+     "path": "Public",
+     "writable": true,
+     "choosable": true
+    }
+   ]
+  }
+ },
+ "folders alice elsewhere": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "folders": [
+    {
+     "name": "Download",
+     "path": "home/Download",
+     "writable": true,
+     "choosable": true
+    }
+   ]
+  }
+ },
+ "folders Download": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "choosable": true,
+   "folders": [],
+   "free": "<integer>",
+   "writable": true
+  }
+ },
+ "folders with slashes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "choosable": true,
+   "folders": [],
+   "free": "<integer>",
+   "writable": true
+  }
+ },
+ "folders free only": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "free": "<integer>"
+  }
+ },
+ "folders missing": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Folder not found"
+   }
+  }
+ },
+ "folders up": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Folder not found"
+   }
+  }
+ },
+ "folders homes": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "choosable": false,
+   "folders": [
+    {
+     "name": "admin",
+     "path": "homes/admin",
+     "writable": true,
+     "choosable": true
+    },
+    {
+     "name": "alice",
+     "path": "homes/alice",
+     "writable": true,
+     "choosable": true
+    },
+    {
+     "name": "carol",
+     "path": "homes/carol",
+     "writable": true,
+     "choosable": true
+    },
+    {
+     "name": "mallory",
+     "path": "homes/mallory",
+     "writable": true,
+     "choosable": true
+    }
+   ],
+   "free": "<integer>",
+   "writable": true
+  }
+ },
+ "folders alice's home": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "choosable": true,
+   "folders": [
+    {
+     "name": "Download",
+     "path": "homes/alice/Download",
+     "writable": true,
+     "choosable": true
+    }
+   ],
+   "free": "<integer>",
+   "writable": true
+  }
+ },
+ "folders of a narrow token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "folders": [
+    {
+     "name": "Media",
+     "path": "Media",
+     "writable": true,
+     "choosable": true,
+     "free": "<integer>"
+    }
+   ]
+  }
+ },
+ "make folder new": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "path": "Download/new"
+  }
+ },
+ "make folder again": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_exists",
+    "message": "A folder with this name already exists"
+   }
+  }
+ },
+ "make folder bad name": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_name",
+    "message": "A folder name cannot start with . @ # or end with a space or a dot, and cannot contain / \\ | : ? < > * \""
+   }
+  }
+ },
+ "make folder hidden": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_name",
+    "message": "A folder name cannot start with . @ # or end with a space or a dot, and cannot contain / \\ | : ? < > * \""
+   }
+  }
+ },
+ "make folder at the top": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Folder not found"
+   }
+  }
+ },
+ "make folder in nowhere": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Folder not found"
+   }
+  }
+ },
+ "make folder in the homes": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "make folder for alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "path": "homes/alice/Download/mine"
+  }
+ },
+ "folders after making": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "choosable": true,
+   "folders": [
+    {
+     "name": "new",
+     "path": "Download/new",
+     "writable": true,
+     "choosable": true
+    }
+   ],
+   "free": "<integer>",
+   "writable": true
+  }
+ },
+ "owner of the folder for alice": 1002,
+ "settings": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "engine_versions": {
+    "builtin": "dc-dl 1.5, curl 8.22.0"
+   },
+   "engines": {
+    "builtin": {
+     "socks5_peers": false,
+     "socks5_trackers": false,
+     "http_proxy": true,
+     "upnp": false,
+     "file_priority_levels": false,
+     "global_conn_limit": false,
+     "sequential": false,
+     "move_while_seeding": false,
+     "webseeds": false,
+     "resume_import_official": false,
+     "urls": true,
+     "torrents": false,
+     "ftp": true,
+     "sftp": true,
+     "scp": true,
+     "socks5_urls": true,
+     "peer_refresh": false,
+     "adopt_data": false
+    }
+   },
+   "health": {
+    "builtin": "up"
+   },
+   "memory_profile": "normal",
+   "public_tracker_list": {
+    "count": 52,
+    "source": "builtin",
+    "updated_at": 0,
+    "checked_at": 0
+   },
+   "settings": {
+    "auto_remove": "",
+    "bt": {
+     "limited_down": 0,
+     "limited_up": 0,
+     "max_down": 0,
+     "max_num": 5,
+     "max_up": 0
+    },
+    "disk_low_mb": 0,
+    "external_url": "",
+    "ftp": {
+     "limited_down": 0,
+     "limited_up": 0,
+     "max_down": 0,
+     "max_num": 2,
+     "max_up": 0
+    },
+    "history_days": 90,
+    "http": {
+     "limited_down": 0,
+     "limited_up": 0,
+     "max_down": 0,
+     "max_num": 3,
+     "max_up": 0
+    },
+    "move_dir": "",
+    "proxy": {
+     "apply_peers": true,
+     "apply_trackers": true,
+     "bt": "",
+     "force": true,
+     "notify_profile": "",
+     "profiles": null,
+     "require_for_users": false,
+     "url_default": ""
+    },
+    "schedule": {
+     "days": [
+      "111111111111111111111111",
+      "111111111111111111111111",
+      "111111111111111111111111",
+      "111111111111111111111111",
+      "111111111111111111111111",
+      "111111111111111111111111",
+      "111111111111111111111111"
+     ],
+     "enabled": false
+    },
+    "temp_dir": "Download",
+    "torrent": {
+     "dht": true,
+     "encrypt": false,
+     "engine": "",
+     "likely_dead_days": 3,
+     "lsd": true,
+     "lt_port_from": 16891,
+     "lt_port_to": 16899,
+     "max_conn": 300,
+     "max_seeding": 0,
+     "no_sharing_hours": 6,
+     "peer_agent": "",
+     "peer_id": "DC",
+     "peer_mode": 1,
+     "peer_version": "1.0",
+     "pex": true,
+     "port_check_allowed": false,
+     "public_trackers": false,
+     "seed_ratio": 1.5,
+     "seed_time": 0,
+     "stall_minutes": 30,
+     "torrent_max_conn": 0,
+     "torrent_max_up": 0,
+     "upnp": false
+    },
+    "v4_takeover": false
+   }
+  }
+ },
+ "put nested": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "limited_down": 0,
+   "limited_up": 0,
+   "max_down": 5000,
+   "max_num": 5,
+   "max_up": 0
+  }
+ },
+ "put flat": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "limited_down": 0,
+    "limited_up": 0,
+    "max_down": 5000,
+    "max_num": 5,
+    "max_up": 7
+   },
+   "completed"
+  ]
+ },
+ "put nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "auto_remove",
+   "bt",
+   "disk_low_mb",
+   "external_url",
+   "ftp",
+   "history_days",
+   "http",
+   "move_dir",
+   "proxy",
+   "schedule",
+   "temp_dir",
+   "torrent",
+   "v4_takeover"
+  ]
+ },
+ "put unknown key": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": 13
+ },
+ "put out of range": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   {
+    "limited_down": 0,
+    "limited_up": 0,
+    "max_down": -5,
+    "max_num": 50,
+    "max_up": 7
+   },
+   {
+    "dht": true,
+    "encrypt": false,
+    "engine": "",
+    "likely_dead_days": 3,
+    "lsd": true,
+    "lt_port_from": 16891,
+    "lt_port_to": 16899,
+    "max_conn": -1,
+    "max_seeding": 0,
+    "no_sharing_hours": 6,
+    "peer_agent": "",
+    "peer_id": "DC",
+    "peer_mode": 1,
+    "peer_version": "1.0",
+    "pex": true,
+    "port_check_allowed": false,
+    "public_trackers": false,
+    "seed_ratio": 1.5,
+    "seed_time": 0,
+    "stall_minutes": 30,
+    "torrent_max_conn": 0,
+    "torrent_max_up": 0,
+    "upnp": false
+   }
+  ]
+ },
+ "put wrong type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "code": "bad_request"
+  }
+ },
+ "put folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "Media",
+   "Download/new"
+  ]
+ },
+ "put missing folder": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_found",
+    "message": "Temporary location folder not found"
+   }
+  }
+ },
+ "put homes as folder": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "put v4": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": false
+ },
+ "put proxies": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "apply_peers": true,
+   "apply_trackers": true,
+   "bt": "",
+   "force": true,
+   "notify_profile": "",
+   "profiles": [
+    {
+     "for_users": false,
+     "has_password": true,
+     "host": "10.77.0.2",
+     "id": "px_a",
+     "name": "A",
+     "no_proxy": "",
+     "port": 3128,
+     "remote_dns": false,
+     "sites": "",
+     "type": "http",
+     "user": "u"
+    },
+    {
+     "for_users": false,
+     "has_password": false,
+     "host": "10.77.0.2",
+     "id": "px_b",
+     "name": "B",
+     "no_proxy": "",
+     "port": 1080,
+     "remote_dns": false,
+     "sites": "",
+     "type": "socks5",
+     "user": ""
+    }
+   ],
+   "require_for_users": false,
+   "url_default": "px_a"
+  }
+ },
+ "put one proxy less": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "apply_peers": true,
+   "apply_trackers": true,
+   "bt": "",
+   "force": true,
+   "notify_profile": "",
+   "profiles": [
+    {
+     "for_users": false,
+     "has_password": true,
+     "host": "10.77.0.2",
+     "id": "px_a",
+     "name": "A2",
+     "no_proxy": "",
+     "port": 3128,
+     "remote_dns": false,
+     "sites": "",
+     "type": "http",
+     "user": "u"
+    }
+   ],
+   "require_for_users": false,
+   "url_default": "px_a"
+  }
+ },
+ "proxies for tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": false,
+   "can_direct": true,
+   "default": "A2",
+   "profiles": [
+    {
+     "id": "px_a",
+     "name": "A2",
+     "type": "http"
+    }
+   ],
+   "torrents": ""
+  }
+ },
+ "proxies for alice": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "by_site": false,
+   "can_direct": true,
+   "default": "A2",
+   "profiles": [],
+   "torrents": ""
+  }
+ },
+ "put no proxies": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "apply_peers": true,
+   "apply_trackers": true,
+   "bt": "",
+   "force": true,
+   "notify_profile": "",
+   "profiles": null,
+   "require_for_users": false,
+   "url_default": ""
+  }
+ },
+ "proxy test nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Enter the proxy server and port"
+   }
+  }
+ },
+ "proxy test refused": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": false,
+   "error": "Get \"https://api.ipify.org\": proxyconnect tcp: dial tcp 10.77.0.2:9: connect: connection refused"
+  }
+ },
+ "proxy test type": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "unknown proxy type"
+   }
+  }
+ },
+ "port test without consent": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "consent_required",
+    "message": "Testing the incoming port requires your consent to let an external service check the NAS's public IP and ports"
+   }
+  }
+ },
+ "settings by a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "engine_versions",
+   "engines",
+   "health",
+   "memory_profile",
+   "public_tracker_list",
+   "settings"
+  ]
+ },
+ "schedule": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111"
+   ],
+   "enabled": false,
+   "mode": "full"
+  }
+ },
+ "set schedule on": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111"
+   ],
+   "enabled": true,
+   "ok": true
+  }
+ },
+ "set schedule off": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111",
+    "111111111111111111111111"
+   ],
+   "enabled": false,
+   "ok": true
+  }
+ },
+ "set schedule six days": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "days must have 7 entries (Monday first)"
+   }
+  }
+ },
+ "set schedule short day": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "each day has 24 characters of 0, 1 or 2"
+   }
+  }
+ },
+ "set schedule bad digit": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "each day has 24 characters of 0, 1 or 2"
+   }
+  }
+ },
+ "set schedule all off": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000"
+   ],
+   "enabled": true,
+   "ok": true
+  }
+ },
+ "schedule after": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000"
+   ],
+   "enabled": true,
+   "mode": "off"
+  }
+ },
+ "set schedule back": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "days": [
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000",
+    "000000000000000000000000"
+   ],
+   "enabled": false,
+   "ok": true
+  }
+ },
+ "account empty": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "unknown account kind"
+   }
+  }
+ },
+ "account site": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<string>",
+    "owner": "alice",
+    "kind": "site",
+    "host": "files.lan",
+    "username": "u",
+    "enabled": true,
+    "info": {},
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "account the same site again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<string>",
+    "owner": "alice",
+    "kind": "site",
+    "host": "files.lan",
+    "username": "u2",
+    "enabled": true,
+    "info": {},
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "account unknown kind": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "unknown account kind"
+   }
+  }
+ },
+ "account site without a host": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "Enter the site"
+   }
+  }
+ },
+ "account cookies": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<string>",
+    "owner": "alice",
+    "kind": "cookies",
+    "host": "files.lan",
+    "username": "",
+    "enabled": true,
+    "info": {
+     "error": "Cannot understand this cookies.txt. Export it in Netscape format",
+     "verified_at": "<unix time>"
+    },
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "accounts": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "accounts": [
+    {
+     "id": "<string>",
+     "owner": "alice",
+     "kind": "cookies",
+     "host": "files.lan",
+     "username": "",
+     "enabled": true,
+     "info": {
+      "error": "Cannot understand this cookies.txt. Export it in Netscape format",
+      "verified_at": "<unix time>"
+     },
+     "created_at": "<unix time>",
+     "has_secret": true
+    },
+    {
+     "id": "<string>",
+     "owner": "alice",
+     "kind": "site",
+     "host": "files.lan",
+     "username": "u",
+     "enabled": true,
+     "info": {},
+     "created_at": "<unix time>",
+     "has_secret": true
+    },
+    {
+     "id": "<string>",
+     "owner": "alice",
+     "kind": "site",
+     "host": "files.lan",
+     "username": "u2",
+     "enabled": true,
+     "info": {},
+     "created_at": "<unix time>",
+     "has_secret": true
+    }
+   ],
+   "kinds": [
+    "site",
+    "1fichier",
+    "rapidgator",
+    "realdebrid",
+    "alldebrid",
+    "cookies"
+   ],
+   "services": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "<string>",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier",
+     "service": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "<string>",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator",
+     "service": "rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "<string>",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid",
+     "service": "realdebrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "<string>",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid",
+     "service": "alldebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "<string>",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)",
+     "service": "cookies"
+    }
+   ]
+  }
+ },
+ "accounts of admin": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "accounts": [],
+   "kinds": [
+    "site",
+    "1fichier",
+    "rapidgator",
+    "realdebrid",
+    "alldebrid",
+    "cookies"
+   ],
+   "services": [
+    {
+     "help": "Generate a key under Account settings › API in 1fichier (requires a Premium or Access plan).",
+     "hosts": [
+      "1fichier.com",
+      "alterupload.com",
+      "cjoint.net"
+     ],
+     "id": "1fichier",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "1fichier"
+    },
+    {
+     "help": "Signs in to the official API with your Rapidgator account (email) and password; requires a Premium account.",
+     "hosts": [
+      "rapidgator.net",
+      "rg.to",
+      "rapidgator.asia"
+     ],
+     "id": "rapidgator",
+     "needs_username": true,
+     "secret_label": "Password",
+     "title": "Rapidgator"
+    },
+    {
+     "help": "Copy the API token from real-debrid.com/apitoken. One account can download from many file-hosting sites.",
+     "hosts": [
+      "real-debrid.com"
+     ],
+     "id": "realdebrid",
+     "needs_username": false,
+     "secret_label": "API token",
+     "title": "Real-Debrid"
+    },
+    {
+     "help": "Create an API key at alldebrid.com/apikeys. One account can download from many file-hosting sites.",
+     "hosts": [
+      "alldebrid.com"
+     ],
+     "id": "alldebrid",
+     "needs_username": false,
+     "secret_label": "API key",
+     "title": "AllDebrid"
+    },
+    {
+     "help": "Export cookies.txt (Netscape format) after signing in, using a browser extension, and paste it here; works for other sites that require sign-in.",
+     "hosts": [],
+     "id": "cookies",
+     "needs_username": false,
+     "secret_label": "cookies.txt content",
+     "title": "Other sites (cookies)"
+    }
+   ]
+  }
+ },
+ "edit account": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<account>",
+    "owner": "alice",
+    "kind": "site",
+    "host": "files.lan",
+    "username": "v",
+    "enabled": true,
+    "info": {},
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "admin edits alice's account": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Account not found"
+   }
+  }
+ },
+ "verify account": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "account": {
+    "id": "<account>",
+    "owner": "alice",
+    "kind": "site",
+    "host": "files.lan",
+    "username": "v",
+    "enabled": true,
+    "info": {},
+    "created_at": "<unix time>",
+    "has_secret": true
+   }
+  }
+ },
+ "delete account": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "site account again": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "account"
+  ]
+ },
+ "download with the account": {
+  "state": "done"
+ },
+ "delete a missing account": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Account not found"
+   }
+  }
+ },
+ "public trackers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "trackers": "<list filled>",
+   "count": "<integer>",
+   "source": "builtin",
+   "updated_at": 0,
+   "checked_at": 0
+  }
+ },
+ "logs": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "admin_only",
+    "message": "Administrators only"
+   }
+  }
+ },
+ "logout": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ }
+}

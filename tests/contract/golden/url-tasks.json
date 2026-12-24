@@ -1,0 +1,2430 @@
+{
+ "add": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "34090469a9080170509218183edeb9b54b7f8595",
+   "merged": false,
+   "name": "movie one.mp4",
+   "results": [
+    {
+     "source": "http://files.lan/f/300000/movie%20one.mp4",
+     "id": "34090469a9080170509218183edeb9b54b7f8595",
+     "name": "movie one.mp4"
+    }
+   ]
+  }
+ },
+ "add again": {
+  "status": 409,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "duplicate",
+    "message": "This task is already in the list"
+   },
+   "id": "<movie>"
+  }
+ },
+ "detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<movie>",
+    "name": "movie one.mp4",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/300000/movie%20one.mp4",
+    "owner": "admin",
+    "state": "paused",
+    "user_paused": true,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 0,
+    "done": 0,
+    "progress": 0,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": 0,
+    "created_at": "<unix time>",
+    "started_at": 0,
+    "finished_at": 0,
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "@DownloadCenterTemp/<movie>",
+    "in_temp": true,
+    "auto_remove": "",
+    "files_total": 0,
+    "files_chosen": 0,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "proxy": "auto",
+    "skip_cert_check": false
+   },
+   "trackers": null
+  }
+ },
+ "list": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 1,
+    "done": 0,
+    "downloading": 0,
+    "error": 0,
+    "paused": 1,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [
+    {
+     "id": "<movie>",
+     "name": "movie one.mp4",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/300000/movie%20one.mp4",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 1,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": 0,
+     "created_at": "<unix time>",
+     "started_at": 0,
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/<movie>",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    }
+   ],
+   "up_rate": 0
+  },
+  "raw": "{\"counts\":{\"all\":1,\"done\":0,\"downloading\":0,\"error\":0,\"paused\":1,\"seeding\":0,\"waiting\":0},\"down_rate\":0,\"next\":\"\",\"tasks\":[{\"id\":\"<movie>\",\"name\":\"movie one.mp4\",\"kind\":\"url\",\"proto\":\"http\",\"source\":\"http://files.lan/f/300000/movie%20one.mp4\",\"owner\":\"admin\",\"state\":\"paused\",\"user_paused\":true,\"sched_paused\":false,\"wake_time\":0,\"position\":1,\"size\":0,\"done\":0,\"progress\":0,\"down_rate\":0,\"up_rate\":0,\"eta\":-1,\"peers\":0,\"seeds\":0,\"ratio\":0,\"up_total\":0,\"active_secs\":0,\"created_at\":<unix time>,\"started_at\":0,\"finished_at\":0,\"error\":null,\"folder\":\"Download\",\"move_to\":\"\",\"location\":\"@DownloadCenterTemp/<movie>\",\"in_temp\":true,\"auto_remove\":\"\",\"files_total\":0,\"files_chosen\":0,\"is_folder\":false,\"comment\":\"\",\"engine\":\"builtin\",\"sequential\":false,\"caller\":\"Download Center\",\"proxy\":\"auto\",\"skip_cert_check\":false}],\"up_rate\":0}\n"
+ },
+ "files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": []
+  }
+ },
+ "peers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "down_rate": 0,
+   "peers": [],
+   "up_rate": 0
+  }
+ },
+ "folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "file": "",
+   "path": "Download"
+  }
+ },
+ "log": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ]
+  }
+ },
+ "torrent": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "This task has no .torrent file"
+   }
+  }
+ },
+ "preview-info": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "movie one.mp4",
+     "size": 0,
+     "contiguous": 0,
+     "downloaded": 0,
+     "type": "video",
+     "playable": true
+    }
+   ],
+   "sequential": false,
+   "sequential_supported": false
+  }
+ },
+ "preview": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "The file does not exist yet"
+   }
+  }
+ },
+ "preview?file=0": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "The file does not exist yet"
+   }
+  }
+ },
+ "preview?file=9": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "File not found"
+   }
+  }
+ },
+ "archive?file=0": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "The file does not exist yet"
+   }
+  }
+ },
+ "find-peers": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "The current engine does not support this operation"
+   }
+  }
+ },
+ "trackers": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "The current engine does not support this operation"
+   }
+  }
+ },
+ "resume": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "keys": [
+    "id",
+    "name",
+    "kind",
+    "proto",
+    "source",
+    "owner",
+    "state",
+    "user_paused",
+    "sched_paused",
+    "wake_time",
+    "position",
+    "size",
+    "done",
+    "progress",
+    "down_rate",
+    "up_rate",
+    "eta",
+    "peers",
+    "seeds",
+    "ratio",
+    "up_total",
+    "active_secs",
+    "created_at",
+    "started_at",
+    "finished_at",
+    "error",
+    "folder",
+    "move_to",
+    "location",
+    "in_temp",
+    "auto_remove",
+    "files_total",
+    "files_chosen",
+    "is_folder",
+    "comment",
+    "engine",
+    "sequential",
+    "caller",
+    "proxy",
+    "skip_cert_check"
+   ]
+  }
+ },
+ "done detail": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ],
+   "public_trackers": null,
+   "sources": null,
+   "task": {
+    "id": "<movie>",
+    "name": "movie one.mp4",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/300000/movie%20one.mp4",
+    "owner": "admin",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 300000,
+    "done": 300000,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/movie one.mp4",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "diag_code": "<diagnostic code>",
+    "proxy": "auto",
+    "skip_cert_check": false,
+    "bitfield": "80",
+    "pieces": 1
+   },
+   "trackers": null
+  }
+ },
+ "done files": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "movie one.mp4",
+     "size": 300000,
+     "done": 300000,
+     "priority": 1
+    }
+   ]
+  }
+ },
+ "done folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "file": "movie one.mp4",
+   "path": "Download"
+  }
+ },
+ "done log": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "log": [
+    {
+     "time": "<unix time>",
+     "msg": "Done"
+    },
+    {
+     "time": "<unix time>",
+     "msg": "Added"
+    }
+   ]
+  }
+ },
+ "done preview-info": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "files": [
+    {
+     "index": 0,
+     "path": "movie one.mp4",
+     "size": 300000,
+     "contiguous": 300000,
+     "downloaded": 300000,
+     "type": "video",
+     "playable": true
+    }
+   ],
+   "sequential": false,
+   "sequential_supported": false
+  }
+ },
+ "the file": {
+  "uid": 0,
+  "gid": 0,
+  "mode": "664",
+  "size": 300000
+ },
+ "preview whole": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 300000,
+   "sha1": "acee21101590df1c7bfe156499586ddd7cb9f147"
+  }
+ },
+ "preview first bytes": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "100",
+   "content-range": "bytes 0-99/300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 100,
+   "sha1": "7950d630a61904235563c975352c66fa2c7c78d3"
+  }
+ },
+ "preview open end": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "10",
+   "content-range": "bytes 299990-299999/300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 10,
+   "sha1": "10c1ddea7f27c0db9760b308ffa4b553d22b6958"
+  }
+ },
+ "preview suffix": {
+  "status": 206,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "10",
+   "content-range": "bytes 299990-299999/300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 10,
+   "sha1": "10c1ddea7f27c0db9760b308ffa4b553d22b6958"
+  }
+ },
+ "preview past the end": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "33",
+   "content-range": "bytes */300000",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 33,
+   "sha1": "6f5958e379b7f1006d4420cb9f3ddae901e5e672"
+  }
+ },
+ "preview garbage": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "14",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 14,
+   "sha1": "d0f6c0234e56d22911db5b932a06e8e97506cf7f"
+  }
+ },
+ "preview if-range": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 300000,
+   "sha1": "acee21101590df1c7bfe156499586ddd7cb9f147"
+  }
+ },
+ "preview reversed": {
+  "status": 416,
+  "headers": {
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "14",
+   "content-security-policy": "sandbox",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 14,
+   "sha1": "d0f6c0234e56d22911db5b932a06e8e97506cf7f"
+  }
+ },
+ "preview HEAD": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "inline; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "300000",
+   "content-security-policy": "sandbox",
+   "content-type": "video/mp4",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  }
+ },
+ "preview download": {
+  "status": 200,
+  "headers": {
+   "accept-ranges": "bytes",
+   "cache-control": "no-store",
+   "content-disposition": "attachment; filename=\"movie one.mp4\"; filename*=UTF-8''movie%20one.mp4",
+   "content-length": "300000",
+   "content-security-policy": "sandbox",
+   "content-type": "application/octet-stream",
+   "x-content-type-options": "nosniff",
+   "x-dc-contiguous": "300000",
+   "x-dc-size": "300000"
+  },
+  "bytes": {
+   "length": 300000,
+   "sha1": "acee21101590df1c7bfe156499586ddd7cb9f147"
+  }
+ },
+ "pause when done": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "id": "<movie>",
+    "name": "movie one.mp4",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/300000/movie%20one.mp4",
+    "owner": "admin",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 300000,
+    "done": 300000,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/movie one.mp4",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false
+   }
+  }
+ },
+ "resume when done": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "id": "<movie>",
+    "name": "movie one.mp4",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/300000/movie%20one.mp4",
+    "owner": "admin",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 300000,
+    "done": 300000,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/movie one.mp4",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false
+   }
+  }
+ },
+ "retry when done": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "id": "<movie>",
+    "name": "movie one.mp4",
+    "kind": "url",
+    "proto": "http",
+    "source": "http://files.lan/f/300000/movie%20one.mp4",
+    "owner": "admin",
+    "state": "done",
+    "user_paused": false,
+    "sched_paused": false,
+    "wake_time": 0,
+    "position": 1,
+    "size": 300000,
+    "done": 300000,
+    "progress": 100,
+    "down_rate": 0,
+    "up_rate": 0,
+    "eta": -1,
+    "peers": 0,
+    "seeds": 0,
+    "ratio": 0,
+    "up_total": 0,
+    "active_secs": "<integer>",
+    "created_at": "<unix time>",
+    "started_at": "<integer>",
+    "finished_at": "<unix time>",
+    "error": null,
+    "folder": "Download",
+    "move_to": "",
+    "location": "Download/movie one.mp4",
+    "auto_remove": "",
+    "files_total": 1,
+    "files_chosen": 1,
+    "is_folder": false,
+    "comment": "",
+    "engine": "builtin",
+    "sequential": false,
+    "caller": "Download Center",
+    "proxy": "auto",
+    "skip_cert_check": false
+   }
+  }
+ },
+ "add several": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/10/a.bin",
+     "id": "254867114215f57ef59b6af39424dc4b4988c15c",
+     "name": "a.bin"
+    },
+    {
+     "source": "nonsense",
+     "error": {
+      "code": "url_not_supported",
+      "message": "This type of URL is not supported"
+     }
+    },
+    {
+     "source": "http://files.lan/f/300000/movie%20one.mp4",
+     "id": "<movie>",
+     "name": "movie one.mp4",
+     "duplicate": true,
+     "error": {
+      "code": "duplicate",
+      "message": "This task is already in the list"
+     }
+    },
+    {
+     "source": "gopher://x/y",
+     "error": {
+      "code": "url_not_supported",
+      "message": "This type of URL is not supported"
+     }
+    },
+    {
+     "source": "magnet:?xt=urn:btih:zz",
+     "error": {
+      "code": "magnet_invalid",
+      "message": "Invalid magnet link format"
+     }
+    }
+   ]
+  }
+ },
+ "add source before sources": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "results": [
+    {
+     "source": "http://files.lan/f/11/s.bin",
+     "id": "b481257bed5f36d6b07d4dac8326196b96009d50",
+     "name": "s.bin"
+    },
+    {
+     "source": "http://files.lan/f/12/t.bin",
+     "id": "65872507796332aebf77a3bb81f4892026b15dbf",
+     "name": "t.bin"
+    }
+   ]
+  }
+ },
+ "add nothing": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No links to add"
+   }
+  }
+ },
+ "add empty list": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "No links to add"
+   }
+  }
+ },
+ "add 501": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Up to 500 links at a time"
+   }
+  }
+ },
+ "add with options": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "388c9071a66cf2983e95268c966650f493cd2671",
+   "merged": false,
+   "name": "a_b .txt",
+   "results": [
+    {
+     "source": "http://files.lan/f/20/named.bin",
+     "id": "388c9071a66cf2983e95268c966650f493cd2671",
+     "name": "a_b .txt"
+    }
+   ]
+  }
+ },
+ "add folder with a slash": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "a0171daadae0bc4c5761fea767a5f0c8e00c3fdd",
+   "merged": false,
+   "name": "x.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/21/x.bin",
+     "id": "a0171daadae0bc4c5761fea767a5f0c8e00c3fdd",
+     "name": "x.bin"
+    }
+   ]
+  }
+ },
+ "add missing folder": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add folder outside": {
+  "status": 403,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "folder_not_allowed",
+    "message": "This folder cannot be used"
+   }
+  }
+ },
+ "add unknown proxy": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_gone",
+    "message": "The proxy this task uses was deleted; choose another proxy in the task details"
+   }
+  }
+ },
+ "add wrapped link": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "825151ab6c28631a387593c643adda155b4473ec",
+   "merged": false,
+   "name": "thunder.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/25/thunder.bin",
+     "id": "825151ab6c28631a387593c643adda155b4473ec",
+     "name": "thunder.bin"
+    }
+   ]
+  }
+ },
+ "add ftp": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "04f289ace0f1ed0bc28e4c01086854059e2c67e7",
+   "merged": false,
+   "name": "ftp.bin",
+   "results": [
+    {
+     "source": "ftp://ftp:secret@files.lan/30000/ftp.bin",
+     "id": "04f289ace0f1ed0bc28e4c01086854059e2c67e7",
+     "name": "ftp.bin"
+    }
+   ]
+  }
+ },
+ "add sftp": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "546616f16c7520d2455f6722de49ac5d5419d7cb",
+   "merged": false,
+   "name": "x.bin",
+   "results": [
+    {
+     "source": "sftp://user:pw@files.lan/x.bin",
+     "id": "546616f16c7520d2455f6722de49ac5d5419d7cb",
+     "name": "x.bin"
+    }
+   ]
+  }
+ },
+ "add file": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_not_supported",
+    "message": "This type of URL is not supported"
+   }
+  }
+ },
+ "add no scheme": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "url_not_supported",
+    "message": "This type of URL is not supported"
+   }
+  }
+ },
+ "add credentials": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "921bc2c0ba9c493469263acd41c2d09b69c0aaa3",
+   "merged": false,
+   "name": "secret.bin",
+   "results": [
+    {
+     "source": "http://user:p%40ss@files.lan/f/26/secret.bin",
+     "id": "921bc2c0ba9c493469263acd41c2d09b69c0aaa3",
+     "name": "secret.bin"
+    }
+   ]
+  }
+ },
+ "add headers": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "id": "a555b94452d91fc2fba33d5844b539098f8aec5b",
+   "merged": false,
+   "name": "headers.bin",
+   "results": [
+    {
+     "source": "http://files.lan/f/27/headers.bin",
+     "id": "a555b94452d91fc2fba33d5844b539098f8aec5b",
+     "name": "headers.bin"
+    }
+   ]
+  }
+ },
+ "list after adding": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "counts": {
+    "all": 11,
+    "done": 1,
+    "downloading": 0,
+    "error": 0,
+    "paused": 10,
+    "seeding": 0,
+    "waiting": 0
+   },
+   "down_rate": 0,
+   "next": "",
+   "tasks": [
+    {
+     "id": "<movie>",
+     "name": "movie one.mp4",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/300000/movie%20one.mp4",
+     "owner": "admin",
+     "state": "done",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 1,
+     "size": 300000,
+     "done": 300000,
+     "progress": 100,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": "<unix time>",
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "Download/movie one.mp4",
+     "auto_remove": "",
+     "files_total": 1,
+     "files_chosen": 1,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "254867114215f57ef59b6af39424dc4b4988c15c",
+     "name": "a.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/10/a.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 2,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/254867114215f57ef59b6af39424dc4b4988c15c",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "b481257bed5f36d6b07d4dac8326196b96009d50",
+     "name": "s.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/11/s.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 3,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/b481257bed5f36d6b07d4dac8326196b96009d50",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "65872507796332aebf77a3bb81f4892026b15dbf",
+     "name": "t.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/12/t.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 4,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/65872507796332aebf77a3bb81f4892026b15dbf",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "388c9071a66cf2983e95268c966650f493cd2671",
+     "name": "a_b .txt",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/20/named.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 5,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "Media",
+     "location": "@DownloadCenterTemp/388c9071a66cf2983e95268c966650f493cd2671",
+     "in_temp": true,
+     "auto_remove": "completed",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "none",
+     "skip_cert_check": true
+    },
+    {
+     "id": "a0171daadae0bc4c5761fea767a5f0c8e00c3fdd",
+     "name": "x.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/21/x.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 6,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Media",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/a0171daadae0bc4c5761fea767a5f0c8e00c3fdd",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "825151ab6c28631a387593c643adda155b4473ec",
+     "name": "thunder.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/25/thunder.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 7,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/825151ab6c28631a387593c643adda155b4473ec",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "04f289ace0f1ed0bc28e4c01086854059e2c67e7",
+     "name": "ftp.bin",
+     "kind": "url",
+     "proto": "ftp",
+     "source": "ftp://ftp:%2A%2A%2A@files.lan/30000/ftp.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 8,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/04f289ace0f1ed0bc28e4c01086854059e2c67e7",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "546616f16c7520d2455f6722de49ac5d5419d7cb",
+     "name": "x.bin",
+     "kind": "url",
+     "proto": "ftp",
+     "source": "sftp://user:%2A%2A%2A@files.lan/x.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 9,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/546616f16c7520d2455f6722de49ac5d5419d7cb",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "921bc2c0ba9c493469263acd41c2d09b69c0aaa3",
+     "name": "secret.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://user:%2A%2A%2A@files.lan/f/26/secret.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 10,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/921bc2c0ba9c493469263acd41c2d09b69c0aaa3",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    },
+    {
+     "id": "a555b94452d91fc2fba33d5844b539098f8aec5b",
+     "name": "headers.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/27/headers.bin",
+     "owner": "admin",
+     "state": "paused",
+     "user_paused": true,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 11,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/a555b94452d91fc2fba33d5844b539098f8aec5b",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false
+    }
+   ],
+   "up_rate": 0
+  }
+ },
+ "end: not found": {
+  "state": "error",
+  "error": {
+   "code": "dl_3",
+   "message": "File not found (404) (status=404)"
+  },
+  "name": "gone.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<not found>"
+ },
+ "end: forbidden": {
+  "state": "error",
+  "error": {
+   "code": "dl_24",
+   "message": "Sign-in required, or wrong user name or password. Check this site's account under Settings › Site accounts (status=403)"
+  },
+  "name": "no.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<forbidden>"
+ },
+ "end: redirect": {
+  "state": "done",
+  "error": null,
+  "name": "302",
+  "size": 40,
+  "done": 40,
+  "progress": 100,
+  "location": "Download/moved.bin"
+ },
+ "end: disposition": {
+  "state": "done",
+  "error": null,
+  "name": "x",
+  "size": 41,
+  "done": 41,
+  "progress": 100,
+  "location": "Download/named by server.zip"
+ },
+ "end: no ranges": {
+  "state": "done",
+  "error": null,
+  "name": "plain.bin",
+  "size": 200000,
+  "done": 200000,
+  "progress": 100,
+  "location": "Download/plain.bin"
+ },
+ "end: empty": {
+  "state": "error",
+  "error": {
+   "code": "dl_22",
+   "message": "Invalid server response (status=416)"
+  },
+  "name": "empty.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<empty>"
+ },
+ "end: good certificate": {
+  "state": "done",
+  "error": null,
+  "name": "files.bin",
+  "size": 50,
+  "done": 50,
+  "progress": 100,
+  "location": "Download/files.bin"
+ },
+ "end: incomplete chain": {
+  "state": "done",
+  "error": null,
+  "name": "chain.bin",
+  "size": 50,
+  "done": 50,
+  "progress": 100,
+  "location": "Download/chain.bin"
+ },
+ "end: self-signed": {
+  "state": "error",
+  "error": {
+   "certificate": true,
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (The certificate of selfsigned.example.com cannot be verified: it is self-signed or issued by a certificate authority the NAS does not trust)"
+  },
+  "name": "selfsigned.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<self-signed>"
+ },
+ "end: expired": {
+  "state": "error",
+  "error": {
+   "certificate": true,
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (The certificate of expired.example.com has expired or is not valid yet; check the NAS's date and time)"
+  },
+  "name": "expired.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<expired>"
+ },
+ "end: other name": {
+  "state": "error",
+  "error": {
+   "certificate": true,
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (The certificate of other.example.com was issued for another host name)"
+  },
+  "name": "other.bin",
+  "size": 0,
+  "done": 0,
+  "progress": 0,
+  "location": "@DownloadCenterTemp/<other name>"
+ },
+ "end: skipped check": {
+  "state": "done",
+  "error": null,
+  "name": "skipped.bin",
+  "size": 51,
+  "done": 51,
+  "progress": 100,
+  "location": "Download/skipped.bin"
+ },
+ "certificate error in TCH": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "certificate": true,
+    "code": "dl_1",
+    "message": "下載失敗（未知的錯誤）（無法驗證 selfsigned.example.com 的憑證：它是自行簽署的，或由 NAS 不信任的憑證授權單位簽發）"
+   },
+   "log": [
+    "錯誤：下載失敗（未知的錯誤）（無法驗證 selfsigned.example.com 的憑證：它是自行簽署的，或由 NAS 不信任的憑證授權單位簽發）",
+    "已加入"
+   ]
+  }
+ },
+ "certificate error in GER": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "certificate": true,
+    "code": "dl_1",
+    "message": "Download fehlgeschlagen (unbekannter Fehler) (Das Zertifikat von selfsigned.example.com kann nicht überprüft werden: Es ist selbstsigniert oder von einer Zertifizierungsstelle ausgestellt, der das NAS nicht vertraut)"
+   },
+   "log": [
+    "Fehler: Download fehlgeschlagen (unbekannter Fehler) (Das Zertifikat von selfsigned.example.com kann nicht überprüft werden: Es ist selbstsigniert oder von einer Zertifizierungsstelle ausgestellt, der das NAS nicht vertraut)",
+    "Hinzugefügt"
+   ]
+  }
+ },
+ "certificate error in xx": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "certificate": true,
+    "code": "dl_1",
+    "message": "Download failed (unknown error) (The certificate of selfsigned.example.com cannot be verified: it is self-signed or issued by a certificate authority the NAS does not trust)"
+   },
+   "log": [
+    "Error: Download failed (unknown error) (The certificate of selfsigned.example.com cannot be verified: it is self-signed or issued by a certificate authority the NAS does not trust)",
+    "Added"
+   ]
+  }
+ },
+ "what the servers were asked": [
+  {
+   "host": "files.lan",
+   "method": "GET",
+   "url": "/f/10/gone.bin?status=404",
+   "headers": {
+    "host": "files.lan",
+    "range": "bytes=0-",
+    "user-agent": "DownloadCenter/1.0",
+    "accept": "*/*",
+    "accept-encoding": "identity"
+   }
+  },
+  {
+   "host": "files.lan",
+   "method": "GET",
+   "url": "/f/40/moved.bin",
+   "headers": {
+    "host": "files.lan",
+    "range": "bytes=0-",
+    "user-agent": "DownloadCenter/1.0",
+    "accept": "*/*",
+    "accept-encoding": "identity"
+   }
+  },
+  {
+   "host": "files.lan",
+   "method": "GET",
+   "url": "/f/41/x?disp=named%20by%20server.zip",
+   "headers": {
+    "host": "files.lan",
+    "range": "bytes=0-",
+    "user-agent": "DownloadCenter/1.0",
+    "accept": "*/*",
+    "accept-encoding": "identity"
+   }
+  },
+  {
+   "host": "files.lan",
+   "method": "GET",
+   "url": "/r/302?to=http%3A%2F%2Ffiles.lan%2Ff%2F40%2Fmoved.bin",
+   "headers": {
+    "host": "files.lan",
+    "range": "bytes=0-",
+    "user-agent": "DownloadCenter/1.0",
+    "accept": "*/*",
+    "accept-encoding": "identity"
+   }
+  }
+ ],
+ "patch nothing": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 1,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch limits": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 1,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch both limits": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 1,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch top": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 1,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch number": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 3,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch number as text": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 3,
+    "proxy": "auto",
+    "auto_remove": "",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch both": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "patch upper case anchor": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "bad_request",
+    "message": "Invalid position"
+   }
+  }
+ },
+ "patch unknown anchor": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "patch sequential": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "The current engine does not support this operation"
+   }
+  }
+ },
+ "patch auto_remove": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 3,
+    "proxy": "auto",
+    "auto_remove": "seeded",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch bad auto_remove": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "failed",
+    "message": "invalid auto_remove"
+   }
+  }
+ },
+ "patch proxy": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 3,
+    "proxy": "none",
+    "auto_remove": "seeded",
+    "skip_cert_check": false,
+    "sequential": false
+   }
+  }
+ },
+ "patch bad proxy": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "proxy_gone",
+    "message": "The proxy this task uses was deleted; choose another proxy in the task details"
+   }
+  }
+ },
+ "patch certificate": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true,
+   "task": {
+    "position": 3,
+    "proxy": "none",
+    "auto_remove": "seeded",
+    "skip_cert_check": true,
+    "sequential": false
+   }
+  }
+ },
+ "patch files": {
+  "status": 400,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "unsupported",
+    "message": "The current engine does not support this operation"
+   }
+  }
+ },
+ "long name: while it downloads": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+   "state": "downloading",
+   "location": "@DownloadCenterTemp/<long name>",
+   "in_temp": true
+  }
+ },
+ "long name: its folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "file": "",
+   "path": "Download"
+  }
+ },
+ "long name: after": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+   "location": "Download/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin"
+  }
+ },
+ "a space in the address": {
+  "name": "a b.bin",
+  "state": "error",
+  "error": {
+   "code": "dl_1",
+   "message": "Download failed (unknown error) (URL rejected: Malformed input to a URL function)"
+  }
+ },
+ "remove": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "remove again": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "Task not found"
+   }
+  }
+ },
+ "history": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "tasks": [
+    {
+     "id": "<movie>",
+     "name": "movie one.mp4",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/300000/movie%20one.mp4",
+     "owner": "admin",
+     "state": "done",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 3,
+     "size": 300000,
+     "done": 300000,
+     "progress": 100,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": "<unix time>",
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "Download/movie one.mp4",
+     "auto_remove": "seeded",
+     "files_total": 1,
+     "files_chosen": 1,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "none",
+     "skip_cert_check": true,
+     "removed_at": "<unix time>"
+    },
+    {
+     "id": "<space>",
+     "name": "a b.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/5/a b.bin",
+     "owner": "admin",
+     "state": "error",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 24,
+     "size": 0,
+     "done": 0,
+     "progress": 0,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": 0,
+     "error": {
+      "code": "dl_1",
+      "message": "Download failed (unknown error) (URL rejected: Malformed input to a URL function)"
+     },
+     "folder": "Download",
+     "move_to": "",
+     "location": "@DownloadCenterTemp/<space>",
+     "in_temp": true,
+     "auto_remove": "",
+     "files_total": 0,
+     "files_chosen": 0,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false,
+     "removed_at": "<unix time>"
+    },
+    {
+     "id": "<long name>",
+     "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+     "kind": "url",
+     "proto": "http",
+     "source": "http://files.lan/f/5000/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin?hold=2000",
+     "owner": "admin",
+     "state": "done",
+     "user_paused": false,
+     "sched_paused": false,
+     "wake_time": 0,
+     "position": 24,
+     "size": 5000,
+     "done": 5000,
+     "progress": 100,
+     "down_rate": 0,
+     "up_rate": 0,
+     "eta": -1,
+     "peers": 0,
+     "seeds": 0,
+     "ratio": 0,
+     "up_total": 0,
+     "active_secs": "<integer>",
+     "created_at": "<unix time>",
+     "started_at": "<integer>",
+     "finished_at": "<unix time>",
+     "error": null,
+     "folder": "Download",
+     "move_to": "",
+     "location": "Download/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.bin",
+     "auto_remove": "",
+     "files_total": 1,
+     "files_chosen": 1,
+     "is_folder": false,
+     "comment": "",
+     "engine": "builtin",
+     "sequential": false,
+     "caller": "Download Center",
+     "proxy": "auto",
+     "skip_cert_check": false,
+     "removed_at": "<unix time>"
+    }
+   ]
+  }
+ },
+ "undo": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "undo again": {
+  "status": 404,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "error": {
+    "code": "not_found",
+    "message": "This cannot be undone"
+   }
+  }
+ },
+ "remove with its data": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "ok": true
+  }
+ },
+ "left in Download": [
+  "chain.bin",
+  "files.bin",
+  "moved.bin",
+  "named by server.zip",
+  "plain.bin",
+  "skipped.bin"
+ ],
+ "staging": true
+}
