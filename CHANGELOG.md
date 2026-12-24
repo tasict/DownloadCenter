@@ -12,7 +12,7 @@ Performance, compared with 1.5.1 on the same NAS (Intel Celeron N5095)
 - 93% fewer wake-ups while 50 torrents are seeding: 10 a second instead of 147.
 - 90% less processor time for each update of a list with 450 downloads.
 - 71% less processor time for downloads from links with a speed limit, and 45% less without one. The engine now writes to the disk itself.
-- 38% less memory while nothing is downloading: 24 MB instead of 39 MB. The engine for links only runs while there is something to download. With 50 seeding torrents it is 39% less.
+- 38% less memory while 50 torrents are seeding: 29 MB instead of 47 MB. While nothing is downloading it is 35% less, 26 MB instead of 39 MB, because the engine for links only runs when there is something to download.
 - 50% shorter start with 450 downloads in the list.
 - 18% smaller programs.
 - More than three times the speed for torrents on a NAS with very little free memory (measured with 256 MB for Download Center).
