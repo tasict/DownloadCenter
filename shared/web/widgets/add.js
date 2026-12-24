@@ -52,7 +52,7 @@ const dictReady =
         })
         .catch(() => {});
 
-/* DC.t(key, {name: value}), as in the web UI: the key is the English text as a plain literal, collected by mklang */
+/* DC.t(key, {name: value}), as in the web UI: the key is the English text as a plain literal, collected by `dctool lang keys` */
 const DC = {
   t(s, params) {
     let r = (dict && typeof dict[s] === 'string' && dict[s]) || s;
@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; background: 
 .w[data-size="m"] .glyphs { gap: 3px; flex: none; }
 .w[data-size="m"] .glyphs .ic { width: 16px; height: 16px; }
 .w[data-size="m"] .hint { font-size: 12px; -webkit-line-clamp: 1; }
-.results { display: grid; gap: 2px; min-height: 0; }
+.results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-height: 0; }
 .w[data-size="m"] .results:not(:empty) { border-top: 1px solid var(--dp-sep, rgb(0 0 0 / .09)); padding-top: 6px; }
 .results:empty { display: none; }
 .res { display: block; width: 100%; text-align: left; }

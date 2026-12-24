@@ -1,0 +1,182 @@
+//! `dctool lang`. The English texts in the code are the keys of the
+//! dictionaries. `keys` collects them in `source.json`, against which a test
+//! compares every dictionary; `js` writes the files that browsers and Deskpane
+//! read.
+
+mod manifest;
+mod scripts;
+#[cfg(test)]
+mod tests;
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+
+use crate::console::{Console, Failure, Result, file_error, read, write};
+use crate::json;
+
+pub const COMMANDS: [&str; 2] = ["keys", "js"];
+
+/// Where the dictionaries and the lists of keys are.
+const DICTIONARIES: &str = "i18n";
+/// What the files for the browser say about their origin.
+const GENERATOR: &str = "dctool lang js";
+
+/// The translations of a language by their English text.
+type Dictionary = BTreeMap<String, String>;
+
+/// Runs a command and gives back the exit code.
+pub fn run(command: &str, root: &Path, console: &mut Console<'_>) -> u8 {
+    let result = match command {
+        "keys" => keys(root, console),
+        _ => dictionaries(root, console),
+    };
+    let Err(error) = result else { return 0 };
+    let _ = writeln!(console.errors, "dctool lang {command}: {error}");
+    1
+}
+
+/// Reads a JSON file.
+fn read_json<T: DeserializeOwned>(path: &Path) -> Result<T> {
+    let value = serde_json::from_slice(&read(path)?);
+    value.map_err(|error| Failure::new(format!("{}: {error}", path.display())))
+}
+
+/// The files in a folder with that ending, by the rest of their name. Hidden
+/// ones are none of ours: macOS leaves some on shared folders.
+fn names(folder: &Path, ending: &str) -> Result<BTreeSet<String>> {
+    let failed = |error| file_error("open", folder, &error);
+    let mut names = BTreeSet::new();
+    for file in fs::read_dir(folder).map_err(failed)? {
+        let name = file.map_err(failed)?.file_name();
+        let name = name.to_str().and_then(|name| name.strip_suffix(ending));
+        let name = name.filter(|name| !name.is_empty() && !name.starts_with('.'));
+        names.extend(name.map(String::from));
+    }
+    Ok(names)
+}
+
+/// All texts, by where they are used.
+#[derive(Serialize)]
+struct Source {
+    /// The web interface, the widgets and the manifest.
+    ui: BTreeSet<String>,
+    /// Messages of the daemon.
+    backend: Vec<String>,
+    /// What the daemon writes into a widget.
+    widget: Vec<String>,
+    /// Notifications and answers in a chat.
+    notify: Vec<String>,
+}
+
+impl Source {
+    fn collect(root: &Path) -> Result<Source> {
+        let list = |name: &str| read_json(&root.join(DICTIONARIES).join(name));
+        let mut ui = scripts::texts(root, "js")?;
+        ui.append(&mut scripts::texts(root, "widgets")?);
+        ui.append(&mut manifest::texts(root)?);
+        Ok(Source {
+            ui,
+            backend: list("backend-keys.json")?,
+            widget: list("widget-keys.json")?,
+            notify: list("notify-keys.json")?,
+        })
+    }
+
+    fn file(&self) -> Result<String> {
+        json::lines(self, "\t")
+    }
+}
+
+fn keys(root: &Path, console: &mut Console<'_>) -> Result<()> {
+    let source = Source::collect(root)?;
+    let path = root.join(DICTIONARIES).join("source.json");
+    write(&path, source.file()?)?;
+    writeln!(
+        console.out,
+        "{} UI strings, {} backend messages, {} widget texts, {} notification texts",
+        source.ui.len(),
+        source.backend.len(),
+        source.widget.len(),
+        source.notify.len()
+    )?;
+    Ok(())
+}
+
+fn read_dictionaries(root: &Path) -> Result<BTreeMap<String, Dictionary>> {
+    let folder = root.join(DICTIONARIES).join("lang");
+    let codes = names(&folder, ".json")?.into_iter();
+    codes
+        .map(|code| {
+            let dictionary = read_json(&folder.join(format!("{code}.json")))?;
+            Ok((code, dictionary))
+        })
+        .collect()
+}
+
+/// The part of a dictionary that a page needs.
+fn part<'a>(dictionary: &'a Dictionary, texts: &BTreeSet<String>) -> BTreeMap<&'a str, &'a str> {
+    let translated = dictionary.iter().filter(|(key, text)| {
+        // An empty translation is one that is missing
+        !text.is_empty() && texts.contains(*key)
+    });
+    translated.map(|(key, text)| (&**key, &**text)).collect()
+}
+
+/// A file to write, by its name in the repository.
+struct Output {
+    name: String,
+    content: String,
+}
+
+/// The files that are made from the dictionaries, and what to say about each
+/// language.
+fn outputs(root: &Path) -> Result<(Vec<Output>, Vec<String>)> {
+    let ui = scripts::texts(root, "js")?;
+    let widgets = scripts::texts(root, "widgets")?;
+    let dictionaries = read_dictionaries(root)?;
+    let (mut files, mut report) = (Vec::new(), Vec::new());
+    for (code, dictionary) in &dictionaries {
+        let page = part(dictionary, &ui);
+        let line = json::line(&page)?;
+        let content = format!(
+            "/* Generated by {GENERATOR} from {DICTIONARIES}/lang/{code}.json. Do not edit. */\n\
+             window.DC_DICT = {};\n",
+            line.trim_end()
+        );
+        let name = format!("shared/web/js/lang/{code}.js");
+        files.push(Output { name, content });
+        let widget = part(dictionary, &widgets);
+        files.push(Output {
+            name: format!("shared/web/widgets/lang/{code}.json"),
+            content: json::line(&widget)?,
+        });
+        report.push(format!(
+            "{code}: {}/{} UI strings, {}/{} widget strings translated",
+            page.len(),
+            ui.len(),
+            widget.len(),
+            widgets.len()
+        ));
+    }
+    files.push(Output {
+        name: manifest::OUTPUT.to_owned(),
+        content: manifest::file(root, &dictionaries)?,
+    });
+    report.push(format!("wrote {}", manifest::OUTPUT));
+    Ok((files, report))
+}
+
+fn dictionaries(root: &Path, console: &mut Console<'_>) -> Result<()> {
+    let (files, report) = outputs(root)?;
+    for file in files {
+        write(&root.join(file.name), file.content)?;
+    }
+    for line in report {
+        writeln!(console.out, "{line}")?;
+    }
+    Ok(())
+}

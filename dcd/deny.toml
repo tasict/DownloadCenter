@@ -1,0 +1,77 @@
+# Which crates may be part of dcd. Checked by tools/rust/check-deps.sh; anything
+# not named here fails: a licence, a source, a known weakness, a crate that is
+# unmaintained or withdrawn.
+
+[graph]
+# The three targets, and the machine the build scripts run on
+targets = [
+    "x86_64-unknown-linux-musl",
+    "aarch64-unknown-linux-musl",
+    "armv7-unknown-linux-musleabihf",
+    "x86_64-unknown-linux-gnu",
+]
+
+[advisories]
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+# An entry needs the reason why the weakness cannot be reached from dcd
+ignore = []
+
+[licenses]
+# Permissive ones only, for build tools and tests too. A crate that offers a
+# choice passes when one of the choices is listed
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+unused-allowed-license = "allow"
+# Left out by default
+include-dev = true
+include-build = true
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    # TLS is rustls with ring, compression is miniz_oxide, HTTP is hyper under
+    # rules of our own (net): a second one of these is a mistake in a feature
+    # list
+    { crate = "aws-lc-rs", use-instead = "ring" },
+    { crate = "aws-lc-sys", use-instead = "ring" },
+    { crate = "openssl", use-instead = "rustls" },
+    { crate = "openssl-sys", use-instead = "rustls" },
+    { crate = "native-tls", use-instead = "rustls" },
+    { crate = "libz-sys", use-instead = "miniz_oxide" },
+    { crate = "reqwest", use-instead = "hyper" },
+    { crate = "axum", use-instead = "hyper" },
+    { crate = "h2", reason = "HTTP/1.1 only" },
+    { crate = "libseccomp", reason = "LGPL" },
+    # One crate owns the database file, one reads the official package's, one the
+    # system log of QTS
+    { crate = "rusqlite", wrappers = ["dcd-store", "dcd-importer", "dcd-diag"] },
+    # The direction between our own crates (README.md): the task core and the
+    # server know neither the engines nor the services
+    { crate = "dcd-engine-dl", wrappers = ["dcd"] },
+    { crate = "dcd-engine-bt", wrappers = ["dcd"] },
+    { crate = "dcd-notify", wrappers = ["dcd"] },
+    { crate = "dcd-hosters", wrappers = ["dcd"] },
+    { crate = "dcd-search", wrappers = ["dcd"] },
+    { crate = "dcd-importer", wrappers = ["dcd"] },
+    { crate = "dcd-update", wrappers = ["dcd"] },
+    { crate = "dcd-analytics", wrappers = ["dcd"] },
+    { crate = "dcd-diag", wrappers = ["dcd"] },
+    { crate = "dcd-phpbox", wrappers = ["dcd", "dcd-search"] },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

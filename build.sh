@@ -1,11 +1,14 @@
 #!/bin/sh
 # build.sh - Build the DownloadCenter QPKG on a QNAP NAS
-# Usage: sh build.sh [x86_64|arm_64|arm-x41]   (default: every architecture)
+# Usage: sh build.sh [x86_64|arm_64|arm-x41|arm-x31]   (default: every architecture)
 #
-# Needs a Go toolchain (GO=/path/to/go, or go in PATH), node for the JS
-# syntax check (optional) and qbuild. The two engines are prebuilt into
-# tools/cache: dc-dl (libcurl) by tools/build-dcdl.sh, dc-bt (libtorrent) by
-# tools/build-dcbt.sh; they only need rebuilding when they change.
+# Needs qbuild, Docker for dcd (tools/build-dcd.sh) and node for the syntax
+# check of the web interface. The two engines are prebuilt into tools/cache:
+# dc-dl (libcurl) by tools/build-dcdl.sh, dc-bt (libtorrent) by
+# tools/build-dcbt.sh; they only need rebuilding when they change, and
+# tools/engines.sha256 says which ones belong to this version of the
+# repository. Every file of a package is checked or made here: a missing or
+# another one ends the build.
 
 set -e
 
@@ -14,9 +17,18 @@ export PATH="/usr/local/apache/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 cd "$SCRIPT_DIR"
 
-GO="${GO:-$(command -v go || true)}"
 VERSION=$(sed -n 's/^QPKG_VER="\(.*\)"/\1/p' qpkg.cfg)
 ONLY="$1"
+# The two 32-bit ARM packages have the same binaries
+case "$ONLY" in
+	"") ARCHS="x86_64 arm_64 arm-x41 arm-x31"; BINARIES="x86_64 arm_64 arm-x41" ;;
+	x86_64 | arm_64 | arm-x41) ARCHS=$ONLY; BINARIES=$ONLY ;;
+	arm-x31) ARCHS=arm-x31; BINARIES=arm-x41 ;;
+	*) echo "unknown architecture $ONLY"; exit 2 ;;
+esac
+binaries_of() { [ "$1" = arm-x31 ] && echo arm-x41 || echo "$1"; }
+# What is installed belongs to who packs it, and must be root's
+[ "$(id -u)" = 0 ] || { echo "Run this as root. Aborting build."; exit 1; }
 
 echo "=== DownloadCenter QPKG Build (version $VERSION) ==="
 echo ""
@@ -81,93 +93,70 @@ cp -f docs/AI-AGENT.md shared/web/docs/ai-agent.txt
 cp -f docs/SEARCH-PLUGINS.md shared/web/docs/search-plugins.txt
 cp -f docs/skill/SKILL.md shared/web/docs/skill/SKILL.md
 
-if [ -n "$GO" ]; then
-	echo "Generating UI dictionaries..."
-	(cd daemon && $GO run ./cmd/mklang js ..)
-	echo ""
-fi
+echo "Generating UI dictionaries..."
+sh tools/build-dcd.sh dctool
+tools/cache/dctool lang js .
+echo ""
 
-if command -v node >/dev/null 2>&1; then
-	echo "Checking JavaScript syntax..."
-	for f in shared/web/js/*.js shared/web/js/lang/*.js shared/web/widgets/*.js; do
-		[ -f "$f" ] || continue
-		node --check "$f"
-		echo "  OK: $f"
-	done
-	# The Deskpane widget manifest and dictionaries are read as JSON
-	for f in shared/deskpane/widgets.json shared/web/widgets/lang/*.json; do
-		node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$f" || { echo "Invalid JSON: $f. Aborting build."; exit 1; }
-	done
-	echo "  OK: shared/deskpane/widgets.json and the widget dictionaries"
-	echo ""
-fi
+echo "Checking JavaScript syntax..."
+command -v node >/dev/null 2>&1 || { echo "No node in PATH. Aborting build."; exit 1; }
+for f in shared/web/js/*.js shared/web/js/lang/*.js shared/web/widgets/*.js; do
+	node --check "$f"
+	echo "  OK: $f"
+done
+# The Deskpane widget manifest and dictionaries are read as JSON
+for f in shared/deskpane/widgets.json shared/web/widgets/lang/*.json; do
+	node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$f" || { echo "Invalid JSON: $f. Aborting build."; exit 1; }
+done
+echo "  OK: shared/deskpane/widgets.json and the widget dictionaries"
+echo ""
 
-if [ -z "$GO" ]; then
-	echo "No Go toolchain (set GO=/path/to/go). Aborting build."
-	exit 1
-fi
+echo "Checking the engines..."
+sh tools/engines.sh check $BINARIES
+echo ""
+
 # Usage statistics: the GA4 measurement id and Measurement Protocol secret come from
 # .secret/analytics.env (GA_MEASUREMENT_ID=..., GA_API_SECRET=...); without it dcd never sends.
 # The secret is never printed.
-GA_FLAGS=""
+DC_ANALYTICS_ID="" DC_ANALYTICS_SECRET=""
 if [ -f .secret/analytics.env ]; then
-	GA_ID=$(sed -n 's/^GA_MEASUREMENT_ID=//p' .secret/analytics.env | tr -d '\r\n "')
-	GA_SECRET=$(sed -n 's/^GA_API_SECRET=//p' .secret/analytics.env | tr -d '\r\n "')
-	if [ -n "$GA_ID" ] && [ -n "$GA_SECRET" ]; then
-		GA_FLAGS="-X downloadcenter/internal/analytics.MeasurementID=$GA_ID -X downloadcenter/internal/analytics.APISecret=$GA_SECRET"
-		echo "Usage statistics: on ($GA_ID)"
-	fi
+	DC_ANALYTICS_ID=$(sed -n 's/^GA_MEASUREMENT_ID=//p' .secret/analytics.env | tr -d '\r\n "')
+	DC_ANALYTICS_SECRET=$(sed -n 's/^GA_API_SECRET=//p' .secret/analytics.env | tr -d '\r\n "')
 fi
-[ -n "$GA_FLAGS" ] || echo "Usage statistics: off (no .secret/analytics.env)"
-echo "Building dcd with $($GO version)..."
-(cd daemon && $GO vet ./...)
-build_dcd() {
-	dir="$1"; goarch="$2"; goarm="$3"
-	if [ -n "$ONLY" ] && [ "$ONLY" != "$dir" ]; then
-		return 0
-	fi
-	mkdir -p "$dir/bin"
-	# aria2c was bundled up to 0.9.0 (GPL); it must not end up in a package
-	rm -f "$dir/bin/aria2c"
-	(cd daemon && CGO_ENABLED=0 GOOS=linux GOARCH="$goarch" GOARM="$goarm" \
-		$GO build -trimpath -ldflags "-s -w -X main.Version=$VERSION $GA_FLAGS" -o "../$dir/bin/dcd" ./cmd/dcd)
-	# The updater picks the package of this architecture (arm-x41 and arm-x31 share one dcd)
-	echo "$dir" > "$dir/bin/arch"
-	echo "  OK: $dir/bin/dcd"
-}
-build_dcd x86_64 amd64 ""
-build_dcd arm_64 arm64 ""
-build_dcd arm-x41 arm 7
-if [ -z "$ONLY" ] || [ "$ONLY" = "arm-x41" ]; then
-	mkdir -p arm-x31/bin
-	rm -f arm-x31/bin/aria2c
-	cp -f arm-x41/bin/dcd arm-x31/bin/dcd
-	echo arm-x31 > arm-x31/bin/arch
-	echo "  OK: arm-x31/bin/dcd (same as arm-x41)"
+if [ -n "$DC_ANALYTICS_ID" ] && [ -n "$DC_ANALYTICS_SECRET" ]; then
+	echo "Usage statistics: on ($DC_ANALYTICS_ID)"
+else
+	echo "Usage statistics: off (no .secret/analytics.env)"
 fi
-# dc-dl (libcurl): without it the package cannot download any URL
-for d in x86_64 arm_64 arm-x41; do
-	if [ -n "$ONLY" ] && [ "$ONLY" != "$d" ] && ! { [ "$ONLY" = arm-x31 ] && [ "$d" = arm-x41 ]; }; then
-		continue
-	fi
-	if [ ! -f "tools/cache/dc-dl-$d" ]; then
-		echo "  FAIL: tools/cache/dc-dl-$d is missing (sh tools/build-dcdl.sh $d)"
-		exit 1
-	fi
-	cp -f "tools/cache/dc-dl-$d" "$d/bin/dc-dl"
-	chmod 755 "$d/bin/dc-dl"
-	echo "  OK: $d/bin/dc-dl"
+export DC_ANALYTICS_ID DC_ANALYTICS_SECRET
+# The licences of what is linked into dcd have to be in the package
+sh tools/build-dcd.sh check-notices $BINARIES
+unset DC_ANALYTICS_ID DC_ANALYTICS_SECRET
+echo ""
+
+echo "Collecting the binaries..."
+for d in $ARCHS; do
+	b=$(binaries_of "$d")
+	# Whatever an earlier version left here would be packaged too
+	rm -rf "$d/bin"
+	mkdir -p "$d/bin"
+	for p in dcd dc-dl dc-bt; do
+		cp "tools/cache/$p-$b" "$d/bin/$p"
+	done
+	# The updater picks the package of this architecture by this
+	echo "$d" > "$d/bin/arch"
+	sh tools/check-elf.sh "$b" "$d/bin/dcd" "$d/bin/dc-dl" "$d/bin/dc-bt"
+	chown -R 0:0 "$d"
+	chmod 755 "$d" "$d/bin" "$d/bin/dcd" "$d/bin/dc-dl" "$d/bin/dc-bt"
+	chmod 644 "$d/bin/arch"
 done
-[ -f tools/cache/dc-dl-arm-x41 ] && cp -f tools/cache/dc-dl-arm-x41 arm-x31/bin/dc-dl
-# dc-bt (libtorrent), when built by tools/build-dcbt.sh
-for d in x86_64 arm_64 arm-x41; do
-	if [ -f "tools/cache/dc-bt-$d" ]; then
-		cp -f "tools/cache/dc-bt-$d" "$d/bin/dc-bt"
-		chmod 755 "$d/bin/dc-bt"
-		echo "  OK: $d/bin/dc-bt"
-	fi
-done
-[ -f tools/cache/dc-bt-arm-x41 ] && cp -f tools/cache/dc-bt-arm-x41 arm-x31/bin/dc-bt
+if [ -x "$(uname -m)/bin/dcd" ]; then
+	GOT=$("$(uname -m)/bin/dcd" version)
+	[ "$GOT" = "$VERSION" ] || { echo "dcd says it is $GOT, not $VERSION. Aborting build."; exit 1; }
+fi
+chown -R 0:0 shared icons
+find shared icons -type d -exec chmod 755 {} +
+find shared icons -type f -exec chmod 644 {} +
 echo ""
 
 echo "Cleaning previous build output..."
@@ -183,11 +172,9 @@ fi
 echo ""
 
 echo "=== Build Results ==="
-if ls build/*.qpkg 1>/dev/null 2>&1; then
-	ls -lh build/*.qpkg
-	echo ""
-	echo "Build successful!"
-else
-	echo "No .qpkg file found in build/. Build may have failed."
-	exit 1
-fi
+for d in $ARCHS; do
+	[ -s "build/DownloadCenter_${VERSION}_$d.qpkg" ] || { echo "build/DownloadCenter_${VERSION}_$d.qpkg was not built."; exit 1; }
+done
+ls -lh build/*.qpkg
+echo ""
+echo "Build successful!"

@@ -1,0 +1,14 @@
+# Source archives and toolchains of dc-dl and dc-bt: SHA-256, file name in
+# tools/cache/src, address. tools/build-dcdl.sh and tools/build-dcbt.sh refuse
+# an archive that is not listed here or does not match. The versions they use
+# are in tools/dcbt/versions.sh. Hashes come from the project's own release
+# page, never only from the download itself.
+fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174  curl-8.24.0.tar.xz  https://curl.se/download/curl-8.24.0.tar.xz
+19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e  nghttp2-1.72.0.tar.xz  https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz
+9954cb54c4f548198a7cbebad248bdc87dd64bd26185708a294b2b50771e3769  libssh2-1.11.1.tar.xz  https://libssh2.org/download/libssh2-1.11.1.tar.xz
+809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  openssl-3.5.10.tar.gz  https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+8463b8d786141c3923dbf54ab34e5c3312af9913b591239cb0e30f66ead34b9b  libtorrent-rasterbar-2.0.16.tar.gz  https://github.com/arvidn/libtorrent/releases/download/v2.0.16/libtorrent-rasterbar-2.0.16.tar.gz
+63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2  boost_1_93_0.tar.gz  https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz
+aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63  json.hpp  https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp
+c909817856d6ceda86aa510894fa3527eac7989f0ef6e87b5721c58737a06c38  aarch64-linux-musl-cross.tgz  https://musl.cc/aarch64-linux-musl-cross.tgz
+f49f1a15ec62364ef5e4edb4e3990c0e1d2d1a54c90153b8f3869dad63328a10  armv7l-linux-musleabihf-cross.tgz  https://musl.cc/armv7l-linux-musleabihf-cross.tgz

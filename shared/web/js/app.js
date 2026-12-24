@@ -1,7 +1,7 @@
 /* App shell: toolbar, filters, task list, polling and the event stream. Boots last. */
 (function(){
 	'use strict';
-	var DC = window.DC, h = DC.h, add = DC.add, clear = DC.clear, icon = DC.icon, ibtn = DC.ibtn, btn = DC.btn, R = DC.R;
+	var DC = window.DC, h = DC.h, add = DC.add, clear = DC.clear, setText = DC.setText, icon = DC.icon, ibtn = DC.ibtn, btn = DC.btn, R = DC.R;
 	var app = document.getElementById('app');
 
 	/* ---------- state ---------- */
@@ -16,14 +16,12 @@
 	var UI_STATE = {downloading:'down', metadata:'down', queued:'wait', paused:'pause', seeding:'seed', done:'done', checking:'check', moving:'move', error:'error'};
 	DC.uiState = function(t){ return UI_STATE[t.state] || 'wait'; };
 	var FILTERS = [
-		{id:'all', label:DC.t('All'), icon:'all', match:function(){ return true; }},
-		{id:'down', label:DC.t('Downloading'), icon:'down', match:function(t){ var s = DC.uiState(t); return s === 'down' || s === 'check' || s === 'move'; }},
-		{id:'wait', label:DC.t('Waiting'), icon:'wait', match:function(t){ return DC.uiState(t) === 'wait'; }},
-		{id:'pause', label:DC.t('Paused'), icon:'pause', match:function(t){ return DC.uiState(t) === 'pause'; }},
-		{id:'seed', label:DC.t('Seeding'), icon:'seed', match:function(t){ return DC.uiState(t) === 'seed'; }},
-		{id:'done', label:DC.t('Completed'), icon:'done', match:function(t){ return DC.uiState(t) === 'done'; }},
-		{id:'error', label:DC.t('Error'), icon:'error', match:function(t){ return DC.uiState(t) === 'error'; }}
+		{id:'all', label:DC.t('All'), icon:'all'}, {id:'down', label:DC.t('Downloading'), icon:'down'}, {id:'wait', label:DC.t('Waiting'), icon:'wait'},
+		{id:'pause', label:DC.t('Paused'), icon:'pause'}, {id:'seed', label:DC.t('Seeding'), icon:'seed'}, {id:'done', label:DC.t('Completed'), icon:'done'},
+		{id:'error', label:DC.t('Error'), icon:'error'}
 	];
+	/* The filter a task is found under: checking and moving count as downloading, every other state has one of its own */
+	function filterOf(t){ var s = DC.uiState(t); return s === 'check' || s === 'move' ? 'down' : s; }
 	var KIND_LABEL = DC.KIND_LABEL = {url:DC.t('URL'), torrent:DC.t('Torrent'), magnet:DC.t('Magnet link')};
 	var SORTS = [['queue', DC.t('Queue order')], ['status', DC.t('Status')], ['progress', DC.t('Download progress')], ['eta', DC.t('Time left')], ['elapsed', DC.t('Download time')],
 		['added', DC.t('Date added')], ['finished', DC.t('Date finished')]];
@@ -110,7 +108,7 @@
 	function stopLive(){
 		S.live = false;
 		clearTimeout(S.polling); clearTimeout(S.statTimer);
-		if(S.es){ try{ S.es.close(); }catch(e){} S.es = null; }
+		dropRounds(); stopStream();
 		DC.login.stopKeepAlive();
 		DC.login.stopInput();
 		DC.webmcp.stop();
@@ -128,6 +126,8 @@
 		clearTimeout(S.bootTimer);
 		DC.api.get('me', null, {quiet:true}).then(function(me){
 			S.me = me; S.bootFail = 0;
+			/* Another account signed in here: nothing of the one before stays in the list */
+			if(S.listOf !== me.user){ S.listOf = me.user; S.tasks = []; S.byId = {}; S.haveTasks = false; S.rates = null; }
 			DC.search.begin(me.user);
 			var p = me.prefs || {}, sv;
 			if(p.theme && p.theme !== S.theme) applyTheme(p.theme, false);
@@ -192,6 +192,8 @@
 	}
 	function reconnected(){
 		var el = RC.el, was = S.me && S.me.nas && S.me.nas.version;
+		/* The package answers again: no need to wait for the event stream's own next try */
+		if(RC.fails) stream();
 		RC.fails = 0;
 		if(!el) return;
 		RC.el = null;
@@ -205,22 +207,69 @@
 			setTimeout(function(){ DC.remove(el); }, 2000);
 		});
 	}
+	/* The list is read in rounds: the server gives at most 1000 tasks at a time and says in next where to go on. A round collects its
+	   pages and replaces the list once it has all of them, so what two rounds saw never mixes; only while there is no list yet
+	   is every page shown as it comes. Answers with an ETag are kept, so an unchanged page costs neither sending nor reading. */
+	var PG = {n:0, shown:0, cur:null, kept:{}, soon:false};
+	function dropRounds(){ PG.shown = ++PG.n; PG.cur = null; PG.kept = {}; PG.soon = false; }
 	function poll(){
-		clearTimeout(S.polling);
+		clearTimeout(S.polling); PG.soon = false;
 		if(!S.live) return;
-		var gen = DC.reorder.gen();
-		DC.api.get('tasks').then(function(r){
+		/* One round at a time; asked for again meanwhile, the next one follows at once. One without an answer for 5 seconds is not
+		   waited for (the connection may be gone): whichever ends first is shown, and never an older one after a newer one. */
+		if(PG.cur && Date.now() - PG.cur.at < 5000){ PG.cur.again = true; return; }
+		PG.cur = {n:++PG.n, at:Date.now(), gen:DC.reorder.gen(), list:[], seen:{}, paths:{}, again:false, redo:false};
+		readPage(PG.cur, null);
+	}
+	DC.pollNow = function(){ clearTimeout(S.polling); PG.soon = true; S.polling = setTimeout(poll, 150); };
+	function readPage(rd, after){
+		var q = after ? {after:after} : null;
+		rd.paths['tasks' + DC.api.qs(q)] = true;
+		DC.api.get('tasks', q, {kept:PG.kept}).then(function(r){
+			var list = r.tasks || [], had = rd.list.length, i;
+			if(rd.n <= PG.shown) return;
+			rd.at = Date.now();
 			reconnected();
 			/* Asked for before a move was answered: the order in it is the old one */
-			if(gen !== DC.reorder.gen() || DC.reorder.pending()) return;
-			setTasks(r.tasks || []);
-			S.rates = {down:r.down_rate || 0, up:r.up_rate || 0};
-			refresh();
-		}, reconnecting).then(function(){
-			if(S.live) S.polling = setTimeout(poll, document.hidden ? 10000 : 2000);
+			if(rd.gen !== DC.reorder.gen() || DC.reorder.pending()){ endRound(rd); return; }
+			for(i = 0; i < list.length; i++) if(!rd.seen[list[i].id]){ rd.seen[list[i].id] = true; rd.list.push(list[i]); }
+			/* The task a page starts after was removed meanwhile: the server starts from the top again, which adds nothing */
+			if(r.next && rd.list.length > had){
+				if(!S.haveTasks && rd.list.length > S.tasks.length) show(rd, r, false);
+				readPage(rd, r.next);
+				return;
+			}
+			/* Tasks that changed places between two pages can be missed: read once more rather than drop their rows */
+			if(after && r.counts && rd.list.length < r.counts.all && !rd.redo){
+				rd.redo = true; rd.list = []; rd.seen = {};
+				readPage(rd, null);
+				return;
+			}
+			PG.shown = rd.n;
+			for(i in PG.kept) if(PG.kept.hasOwnProperty(i) && !rd.paths[i]) delete PG.kept[i];
+			/* The next round is arranged first: an error while drawing must not be the end of the polling */
+			endRound(rd);
+			show(rd, r, true);
+		}, function(e){
+			if(rd.n <= PG.shown) return;
+			reconnecting(e);
+			endRound(rd);
 		});
 	}
-	DC.pollNow = function(){ clearTimeout(S.polling); S.polling = setTimeout(poll, 150); };
+	function show(rd, r, all){
+		/* A copy: the page changes its list in place, and the pages kept for the next round must stay as they came */
+		setTasks(rd.list.slice(), all);
+		S.rates = {down:r.down_rate || 0, up:r.up_rate || 0};
+		refresh();
+	}
+	function endRound(rd){
+		if(PG.cur !== rd) return;
+		PG.cur = null;
+		if(!S.live) return;
+		if(rd.again) poll();
+		/* A refresh asked for meanwhile keeps its own, earlier time */
+		else if(!PG.soon){ clearTimeout(S.polling); S.polling = setTimeout(poll, document.hidden ? 10000 : 2000); }
+	}
 	function pollStats(){
 		clearTimeout(S.statTimer);
 		if(!S.live) return;
@@ -231,10 +280,18 @@
 	DC.pollStats = pollStats;
 	var EVENT_TYPES = ['task.added', 'task.started', 'task.paused', 'task.resumed', 'task.completed', 'task.seeding_finished', 'task.moved', 'task.failed', 'task.likely_dead',
 		'task.removed', 'task.merged', 'task.source_switched', 'queue.idle', 'disk.low', 'schedule.changed', 'engine.down', 'engine.up'];
+	/* A connection that breaks is taken up again by the browser itself, but an answer that is no stream (503 while the package
+	   restarts) ends it for good: then it is opened anew, after 2 seconds and twice as long each time it fails again */
+	var ES = {timer:null, wait:2000};
+	function stopStream(){
+		clearTimeout(ES.timer); ES.wait = 2000;
+		if(S.es){ S.es.close(); S.es = null; }
+	}
 	function stream(){
-		if(!window.EventSource || S.es) return;
-		try{ S.es = new EventSource(DC.api.url('events/stream')); }catch(e){ S.es = null; return; }
-		var i;
+		if(!window.EventSource || S.es || !S.live) return;
+		clearTimeout(ES.timer);
+		var es, i;
+		try{ es = S.es = new EventSource(DC.api.url('events/stream')); }catch(e){ S.es = null; return; }
 		function on(e){
 			var d = null;
 			try{ d = JSON.parse(e.data); }catch(x){}
@@ -246,12 +303,19 @@
 			else if(d.type === 'disk.low') DC.toast(DC.t('Not enough free space; tasks downloading to {folder} are paused', {folder:(d.data && d.data.folder) || DC.t('This folder')}));
 			else if(d.type === 'schedule.changed') pollStats();
 		}
-		for(i = 0; i < EVENT_TYPES.length; i++) S.es.addEventListener(EVENT_TYPES[i], on);
-		S.es.onerror = function(){ if(!S.live && S.es){ S.es.close(); S.es = null; } };
+		for(i = 0; i < EVENT_TYPES.length; i++) es.addEventListener(EVENT_TYPES[i], on);
+		es.onopen = function(){ if(S.es === es) ES.wait = 2000; };
+		es.onerror = function(){
+			if(S.es !== es || es.readyState !== 2) return;
+			S.es = null;
+			ES.timer = setTimeout(stream, ES.wait);
+			ES.wait = Math.min(ES.wait * 2, 60000);
+		};
 	}
 	document.addEventListener('visibilitychange', function(){ if(!document.hidden && S.live){ poll(); pollStats(); } });
 
-	function setTasks(list){
+	/* all: the whole list; otherwise the part of it that has arrived so far */
+	function setTasks(list, all){
 		var by = {}, i, t, old;
 		for(i = 0; i < list.length; i++){
 			t = list[i];
@@ -259,9 +323,9 @@
 			t._order = old ? old._order : pieceOrder(t.id);
 			by[t.id] = t;
 		}
-		S.tasks = list; S.byId = by; S.haveTasks = true;
+		S.tasks = list; S.byId = by; if(all) S.haveTasks = true;
 		for(i in S.sel) if(S.sel.hasOwnProperty(i) && !by[i]) delete S.sel[i];
-		if(S.openTask) openLinked();
+		if(S.openTask && (all || by[S.openTask])) openLinked();
 	}
 	/* The fragment bar of a torrent lights cells in a stable pseudo-random order per task. */
 	function pieceOrder(id){
@@ -403,11 +467,13 @@
 	function renderTop(){
 		if(!R.spdDn) return;
 		var dn = (S.rates && S.rates.down) || (S.stats && S.stats.down_rate) || 0, up = (S.rates && S.rates.up) || (S.stats && S.stats.up_rate) || 0, txt;
-		var pd = DC.fspeedParts(dn), pu = DC.fspeedParts(up);
-		clear(R.spdDn); add(R.spdDn, ['↓ ' + pd[0], h('small', {text:pd[1]})]);
-		clear(R.spdUp); add(R.spdUp, ['↑ ' + pu[0], h('small', {text:pu[1]})]);
+		speed(R.spdDn, '↓ ', dn); speed(R.spdUp, '↑ ', up);
 		txt = schedText();
 		if(R.schedText !== txt){ R.schedText = txt; clear(R.sched); if(txt) add(R.sched, [icon('cal'), h('span', {'class':'ell', text:txt})]); R.sched.hidden = !txt; }
+	}
+	function speed(el, arrow, v){
+		var p = DC.fspeedParts(v);
+		if(el.textContent !== arrow + p[0] + p[1]) add(clear(el), [arrow + p[0], h('small', {text:p[1]})]);
 	}
 	function renderNav(){
 		clear(R.nav); R.counts = {}; R.navBtn = {};
@@ -446,13 +512,13 @@
 	DC.openSearch = openSearch;
 	/* Empty filters are hidden from the phone's filter strip so the useful ones fit without scrolling. */
 	function renderCounts(){
-		var i, j, n;
+		var n = {all:S.tasks.length}, i, f;
 		if(!R.counts) return;
+		for(i = 0; i < S.tasks.length; i++){ f = filterOf(S.tasks[i]); n[f] = (n[f] || 0) + 1; }
 		for(i = 0; i < FILTERS.length; i++){
-			n = 0;
-			for(j = 0; j < S.tasks.length; j++) if(FILTERS[i].match(S.tasks[j])) n++;
-			R.counts[FILTERS[i].id].textContent = n || '';
-			R.navBtn[FILTERS[i].id].classList.toggle('zero', !n && FILTERS[i].id !== 'all');
+			f = FILTERS[i].id;
+			setText(R.counts[f], String(n[f] || ''));
+			R.navBtn[f].classList.toggle('zero', !n[f] && f !== 'all');
 		}
 	}
 	function go(view){
@@ -563,7 +629,6 @@
 		renderList();
 	}
 	function filterById(id){ for(var i = 0; i < FILTERS.length; i++) if(FILTERS[i].id === id) return FILTERS[i]; return FILTERS[0]; }
-	function indexOf(id){ for(var i = 0; i < S.tasks.length; i++) if(S.tasks[i].id === id) return i; return -1; }
 	function sortVal(t){
 		var s = DC.uiState(t);
 		if(S.sort === 'status') return STATUS_RANK[s];
@@ -578,27 +643,26 @@
 	/* The name filter: part of the name, any case */
 	function named(t, q){ return !q || String(t.name || '').toLowerCase().indexOf(q) >= 0; }
 	function visible(){
-		var f = filterById(S.filter), out = [], i, now = Date.now(), dir, q = (S.find || '').toLowerCase();
-		for(i = 0; i < S.tasks.length; i++) if(f.match(S.tasks[i]) && named(S.tasks[i], q)) out.push(S.tasks[i]);
-		if(S.sort === 'queue') return out;
-		if(!S.sortAt || now - S.sortAt > 10000){
-			dir = S.dir || SORT_DIR[S.sort];
-			out.sort(function(a, b){
-				var x = sortVal(a), y = sortVal(b);
-				if(x === Infinity || y === Infinity){ if(x === y) return indexOf(a.id) - indexOf(b.id); return x === Infinity ? 1 : -1; }
-				return x === y ? indexOf(a.id) - indexOf(b.id) : (x < y ? -dir : dir);
-			});
-			S.rank = {};
-			for(i = 0; i < out.length; i++) S.rank[out[i].id] = i;
-			S.sortAt = now;
-			return out;
+		var f = filterById(S.filter).id, out = [], keys = [], i, t, now = Date.now(), dir, q = (S.find || '').toLowerCase(), queue = S.sort === 'queue', fresh;
+		fresh = !queue && (!S.sortAt || now - S.sortAt > 10000);
+		for(i = 0; i < S.tasks.length; i++){
+			t = S.tasks[i];
+			if((f !== 'all' && filterOf(t) !== f) || !named(t, q)) continue;
+			/* Sorted with its place in the queue, which decides between equal ones */
+			if(queue) out.push(t); else keys.push({t:t, i:i, v:fresh ? sortVal(t) : S.rank[t.id] === undefined ? 1e6 + i : S.rank[t.id]});
 		}
-		out.sort(function(a, b){
-			var x = S.rank[a.id], y = S.rank[b.id];
-			if(x === undefined) x = 1e6 + indexOf(a.id);
-			if(y === undefined) y = 1e6 + indexOf(b.id);
-			return x - y;
+		if(queue) return out;
+		dir = fresh ? S.dir || SORT_DIR[S.sort] : 1;
+		keys.sort(function(a, b){
+			if(a.v === b.v) return a.i - b.i;
+			if(fresh && (a.v === Infinity || b.v === Infinity)) return a.v === Infinity ? 1 : -1;
+			return a.v < b.v ? -dir : dir;
 		});
+		for(i = 0; i < keys.length; i++) out.push(keys[i].t);
+		if(fresh){
+			S.rank = {}; S.sortAt = now;
+			for(i = 0; i < out.length; i++) S.rank[out[i].id] = i;
+		}
 		return out;
 	}
 	DC.visibleTasks = function(){ return visible(); };
@@ -617,7 +681,13 @@
 	}
 	function selIds(){ var out = [], k; for(k in S.sel) if(S.sel.hasOwnProperty(k) && S.sel[k]) out.push(k); return out; }
 	function idsOf(v){ var a = [], i; for(i = 0; i < v.length; i++) a.push(v[i].id); return a; }
-	function keyOf(v){ return idsOf(v).join(','); }
+	/* Whether the list still shows exactly these tasks, in this order */
+	function shown(v){
+		var ids = R.shown || [], i;
+		if(ids.length !== v.length) return false;
+		for(i = 0; i < v.length; i++) if(v[i].id !== ids[i]) return false;
+		return true;
+	}
 	/* S.anchor is the task clicked last: where a Shift-click range starts */
 	function resetSel(){ S.sel = {}; S.picking = false; S.anchor = null; }
 	function endPick(){ resetSel(); renderList(); }
@@ -711,7 +781,7 @@
 		DC.reorder.cancel();
 		var v = visible(), old = R.rows || {}, keep = {}, i, k, f, r, el, ref;
 		renderHead();
-		R.visKey = keyOf(v);
+		R.shown = idsOf(v);
 		if(!v.length){
 			clear(R.list); R.rows = {};
 			f = filterById(S.filter);
@@ -813,10 +883,34 @@
 		return s >= 60 ? DC.t('Waiting for {time}', {time:DC.fspan(s)}) : null;
 	}
 	DC.waitText = waitText;
+	/* Everything updateRow draws of a task, so a row whose signature stayed the same is left alone. A field drawn from now on
+	   belongs in here; times drawn relative to now go in as the text they give. */
+	function rowSig(t){
+		return [S.sort, t.name || t.source, t.proto, t.state, t.user_paused, t.seed_waiting, t.sched_paused, t.wake_time, t.source_health, t.queue_rank,
+			t.progress, t.done, t.size, t.down_rate, t.up_rate, t.eta, t.ratio, t.location || t.folder, t.move_to || t.folder, t.error && t.error.message,
+			t.state === 'metadata' ? [waitText(t.metadata_since), t.peers, t.peers_known] : '',
+			S.sort === 'elapsed' ? t.active_secs : S.sort === 'added' ? DC.ftime(t.created_at) : S.sort === 'finished' ? DC.ftime(t.finished_at) : ''].join('\n');
+	}
+	/* The cells of a torrent's bar; those lit just now carry a class of their own until the next refresh */
+	function paintCells(r, order, frac){
+		var cells = r.pieces.children, i, on, c;
+		r.lit = false;
+		for(i = 0; i < 48; i++){
+			on = (order && order[i] < frac) || frac >= 1;
+			c = on ? (cells[i].className || !r.primed ? 'on' : 'on new') : '';
+			if(c === 'on new') r.lit = true;
+			if(cells[i].className !== c) cells[i].className = c;
+		}
+		r.primed = true;
+	}
 	function updateRow(t){
-		var r = R.rows[t.id], i, on, cells, frac, pct, s = DC.uiState(t), key;
+		var r = R.rows[t.id], i, frac, pct, s = DC.uiState(t), key, sig;
 		if(!r) return;
-		if(r.nameEl.textContent !== (t.name || t.source)) r.nameEl.textContent = t.name || t.source;
+		frac = s === 'done' ? 1 : Math.max(0, Math.min(1, (t.progress || 0) / 100));
+		sig = rowSig(t);
+		if(r.sig === sig){ if(r.lit) paintCells(r, t._order, frac); return; }
+		r.sig = sig;
+		setText(r.nameEl, t.name || t.source);
 		/* Bar kind can change when a magnet turns into a torrent with files */
 		if(r.barKind !== t.proto){
 			clear(r.bar); r.pieces = null; r.fill = null;
@@ -825,7 +919,7 @@
 				for(i = 0; i < 48; i++) r.pieces.appendChild(h('i'));
 				r.bar.appendChild(r.pieces);
 			}else{ r.fill = h('i'); r.bar.appendChild(h('div', {'class':'flow', 'aria-hidden':'true'}, r.fill)); }
-			r.barKind = t.proto; r.primed = false;
+			r.barKind = t.proto; r.primed = false; r.lit = false;
 		}
 		key = s + '|' + (t.user_paused ? 1 : 0) + (s === 'seed' && t.seed_waiting ? '|w' : '');
 		if(r.state !== key){
@@ -843,18 +937,8 @@
 			if(DC.reorder.movable(t)) r.act.appendChild(DC.reorder.grip(t));
 			r.state = key;
 		}
-		frac = Math.max(0, Math.min(1, (t.progress || 0) / 100));
-		if(s === 'done') frac = 1;
-		if(r.pieces){
-			cells = r.pieces.children;
-			for(i = 0; i < 48; i++){
-				on = (t._order && t._order[i] < frac) || frac >= 1;
-				if(on && cells[i].className.indexOf('on') < 0) cells[i].className = r.primed ? 'on new' : 'on';
-				else if(!on && cells[i].className) cells[i].className = '';
-				else if(cells[i].className === 'on new') cells[i].className = 'on';
-			}
-			r.primed = true;
-		}else r.fill.style.width = (frac * 100).toFixed(1) + '%';
+		if(r.pieces) paintCells(r, t._order, frac);
+		else r.fill.style.width = (frac * 100).toFixed(1) + '%';
 		clear(r.meta);
 		/* A torrent nobody seems to share says so first, in words as well as colour */
 		if(t.source_health === 'no_sharing' || t.source_health === 'likely_dead')
@@ -885,7 +969,7 @@
 		if(R.list){
 			var v = visible(), i;
 			/* While a task is in hand the rows keep their order; only their contents change */
-			if(keyOf(v) !== R.visKey && !DC.reorder.active()) renderList();
+			if(!shown(v) && !DC.reorder.active()) renderList();
 			else for(i = 0; i < v.length; i++) updateRow(v[i]);
 		}
 		if(DC.detail.current()) DC.detail.live();
@@ -902,10 +986,11 @@
 	DC.act = act;
 	function bulk(what){
 		DC.track('bulk');
-		var ids = selIds(), body = {ids:ids, action:what};
+		var ids = selIds(), body = {ids:ids, action:what}, at = {}, i;
 		if(!ids.length) return;
 		/* Moving several keeps their order: send them in queue order */
-		ids.sort(function(a, b){ return indexOf(a) - indexOf(b); });
+		for(i = 0; i < S.tasks.length; i++) at[S.tasks[i].id] = i;
+		ids.sort(function(a, b){ return at[a] - at[b]; });
 		DC.api.post('tasks/bulk', body).then(function(r){
 			if(what === 'up' || what === 'down'){ DC.pollNow(); return; }
 			DC.toast(what === 'resume' ? DC.t('{n} tasks started', {n:r.count || ids.length}) : DC.t('{n} tasks paused', {n:r.count || ids.length}));
@@ -942,7 +1027,7 @@
 					resetSel();
 					var i;
 					for(i = 0; i < ids.length; i++) delete S.byId[ids[i]];
-					S.tasks = S.tasks.filter(function(t){ return ids.indexOf(t.id) < 0; });
+					S.tasks = S.tasks.filter(function(t){ return !!S.byId[t.id]; });
 					renderList(); renderCounts();
 					DC.toast(files ? DC.t('{n} tasks and their files deleted', {n:r.count === undefined ? ids.length : r.count}) : DC.t('{n} tasks deleted', {n:r.count === undefined ? ids.length : r.count}), files ? null : {label:DC.t('Undo'), fn:function(){
 						var n = 0, k, ps = [];

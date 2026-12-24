@@ -1,0 +1,33 @@
+#!/bin/sh
+# ld-static-pie - the linker for everything that runs on the NAS (rustc calls it
+# as dc-static-pie-ld, see dcd/.cargo/config.toml).
+#
+# For the ARM targets rustc links an executable with a fixed address, also when
+# asked for a position independent one, and says nothing. This wrapper gives the
+# linker what a static PIE takes instead:
+#   - rcrt1.o, musl's start file that relocates the executable itself, in place
+#     of crt1.o, and the matching crtbeginS.o and crtendS.o
+#   - no dynamic loader and no text relocations
+#   - full RELRO and a stack that is not executable, for all architectures
+# tools/check-elf.sh checks the result.
+#
+# DC_RUST_LLD: the linker to call; default: the one of the rustc in the PATH.
+
+if [ -z "$DC_RUST_LLD" ]; then
+	for DC_RUST_LLD in "$(rustc --print sysroot)"/lib/rustlib/*/bin/rust-lld; do
+		[ -x "$DC_RUST_LLD" ] && break
+	done
+fi
+[ -x "$DC_RUST_LLD" ] || { echo "ld-static-pie: rust-lld not found (set DC_RUST_LLD)" >&2; exit 1; }
+
+for a do
+	shift
+	case "$a" in
+		*/crt1.o) a="${a%crt1.o}rcrt1.o" ;;
+		*/crtbegin.o | */crtbeginT.o) a="${a%/*}/crtbeginS.o" ;;
+		*/crtend.o) a="${a%/*}/crtendS.o" ;;
+		-no-pie) continue ;;
+	esac
+	set -- "$@" "$a"
+done
+exec "$DC_RUST_LLD" "$@" -static -pie --no-dynamic-linker -z text -z relro -z now -z noexecstack

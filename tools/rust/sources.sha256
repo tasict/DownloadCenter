@@ -1,0 +1,18 @@
+# What building dcd takes besides the Rust image and the crates (those are
+# pinned by digest in tools/rust/Dockerfile and by dcd/Cargo.lock): SHA-256,
+# file name, address. A file that does not match is refused.
+#   *-cross.tgz      C compilers for the C parts, SQLite and ring (gcc 11,
+#                    musl). The two for ARM are the ones of dc-bt and dc-dl.
+#                    musl.cc publishes SHA-512 sums; they matched
+#   fortify-headers  checked libc calls (_FORTIFY_SOURCE), which musl lacks
+#   musl-dev         musl's headers, for building on a Mac with clang
+#   cargo-deny       checks the crates (tools/rust/check-deps.sh)
+c5d410d9f82a4f24c549fe5d24f988f85b2679b452413a9f7e5f7b956f2fe7ea  x86_64-linux-musl-cross.tgz  https://musl.cc/x86_64-linux-musl-cross.tgz
+c909817856d6ceda86aa510894fa3527eac7989f0ef6e87b5721c58737a06c38  aarch64-linux-musl-cross.tgz  https://musl.cc/aarch64-linux-musl-cross.tgz
+f49f1a15ec62364ef5e4edb4e3990c0e1d2d1a54c90153b8f3869dad63328a10  armv7l-linux-musleabihf-cross.tgz  https://musl.cc/armv7l-linux-musleabihf-cross.tgz
+77cacb5b8f22ffced7ffcb21d4150db814c07eb4a6a4c8a097a12a1a1a3b614d  fortify-headers-1.1-r3.apk  https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/fortify-headers-1.1-r3.apk
+e9cca1709f3a740976f22cc27b825261de062d97e7de2d08c41243017c389338  musl-dev-1.2.5-r4-x86_64.apk  https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/musl-dev-1.2.5-r4.apk
+54c60103a486d0d54263289fd0bf89b490514e04b74d5228c346c78089d587e4  musl-dev-1.2.5-r4-aarch64.apk  https://dl-cdn.alpinelinux.org/alpine/v3.20/main/aarch64/musl-dev-1.2.5-r4.apk
+270df32eeab9f324af29caf317208ea69b446993562b2ba2f170859b2c9d1286  musl-dev-1.2.5-r4-armv7.apk  https://dl-cdn.alpinelinux.org/alpine/v3.20/main/armv7/musl-dev-1.2.5-r4.apk
+be9bf38764d7b87998a27cd1897e507161bd6ac18fca12609cb292b6853ba4c9  cargo-deny-0.22.3-aarch64-apple-darwin.tar.gz  https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-aarch64-apple-darwin.tar.gz
+f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz  https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz

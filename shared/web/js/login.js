@@ -21,18 +21,20 @@
 			x.open(method, (url || CGI) + (method === 'GET' ? '?' + body : ''), true);
 			if(method === 'POST') x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
 			x.timeout = 30000;
+			/* The browser parses the answer itself, whatever type QTS gives it. A page of its web server, or half an answer, is none. */
+			if(x.overrideMimeType) x.overrideMimeType('text/xml');
 			x.onreadystatechange = function(){
 				if(x.readyState !== 4) return;
 				if(x.status !== 200){ reject({status:x.status}); return; }
-				resolve(parse(x.responseText));
+				resolve(x.responseText.indexOf('</QDocRoot>') < 0 ? {} : flat(x.responseXML));
 			};
 			x.ontimeout = function(){ reject({status:0}); };
 			x.send(method === 'POST' ? body : null);
 		});
 	}
-	function parse(text){
-		var out = {}, doc, all, i, el;
-		try{ doc = new DOMParser().parseFromString(text, 'text/xml'); }catch(e){ return out; }
+	function flat(doc){
+		var out = {}, all, i, el;
+		if(!doc) return out;
 		all = doc.getElementsByTagName('*');
 		for(i = 0; i < all.length; i++){
 			el = all[i];
@@ -363,5 +365,5 @@
 		document.removeEventListener('timeupdate', onPlaying, true);
 	}
 
-	DC.login = {show:show, logout:logout, parse:parse, httpsAddress:httpsAddress, logoutParams:logoutParams, keepAlive:startKeepAlive, stopKeepAlive:stopKeepAlive, trackInput:trackInput, stopInput:stopInput};
+	DC.login = {show:show, logout:logout, httpsAddress:httpsAddress, logoutParams:logoutParams, keepAlive:startKeepAlive, stopKeepAlive:stopKeepAlive, trackInput:trackInput, stopInput:stopInput};
 })();

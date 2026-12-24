@@ -395,7 +395,7 @@
 		return [tools, list];
 	}
 	function loading(text){ return h('div', {'class':'loading'}, [icon('check'), text]); }
-	/* The NAS reads at most 16 MiB of each torrent file, in requests of up to 32 MiB (daemon/internal/api/tasks.go); room
+	/* The NAS reads at most 16 MiB of each torrent file, in requests of up to 32 MiB; room
 	   is left for the form's other fields. Larger batches go up in parts, a larger file is refused here. */
 	var MAX_FILE = 16 * 1048576, MAX_UPLOAD = 32 * 1048576, UPLOAD_ROOM = 256 * 1024;
 	function tooBig(file){ return (file && file.size || 0) > MAX_FILE; }

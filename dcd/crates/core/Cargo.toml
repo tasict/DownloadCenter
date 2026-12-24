@@ -1,0 +1,33 @@
+[package]
+name = "dcd-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+dcd-compat.workspace = true
+dcd-engine.workspace = true
+dcd-logs.workspace = true
+dcd-net.workspace = true
+dcd-qts.workspace = true
+dcd-safefs.workspace = true
+dcd-store.workspace = true
+dcd-sys.workspace = true
+dcd-torrent.workspace = true
+dcd-trackers.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+
+[dev-dependencies]
+dcd-i18n.workspace = true
+rustix = { workspace = true, features = ["fs"] }
+tokio = { workspace = true, features = ["io-util", "net", "rt-multi-thread", "test-util"] }
+
+[lints]
+workspace = true

@@ -1,6 +1,7 @@
-# Checks every push and pull request: Go vet and tests, JavaScript syntax
-# (the UI is ES5 without a build step) and shell syntax. Packages are built
-# on the build NAS, not here.
+# Checks every push and pull request: the Rust workspace (format, lints, tests,
+# licences and known weaknesses of the crates), the dictionaries, and the
+# syntax of the scripts (the UI is ES5 without a build step). Packages are
+# built on the build NAS, not here.
 name: Checks
 
 on:
@@ -14,25 +15,56 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      # Only what is compiled of other people's crates is worth keeping
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
-          go-version-file: daemon/go.mod
-          cache-dependency-path: daemon/go.sum
+          path: |
+            ~/.cargo/registry
+            dcd/target
+          key: checks-${{ hashFiles('dcd/rust-toolchain.toml', 'dcd/Cargo.lock') }}
 
-      - name: Go
-        working-directory: daemon
+      # The version and its parts are those of dcd/rust-toolchain.toml
+      - name: Rust
+        working-directory: dcd
+        run: rustup toolchain install && cargo --version
+
+      - name: Format and lints
+        working-directory: dcd
         run: |
-          test -z "$(gofmt -l .)" || { gofmt -l .; echo "run gofmt"; exit 1; }
-          go vet ./...
-          go test ./...
+          cargo fmt --all --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      # For this machine, not as the static executables of the package; what
+      # needs root, volumes of its own or the engines is skipped. tools/release.sh
+      # runs all of them on the build NAS
+      - name: Tests
+        working-directory: dcd
+        run: cargo test --locked --workspace
+
+      - name: Dictionaries
+        run: |
+          (cd dcd && cargo run --locked --quiet --package dctool -- lang keys ..)
+          (cd dcd && cargo run --locked --quiet --package dctool -- lang js ..)
+          git diff --exit-code || { echo "run dctool lang keys and dctool lang js, see dcd/README.md"; exit 1; }
+
+      - name: Crates
+        run: |
+          set -- $(awk '$2 ~ /^cargo-deny-.*-x86_64-unknown-linux-musl/ { print $1, $2, $3 }' tools/rust/sources.sha256)
+          curl -fsSL -o "$RUNNER_TEMP/$2" "$3"
+          echo "$1  $RUNNER_TEMP/$2" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/$2" -C "$RUNNER_TEMP"
+          CARGO_DENY="$RUNNER_TEMP/$(basename "$2" .tar.gz)/cargo-deny" sh tools/rust/check-deps.sh
 
       - name: JavaScript
-        run: for f in shared/web/js/*.js shared/web/js/lang/*.js; do node --check "$f"; done
+        run: git ls-files '*.js' | while read -r f; do node --check "$f" || exit 1; done
 
       - name: Shell
-        run: for f in build.sh shared/DownloadCenter.sh tools/*.sh; do sh -n "$f"; done
+        run: git ls-files '*.sh' | while read -r f; do sh -n "$f" || exit 1; done

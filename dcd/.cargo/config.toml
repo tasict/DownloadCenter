@@ -1,0 +1,14 @@
+# How the executables for the NAS are linked: as static PIEs, by the linker that
+# comes with Rust, through tools/rust/ld-static-pie (which says why).
+#
+# dc-static-pie-ld is a name in the PATH that only the build environments
+# provide (tools/rust/env-macos.sh and tools/rust/build-in-container.sh). In a
+# shell without them the link fails, instead of producing an executable without
+# the hardening.
+[target.'cfg(all(target_os = "linux", target_env = "musl"))']
+linker = "dc-static-pie-ld"
+rustflags = [
+    "-Clinker-flavor=ld.lld",
+    "-Clink-self-contained=yes",
+    "-Crelocation-model=pie",
+]

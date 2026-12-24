@@ -32,12 +32,24 @@
 			/* Requests made for an AI agent through WebMCP, and those of an add window a link opened, say so (the server then
 			   treats them as a program's) */
 			if(opts.via === 'webmcp' || opts.via === 'link') x.setRequestHeader('X-DC-Via', opts.via);
+			/* opts.kept: the last answers by path. One that came with an ETag is asked about with it, and 304 (nothing changed)
+			   gives the kept answer again; a server without ETags simply answers in full every time. */
+			var last = opts.kept && opts.kept[path];
+			if(last) x.setRequestHeader('If-None-Match', last.etag);
 			x.timeout = opts.timeout || 120000;
 			x.onreadystatechange = function(){
 				if(x.readyState !== 4) return;
-				var data = null;
+				if(x.status === 304 && last){ resolve(last.data); return; }
+				var data = null, etag;
 				try{ data = x.responseText ? JSON.parse(x.responseText) : {}; }catch(e){ data = null; }
-				if(x.status >= 200 && x.status < 300 && data !== null){ resolve(data); return; }
+				if(x.status >= 200 && x.status < 300 && data !== null){
+					if(opts.kept){
+						etag = x.getResponseHeader('ETag');
+						if(etag) opts.kept[path] = {etag:etag, data:data}; else delete opts.kept[path];
+					}
+					resolve(data);
+					return;
+				}
 				var err = fail(x.status, data);
 				if(!opts.quiet){
 					if(err.code === 'not_signed_in' && DC.onSignedOut) DC.onSignedOut(err);

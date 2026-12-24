@@ -229,6 +229,8 @@
 				field(DC.t('Client identity'), DC.t('Some private trackers accept only specific clients'), peerSel, 'bPeerMode'),
 				peerNote,
 				peerCustom,
+				/* Pages of the files that are mapped count as its memory */
+				h('p', {'class':'note', text:DC.t('While torrents transfer, the resource monitor of QTS can show a lot of memory for the BT engine (dc-bt). Most of it is cached file data, and the NAS takes that memory back whenever something else needs it.')})
 			]),
 			noPeersSec(tor, r),
 			proxySec(px, caps, ucaps),

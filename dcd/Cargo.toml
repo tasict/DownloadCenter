@@ -1,0 +1,109 @@
+# The control daemon and its tools. README.md describes the crates.
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/dcd"]
+
+[workspace.package]
+# Not the version of Download Center: that is QPKG_VER in ../qpkg.cfg, which
+# crates/dcd/build.rs puts into the executable
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/tasict/DownloadCenter"
+publish = false
+
+# Exact versions: an upgrade is a decision, made after reading the release
+# notes and the advisories. The versions of everything these crates bring along
+# are in Cargo.lock; every build uses --locked. Default features are off where
+# they bring something the daemon does not use; a crate that needs more than
+# what is listed here adds the feature in its own manifest.
+[workspace.dependencies]
+dcd-analytics = { path = "crates/analytics" }
+dcd-api = { path = "crates/api" }
+dcd-auth = { path = "crates/auth" }
+dcd-compat = { path = "crates/compat" }
+dcd-core = { path = "crates/core" }
+dcd-diag = { path = "crates/diag" }
+dcd-engine = { path = "crates/engine" }
+dcd-engine-bt = { path = "crates/engine-bt" }
+dcd-engine-dl = { path = "crates/engine-dl" }
+dcd-hosters = { path = "crates/hosters" }
+dcd-i18n = { path = "crates/i18n" }
+dcd-importer = { path = "crates/importer" }
+dcd-logs = { path = "crates/logs" }
+dcd-net = { path = "crates/net" }
+dcd-notify = { path = "crates/notify" }
+dcd-phpbox = { path = "crates/phpbox" }
+dcd-qts = { path = "crates/qts" }
+dcd-release = { path = "crates/release" }
+dcd-safefs = { path = "crates/safefs" }
+dcd-search = { path = "crates/search" }
+dcd-sidecar = { path = "crates/sidecar" }
+dcd-store = { path = "crates/store" }
+dcd-sys = { path = "crates/sys" }
+dcd-torrent = { path = "crates/torrent" }
+dcd-trackers = { path = "crates/trackers" }
+dcd-update = { path = "crates/update" }
+
+base64 = { version = "=0.23.1", default-features = false, features = ["std"] }
+bytes = "=1.12.2"
+flate2 = { version = "=1.1.11", default-features = false, features = ["rust_backend"] }
+http = "=1.6.0"
+http-body-util = { version = "=0.1.5", default-features = false }
+# HTTP/1.1 only, in both directions
+hyper = { version = "=1.13.1", default-features = false }
+hyper-util = { version = "=0.1.22", default-features = false, features = ["tokio"] }
+libc = "=0.2.192"
+percent-encoding = "=2.3.2"
+quick-xml = "=0.42.0"
+ring = "=0.17.14"
+# SQLite is compiled in; the NAS has none that could be used
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
+rustix = { version = "=1.1.6", default-features = false, features = ["std"] }
+# ring instead of the default aws-lc, which needs CMake and a C++ compiler for
+# each target
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+# For the pieces of torrents: ring's SHA-1 does not use the processor's
+# instructions for it, which is six times slower
+sha1 = { version = "=0.11.0", default-features = false }
+# Without extended attributes
+tar = { version = "=0.4.47", default-features = false }
+tokio = { version = "=1.55.0", default-features = false }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
+
+[workspace.lints.rust]
+# "forbid" could not be lifted by the two crates that need unsafe code. Every
+# other crate says #![forbid(unsafe_code)] itself
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.cargo]
+# The manifests already say which crate may use what, ahead of the code, so
+# that the lock file and the licence and advisory checks see all of it. To be
+# removed once every crate has its code: from then on it finds leftovers
+unused_dependencies = "allow"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+# A panic ends one request or one task, not the daemon
+panic = "unwind"
+# Lengths and offsets come from files and servers: an overflow has to be a
+# panic, not a small number
+overflow-checks = true
+strip = true

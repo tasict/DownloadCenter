@@ -1,0 +1,200 @@
+Fixes that libssh2 made after 1.11.1, its latest release (2024-10-16), for the
+code an SFTP or SCP download runs, and two of our own. Drop this file when a
+release has them.
+
+  src/packet.c     CVE-2026-55199  upstream 17626857
+  src/transport.c  CVE-2026-55200  upstream 97acf3df
+  src/transport.c  CVE-2026-66035  upstream 42e33d81
+  src/openssl.c    CVE-2026-66033  upstream a2ed82d4
+  src/sftp.c       CVE-2026-66032  upstream 5e477614
+  src/sftp.c       CVE-2025-15661  the length check only; upstream 2dae3024
+                                   rewrites the function
+  src/channel.c    a freed channel stayed in the session, and the next SCP
+                   request freed it again: upstream 80981c76
+  src/scp.c        a server that answers without a file header (no scp program:
+                   text on stderr, then the end) counted as an empty file:
+                   no upstream fix yet
+  src/scp.c        after an error, the request looped until the server had
+                   confirmed the closing of its channel. One that never does
+                   kept the program there, with a processor at full load and
+                   every other transfer waiting: no upstream fix yet
+
+--- a/src/channel.c
++++ b/src/channel.c
+@@ -2883,7 +2883,49 @@
+     }
+     if(channel->process_packet) {
+         LIBSSH2_FREE(session, channel->process_packet);
++    }
++
++    /* Free some entries in session-structure, if channel found */
++    if(session->open_channel == channel) {
++        session->open_channel = NULL;
++        session->open_state = libssh2_NB_state_idle;
++        if(session->open_packet) {
++            LIBSSH2_FREE(session, session->open_packet);
++            session->open_packet = NULL;
++        }
++        if(session->open_data) {
++            LIBSSH2_FREE(session, session->open_data);
++            session->open_data = NULL;
++        }
++    }
++    if(session->pkeyInit_channel == channel) {
++        session->pkeyInit_channel = NULL;
++        session->pkeyInit_state = libssh2_NB_state_idle;
++        if(session->pkeyInit_data) {
++            LIBSSH2_FREE(session, session->pkeyInit_data);
++            session->pkeyInit_data = NULL;
++        }
+     }
++    if(session->packAdd_channelp == channel) {
++        session->packAdd_channelp = NULL;
++        session->packAdd_state = libssh2_NB_state_idle;
++    }
++    if(session->scpSend_channel == channel) {
++        session->scpSend_channel = NULL;
++        session->scpSend_state = libssh2_NB_state_idle;
++        if(session->scpSend_command) {
++            LIBSSH2_FREE(session, session->scpSend_command);
++            session->scpSend_command = NULL;
++        }
++    }
++    if(session->scpRecv_channel == channel) {
++        session->scpRecv_channel = NULL;
++        session->scpRecv_state = libssh2_NB_state_idle;
++        if(session->scpRecv_command) {
++            LIBSSH2_FREE(session, session->scpRecv_command);
++            session->scpRecv_command = NULL;
++        }
++    }
+ 
+     LIBSSH2_FREE(session, channel);
+ 
+--- a/src/openssl.c
++++ b/src/openssl.c
+@@ -1042,13 +1042,15 @@
+     const int aadlen = (is_aesgcm && IS_FIRST(firstlast)) ? 4 : 0;
+     /* size of AT, if present */
+     const int authenticationtag = IS_LAST(firstlast) ? authlen : 0;
+-    /* length to encrypt */
+-    const int cryptlen = (unsigned int)blocksize - aadlen - authenticationtag;
++    unsigned int cryptlen; /* length to encrypt */
+ 
+     (void)algo;
+ 
+-    assert(blocksize <= sizeof(buf));
+-    assert(cryptlen >= 0);
++    if(blocksize > sizeof(buf) ||
++       blocksize < (size_t)(aadlen + authenticationtag))
++        return 1;
++
++    cryptlen = (unsigned int)blocksize - aadlen - authenticationtag;
+ 
+ #if LIBSSH2_AES_GCM
+     /* First block */
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -868,8 +868,10 @@
+ 
+                     nr_extensions -= 1;
+ 
+-                    _libssh2_get_string(&buf, &name, &name_len);
+-                    _libssh2_get_string(&buf, &value, &value_len);
++                    if(_libssh2_get_string(&buf, &name, &name_len))
++                        break;
++                    if(_libssh2_get_string(&buf, &value, &value_len))
++                        break;
+ 
+                     if(name && value) {
+                         _libssh2_debug((session,
+--- a/src/scp.c
++++ b/src/scp.c
+@@ -772,19 +772,18 @@
+     return session->scpRecv_channel;
+ 
+ scp_recv_empty_channel:
+-    /* the code only jumps here as a result of a zero read from channel_read()
+-       so we check EOF status to avoid getting stuck in a loop */
+-    if(libssh2_channel_eof(session->scpRecv_channel))
+-        _libssh2_error(session, LIBSSH2_ERROR_SCP_PROTOCOL,
+-                       "Unexpected channel close");
+-    else
+-        return session->scpRecv_channel;
++    /* the code only jumps here as a result of a zero read from channel_read():
++       the channel ended before the server named a file. Its EOF status cannot
++       tell, text on stderr ("scp: not found") masks it */
++    _libssh2_error(session, LIBSSH2_ERROR_SCP_PROTOCOL,
++                   "Unexpected channel close");
+     /* fall-through */
+ scp_recv_error:
+     tmp_err_code = session->err_code;
+     tmp_err_msg = session->err_msg;
+-    while(libssh2_channel_free(session->scpRecv_channel) ==
+-          LIBSSH2_ERROR_EAGAIN);
++    /* once only: a server that never confirms the close would keep us here for
++       ever. A channel that is still waited for goes with the session */
++    (void)libssh2_channel_free(session->scpRecv_channel);
+     session->err_code = tmp_err_code;
+     session->err_msg = tmp_err_msg;
+     session->scpRecv_channel = NULL;
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -1279,6 +1279,7 @@
+                                "got HANDLE FXOK"));
+ 
+                 LIBSSH2_FREE(session, data);
++                data = NULL;
+ 
+                 /* silly situation, but check for a HANDLE */
+                 rc = sftp_packet_require(sftp, SSH_FXP_HANDLE,
+@@ -3920,6 +3921,11 @@
+ 
+     /* this reads a u32 and stores it into a signed 32bit value */
+     link_len = _libssh2_ntohu32(data + 9);
++    if(link_len > data_len - 13) {
++        LIBSSH2_FREE(session, data);
++        return _libssh2_error(session, LIBSSH2_ERROR_SFTP_PROTOCOL,
++                              "SFTP Protocol Error (filename)");
++    }
+     if(link_len < target_len) {
+         memcpy(target, data + 13, link_len);
+         target[link_len] = 0;
+--- a/src/transport.c
++++ b/src/transport.c
+@@ -242,6 +242,13 @@
+                 unsigned char *decrypt_buffer;
+                 int blocksize = session->remote.crypt->blocksize;
+ 
++                if(p->total_num < mac_len + 4 + (size_t)blocksize) {
++                    LIBSSH2_FREE(session, p->payload);
++                    p->payload = NULL;
++                    return LIBSSH2_ERROR_DECRYPT;
++                }
++                decrypt_size = (ssize_t)(p->total_num - mac_len - 4);
++
+                 rc = decrypt(session, p->payload + 4,
+                              first_block, blocksize, FIRST_BLOCK);
+                 if(rc) {
+@@ -249,7 +256,6 @@
+                 }
+ 
+                 /* we need buffer for decrypt */
+-                decrypt_size = p->total_num - mac_len - 4;
+                 decrypt_buffer = LIBSSH2_ALLOC(session, decrypt_size);
+                 if(!decrypt_buffer) {
+                     return LIBSSH2_ERROR_ALLOC;
+@@ -639,8 +645,12 @@
+                 total_num = 4;
+ 
+                 p->packet_length = _libssh2_ntohu32(block);
+-                if(p->packet_length < 1)
++                if(p->packet_length < 1) {
+                     return LIBSSH2_ERROR_DECRYPT;
++                }
++                else if(p->packet_length > LIBSSH2_PACKET_MAXPAYLOAD) {
++                    return LIBSSH2_ERROR_OUT_OF_BOUNDARY;
++                }
+ 
+                 /* total_num may include size field, however due to existing
+                  * logic it needs to be removed after the entire packet is read

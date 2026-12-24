@@ -29,11 +29,12 @@
 	DC.locale = LOCALE[code] || 'en';
 	document.documentElement.setAttribute('lang', DC.locale);
 	window.DC_DICT = null;
-	/* The dictionary has to be in place before the UI scripts run: a parser-inserted, same-origin script (allowed by the CSP) */
-	if(code !== 'ENG'){
-		if(document.readyState === 'loading') document.write('<script src="js/lang/' + code + '.js"><\/script>');
-		else{ var sc = document.createElement('script'); sc.src = 'js/lang/' + code + '.js'; document.head.appendChild(sc); }
-	}
+	/* The dictionary has to be in place before the UI scripts run, however slowly it arrives: only a script tag the parser itself
+	   meets holds back the ones after it, so it is written into the page while the page is read. The policy (Trusted Types, where the
+	   browser has them) can write nothing but the tag of a language above. */
+	var tag = {createHTML:function(c){ return SUPPORTED.hasOwnProperty(c) ? '<script src="js/lang/' + c + '.js"><\/script>' : ''; }};
+	if(window.trustedTypes && trustedTypes.createPolicy) tag = trustedTypes.createPolicy('dc-lang', tag);
+	if(code !== 'ENG') document.write(tag.createHTML(code));
 
 	/* DC.t('{n} downloads added', {n:3}): translate a source string, then fill {name} placeholders */
 	DC.t = function(s, params){

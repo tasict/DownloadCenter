@@ -1,0 +1,206 @@
+Fixes to libcurl 8.24.0 for a program that runs all its transfers in one multi
+handle: three places waited for a server, and every other transfer waited with
+them. None of them is reported or fixed upstream yet; look at them again with
+every new release.
+
+  lib/vssh/libssh2.c  the end of an SFTP or SCP transfer waited without a limit
+                      for the server to confirm that the file or the channel is
+                      closed: now a second, then the connection is given up. A
+                      transfer that is stopped asks for nothing any more (it is
+                      stopped because the server is silent, often enough)
+  lib/vssh/libssh2.c  closing an SSH connection waited up to a second for the
+                      server, and what libssh2 had not freed by then stayed in
+                      memory: now the server is told and nothing is waited for
+  lib/ftp.c           the end of an FTP transfer waited up to a minute for the
+                      server's "226", which never comes when a NAT router forgot
+                      the silent control connection during a long download: now
+                      a second, and a file whose size is known counts without it
+
+--- a/lib/ftp.c
++++ b/lib/ftp.c
+@@ -3648,25 +3648,37 @@ static CURLcode ftp_done_control_reply(struct Curl_easy *data,
+      * has been transferred. This happens when doing through NATs etc that
+      * abandon old silent connections.
+      */
++    timediff_t response_timeout = data->set.server_response_timeout;
++
++    if(ftpc->dont_check && data->req.maxdownload > 0) {
++      /* we have sent ABOR and there is no reliable way to check if it was
++       * successful or not; we have to close the connection now, so there is
++       * no answer to wait for */
++      infof(data, "partial download completed, closing connection");
++      connclose(conn);
++      return result;
++    }
++
++    /* No other transfer runs while we wait here. The server says it right
++     * after the data, so a second is plenty. */
++    data->set.server_response_timeout = 1000;
+     ftpc->pp.response = *Curl_pgrs_now(data); /* timeout relative now */
+     result = getftpresponse(data, &nread, &ftpcode);
++    data->set.server_response_timeout = response_timeout;
+ 
+-    if(!nread && (result == CURLE_OPERATION_TIMEDOUT)) {
+-      failf(data, "control connection looks dead");
++    if(result == CURLE_OPERATION_TIMEDOUT) {
+       connclose(conn); /* close */
++      if(data->req.size != -1) {
++        /* the size is known: ftp_done_check_partial() tells */
++        infof(data, "no answer after the data, going by the size");
++        return CURLE_OK;
++      }
++      failf(data, "control connection looks dead");
+     }
+ 
+     if(result)
+       return result;
+ 
+-    if(ftpc->dont_check && data->req.maxdownload > 0) {
+-      /* we have sent ABOR and there is no reliable way to check if it was
+-       * successful or not; we have to close the connection now */
+-      infof(data, "partial download completed, closing connection");
+-      connclose(conn);
+-      return result;
+-    }
+-
+     if(!ftpc->dont_check) {
+       /* 226 Transfer complete, 250 Requested file action okay, completed. */
+       switch(ftpcode) {
+--- a/lib/vssh/libssh2.c
++++ b/lib/vssh/libssh2.c
+@@ -3267,9 +3267,11 @@ static CURLcode ssh_block_statemach(struct Curl_easy *data,
+         return CURLE_OPERATION_TIMEDOUT;
+       }
+     }
+-    else if(curlx_ptimediff_ms(Curl_pgrs_now(data), &start) > 1000) {
+-      /* disconnect timeout */
+-      failf(data, "Disconnect timed out");
++    if(curlx_ptimediff_ms(Curl_pgrs_now(data), &start) >= 1000) {
++      /* No other transfer runs while we wait here, and only the answer to
++         closing the file or channel is missing: do without this connection */
++      infof(data, "SSH: the server does not answer the close");
++      connclose(data->conn);
+       result = CURLE_OK;
+       break;
+     }
+@@ -3626,32 +3628,36 @@ static CURLcode scp_doing(struct Curl_easy *data,
+   return result;
+ }
+ 
+-/* BLOCKING, but the function is using the state machine so the only reason
+-   this is still blocking is that the multi interface code has no support for
+-   disconnecting operations that takes a while */
++/* Tell the server that we leave and close the connection for both directions,
++ * so that whatever libssh2 still wants to say or hear while its session is
++ * taken down fails at once instead of waiting for the server. */
++static void ssh_hang_up(struct ssh_conn *sshc, struct connectdata *conn)
++{
++  (void)libssh2_session_disconnect(sshc->ssh_session, "Shutdown");
++  if(conn->chain.sock != CURL_SOCKET_BAD)
++    (void)shutdown(conn->chain.sock, SHUT_RDWR);
++}
++
+ static CURLcode scp_disconnect(struct Curl_easy *data,
+                                struct connectdata *conn,
+                                bool dead_connection)
+ {
+-  CURLcode result = CURLE_OK;
+   struct ssh_conn *sshc = Curl_conn_meta_get(conn, CURL_META_SSH_CONN);
+-  struct SSHPROTO *sshp = Curl_meta_get(data, CURL_META_SSH_EASY);
+   (void)dead_connection;
+ 
+-  if(sshc && sshc->ssh_session) {
++  if(sshc && sshc->ssh_session)
+     /* only if there is a session still around to use! */
+-    myssh_to(data, sshc, SSH_SESSION_DISCONNECT);
+-    result = ssh_block_statemach(data, sshc, sshp, TRUE);
+-  }
++    ssh_hang_up(sshc, conn);
+ 
+   if(sshc)
+     return sshc_cleanup(sshc, data, TRUE);
+-  return result;
++  return CURLE_OK;
+ }
+ 
+ /* generic done function for both SCP and SFTP called from their specific
+    done functions */
+-static CURLcode ssh_done(struct Curl_easy *data, CURLcode status)
++static CURLcode ssh_done(struct Curl_easy *data, CURLcode status,
++                         bool premature)
+ {
+   struct ssh_conn *sshc = Curl_conn_meta_get(data->conn, CURL_META_SSH_CONN);
+   struct SSHPROTO *sshp = Curl_meta_get(data, CURL_META_SSH_EASY);
+@@ -3660,11 +3666,15 @@ static CURLcode ssh_done(struct Curl_easy *data, CURLcode status)
+   if(!sshc || !sshp)
+     return CURLE_FAILED_INIT;
+ 
+-  if(!status)
++  if(!status && !premature)
+     /* run the state-machine */
+     result = ssh_block_statemach(data, sshc, sshp, FALSE);
+-  else
++  else {
++    /* given up: often because the server is silent, so ask it for nothing */
++    if(premature)
++      connclose(data->conn);
+     result = status;
++  }
+ 
+   if(Curl_pgrsDone(data, Curl_pgrs_now(data)))
+     return CURLE_ABORTED_BY_CALLBACK;
+@@ -3677,12 +3687,11 @@ static CURLcode scp_done(struct Curl_easy *data, CURLcode status,
+                          bool premature)
+ {
+   struct ssh_conn *sshc = Curl_conn_meta_get(data->conn, CURL_META_SSH_CONN);
+-  (void)premature;
+ 
+   if(sshc && !status)
+     myssh_to(data, sshc, SSH_SCP_DONE);
+ 
+-  return ssh_done(data, status);
++  return ssh_done(data, status, premature);
+ }
+ 
+ static CURLcode scp_send(struct Curl_easy *data,
+@@ -3847,28 +3856,19 @@ static CURLcode sftp_doing(struct Curl_easy *data,
+   return result;
+ }
+ 
+-/* BLOCKING, but the function is using the state machine so the only reason
+-   this is still blocking is that the multi interface code has no support for
+-   disconnecting operations that takes a while */
+ static CURLcode sftp_disconnect(struct Curl_easy *data,
+                                 struct connectdata *conn, bool dead_connection)
+ {
+-  CURLcode result = CURLE_OK;
+   struct ssh_conn *sshc = Curl_conn_meta_get(conn, CURL_META_SSH_CONN);
+-  struct SSHPROTO *sshp = Curl_meta_get(data, CURL_META_SSH_EASY);
+   (void)dead_connection;
+ 
+   if(sshc) {
+-    if(sshc->ssh_session) {
++    if(sshc->ssh_session)
+       /* only if there is a session still around to use! */
+-      CURL_TRC_SSH(data, "DISCONNECT starts now");
+-      myssh_to(data, sshc, SSH_SFTP_SHUTDOWN);
+-      result = ssh_block_statemach(data, sshc, sshp, TRUE);
+-      CURL_TRC_SSH(data, "DISCONNECT is done -> %d", (int)result);
+-    }
++      ssh_hang_up(sshc, conn);
+     sshc_cleanup(sshc, data, TRUE);
+   }
+-  return result;
++  return CURLE_OK;
+ }
+ 
+ static CURLcode sftp_done(struct Curl_easy *data, CURLcode status,
+@@ -3888,7 +3888,7 @@ static CURLcode sftp_done(struct Curl_easy *data, CURLcode status,
+       sshc->nextstate = SSH_SFTP_POSTQUOTE_INIT;
+     myssh_to(data, sshc, SSH_SFTP_CLOSE);
+   }
+-  return ssh_done(data, status);
++  return ssh_done(data, status, premature);
+ }
+ 
+ /* return number of sent bytes */

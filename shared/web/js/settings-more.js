@@ -512,7 +512,7 @@
 		['files:delete', DC.t('Remove tasks and delete files')], ['stats:read', DC.t('View speed and space')], ['events:read', DC.t('Receive events')], ['search:use', DC.t('Search for torrents')], ['notify:manage', DC.t('Manage my notifications')],
 		['settings:read', DC.t('Read settings')], ['settings:write', DC.t('Edit settings and schedule')]
 	];
-	/* The usage statistics name a new token after these (tokenPresets in daemon/internal/api/stats.go; a test keeps them equal) */
+	/* The usage statistics name a new token after these (PRESETS in dcd/crates/api/src/usage.rs; a test keeps them equal) */
 	var PRESETS = {read:['tasks:read', 'stats:read', 'events:read'], add:['tasks:read', 'tasks:add', 'stats:read', 'events:read'], full:['tasks:read', 'tasks:add', 'tasks:control', 'tasks:remove', 'stats:read', 'events:read']};
 	function scopeLabel(s){ for(var i = 0; i < SCOPES.length; i++) if(SCOPES[i][0] === s) return SCOPES[i][1]; return s; }
 	var PRESET_LABEL = {read:DC.t('Read only'), add:DC.t('Add download'), full:DC.t('Full control (no file deletion)')};
@@ -855,7 +855,7 @@
 	/* The languages a channel can be set to, each in its own language (as language menus do) */
 	var CHANNEL_LANGS = [['ENG', 'English'], ['TCH', '繁體中文'], ['SCH', '简体中文'], ['JPN', '日本語'], ['KOR', '한국어'], ['GER', 'Deutsch'], ['FRE', 'Français'],
 		['SPA', 'Español'], ['ITA', 'Italiano'], ['POR', 'Português'], ['RUS', 'Русский'], ['DUT', 'Nederlands'], ['THA', 'ไทย'], ['HUN', 'Magyar']];
-	/* Accounts that are not administrators have at most this many channels (maxUserChannels in daemon/internal/notify) */
+	/* Accounts that are not administrators have at most this many channels */
 	var MAX_CHANNELS = 10;
 	function notifyForm(body, r){
 		var admin = DC.isAdmin(), list = h('div'), chans = r.channels || [], svcs = r.services || [], evs = r.events || [], adapters = r.adapters || [];
@@ -1189,7 +1189,7 @@
 			clear(acts); acts.appendChild(btn(null, DC.t('Close'), closeW, 'pri'));
 		});
 	}
-	/* Field names of the importer's Summary (daemon/internal/importer) */
+	/* Field names of the importer's Summary (dcd/crates/importer) */
 	function summaryText(sm){
 		var parts = [];
 		if(sm.settings) parts.push(DC.t('Settings imported'));

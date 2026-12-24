@@ -6,7 +6,7 @@
 # default branch, makes sure the tag is part of that branch, downloads the
 # draft's files, checks every package against SHA256SUMS and the signature
 # against the default branch's tools/release-key.pub, with the default
-# branch's dcrelease, and publishes the draft with its CHANGELOG.md notes.
+# branch's dctool, and publishes the draft with its CHANGELOG.md notes.
 # GitHub runs this file as it is in the tagged commit, so these checks hold
 # for tags made from this repository's history; who may push v* tags is a
 # repository setting (tag rules). pages.yml then refreshes the site and
@@ -34,16 +34,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version-file: daemon/go.mod
-          cache-dependency-path: daemon/go.sum
+      - name: Rust
+        working-directory: dcd
+        run: rustup toolchain install && cargo --version
 
-      - name: Vet and test
-        working-directory: daemon
+      - name: Lints and tests
+        working-directory: dcd
         run: |
-          go vet ./...
-          go test ./...
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace
 
   publish:
     needs: test
@@ -61,19 +60,24 @@ jobs:
         run: |
           git merge-base --is-ancestor "$GITHUB_SHA" HEAD || { echo "$GITHUB_REF_NAME ($GITHUB_SHA) is not on the default branch"; exit 1; }
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version-file: daemon/go.mod
-          cache-dependency-path: daemon/go.sum
+      # Made here from the default branch, and not taken from a cache: it runs
+      # with the token that may write
+      - name: Rust
+        working-directory: dcd
+        run: rustup toolchain install && cargo --version
+
+      - name: Build the release tool
+        working-directory: dcd
+        run: |
+          cargo build --locked --release --package dctool
+          cp target/release/dctool "$RUNNER_TEMP/dctool"
 
       - name: Check the draft release
-        working-directory: daemon
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: go run ./cmd/dcrelease verify -repo "$GITHUB_REPOSITORY" -tag "$GITHUB_REF_NAME" -pub ../tools/release-key.pub
+        run: '"$RUNNER_TEMP/dctool" release verify -repo "$GITHUB_REPOSITORY" -tag "$GITHUB_REF_NAME" -pub tools/release-key.pub'
 
       - name: Publish
-        working-directory: daemon
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: go run ./cmd/dcrelease publish -repo "$GITHUB_REPOSITORY" -tag "$GITHUB_REF_NAME" -changelog ../CHANGELOG.md
+        run: '"$RUNNER_TEMP/dctool" release publish -repo "$GITHUB_REPOSITORY" -tag "$GITHUB_REF_NAME" -changelog CHANGELOG.md'

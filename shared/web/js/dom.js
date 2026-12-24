@@ -62,7 +62,6 @@
 		edit:'<g class="a-pen"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/><path d="M13.5 7.5l3 3"/></g>',
 		paste:'<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3.8a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8v.7"/><g class="a-dn"><path d="M12 9v6.5"/><path d="M9.5 13l2.5 2.5 2.5-2.5"/></g>'
 	};
-	DC.ICONS = ICONS;
 
 	/* ---------- tiny DOM helpers: data only ever goes into textContent, value or attributes ---------- */
 	function h(tag, attrs, kids){
@@ -99,11 +98,17 @@
 	}
 	function clear(el){ while(el.firstChild) el.removeChild(el.firstChild); return el; }
 	function remove(el){ if(el && el.parentNode) el.parentNode.removeChild(el); }
+	/* The only markup the UI writes. Where the page's policy asks for Trusted Types, the browser takes markup from a named policy
+	   alone, and this one gives nothing but the icons above. */
+	var icons = {createHTML:function(name){ return '<svg viewBox="0 0 24 24">' + (ICONS.hasOwnProperty(name) ? ICONS[name] : ICONS.more) + '</svg>'; }};
+	if(window.trustedTypes && trustedTypes.createPolicy) icons = trustedTypes.createPolicy('dc-icons', icons);
 	function icon(name, cls){
 		var s = h('span', {'class':'ic' + (cls ? ' ' + cls : ''), 'aria-hidden':'true'});
-		s.innerHTML = '<svg viewBox="0 0 24 24">' + (ICONS[name] || ICONS.more) + '</svg>';
+		s.innerHTML = icons.createHTML(name);
 		return s;
 	}
+	/* Writes only what is not there already: a poll that changed nothing leaves the page alone */
+	function setText(el, s){ if(el.textContent !== s) el.textContent = s; }
 	function ibtn(name, label, fn){
 		return h('button', {'class':'ib sq', type:'button', 'aria-label':label, title:label, onclick:function(e){ e.stopPropagation(); fn(e); }}, icon(name));
 	}
@@ -115,7 +120,7 @@
 		if(on){ b._label = b.lastChild ? b.lastChild.textContent : ''; b.disabled = true; if(label && b.lastChild) b.lastChild.textContent = label; }
 		else{ b.disabled = false; if(b._label !== undefined && b.lastChild) b.lastChild.textContent = b._label; }
 	}
-	DC.h = h; DC.add = add; DC.clear = clear; DC.remove = remove; DC.icon = icon; DC.ibtn = ibtn; DC.btn = btn; DC.busy = busy;
+	DC.h = h; DC.add = add; DC.clear = clear; DC.remove = remove; DC.setText = setText; DC.icon = icon; DC.ibtn = ibtn; DC.btn = btn; DC.busy = busy;
 
 	/* ---------- formatting ---------- */
 	var KB = 1024, MB = KB * 1024, GB = MB * 1024, TB = GB * 1024;

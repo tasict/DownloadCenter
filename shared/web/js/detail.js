@@ -1,7 +1,7 @@
 /* Task inspector: overview, files, preview, peers and log. A right-hand glass drawer; a near full-screen sheet on phones. */
 (function(){
 	'use strict';
-	var DC = window.DC, h = DC.h, add = DC.add, clear = DC.clear, icon = DC.icon, ibtn = DC.ibtn, btn = DC.btn;
+	var DC = window.DC, h = DC.h, add = DC.add, clear = DC.clear, setText = DC.setText, icon = DC.icon, ibtn = DC.ibtn, btn = DC.btn;
 	var D = {id:null, tab:'info', el:null, scrim:null, extra:null, peerTimer:null, subURL:null};
 
 	/* The preview's subtitle track lives in a blob URL until the file, the tab or the drawer changes */
@@ -33,7 +33,7 @@
 		var t = DC.task(id), head, again = !!D.el && wide();
 		if(!t) return;
 		close();
-		D.id = id; D.tab = 'info'; D.extra = null; D.state = null; D.src = null; D.extraAt = 0; D.findUntil = 0; D.trkOpen = false;
+		D.id = id; D.tab = 'info'; D.extra = null; D.state = null; D.src = null; D.info = {}; D.extraAt = 0; D.findUntil = 0; D.trkOpen = false;
 		D.scrim = h('div', {'class':'scrim', onclick:close});
 		D.tabs = h('div', {'class':'tabs', role:'tablist'});
 		D.body = h('div', {'class':'dr-body'});
@@ -76,8 +76,8 @@
 	}
 	function header(t){
 		var s = DC.uiState(t), key = s + '|' + (t.user_paused ? 1 : 0) + '|' + t.state;
-		D.sub.textContent = DC.t('{kind}, added by {owner}', {kind:DC.KIND_LABEL[t.kind] || '', owner:t.owner});
-		if(D.title.textContent !== (t.name || t.source)) D.title.textContent = t.name || t.source;
+		setText(D.sub, DC.t('{kind}, added by {owner}', {kind:DC.KIND_LABEL[t.kind] || '', owner:t.owner}));
+		setText(D.title, t.name || t.source);
 		if(D.state === key) return;
 		D.state = key;
 		D.icon.className = 'sicon st-' + s;
@@ -162,7 +162,7 @@
 	}
 
 	function info(t){
-		var s = DC.uiState(t), ex = D.extra || {}, srcs = ex.sources || [], srcText, i, admin = DC.isAdmin(), kv;
+		var s = DC.uiState(t), ex = D.extra || {}, srcs = ex.sources || [], srcText, i, admin = DC.isAdmin(), ctl = DC.can('tasks:control'), kv = [], src, tor = null;
 		if(srcs.length){
 			srcText = [];
 			for(i = 0; i < srcs.length; i++) srcText.push((srcs[i].active ? '● ' : '○ ') + (srcs[i].name || srcs[i].source) + (srcs[i].active ? DC.t(' (in use)') : ''));
@@ -182,55 +182,77 @@
 		if(t.wake_time && s === 'pause') stateText += DC.t(', resumes at {time}', {time:DC.fclock(t.wake_time)});
 		if(t.error) stateText += DC.t(': {error}', {error:t.error.message});
 		var inTemp = t.in_temp && s !== 'done' && s !== 'move';
-		/* Paths break after a slash rather than mid-name, and can be copied */
-		function path(text){
-			var el = h('span', {'class':'mono pre path'}), parts = String(text || '').split('/'), k;
+		/* One line: its label, its text and how it is drawn (see infoLine) */
+		function line(label, text, as, act){ kv.push([label, text, as || '', act || '']); }
+		line(DC.t('Status'), stateText, t.error && t.error.certificate && !t.skip_cert_check && ctl ? 'cert' : '');
+		line(DC.t('Progress'), DC.t('{pct}%, {done} / {size}', {pct:Math.floor(t.progress || 0), done:DC.fsize(t.done), size:DC.fsize(t.size)}));
+		/* A torrent waiting to seed transfers nothing: no speed to show */
+		if(!waitSeed) line(DC.t('Speed'), DC.t('Download {down}, upload {up}', {down:DC.fspeed(t.down_rate), up:DC.fspeed(t.up_rate)}));
+		line(DC.t('Download time'), DC.fdur(t.active_secs) + (s === 'down' && t.eta > 0 ? DC.t('; ') + DC.feta(t.eta) : ''));
+		if(t.proto === 'bt'){
+			line(DC.t('Share ratio'), DC.t('{ratio}, {size} uploaded', {ratio:(t.ratio || 0).toFixed(2), size:DC.fsize(t.up_total)}));
+			line(DC.t('Connections'), DC.t('{peers} peers, {seeds} seeds', {peers:t.peers || 0, seeds:t.seeds || 0}));
+		}
+		if(xt.private) line(DC.t('Private torrent'), DC.t('Finds peers only through its tracker'));
+		line(admin ? DC.t('Temporary location') : DC.t('Save to'), t.folder, 'path');
+		if(inTemp && t.location) line(DC.t('Files being downloaded'), t.location, 'path');
+		if(t.move_to) line(DC.t('Move to when finished'), t.move_to, 'path');
+		if(s === 'done' || s === 'seed' && !t.in_temp) line(DC.t('File location'), t.location, 'path');
+		line(srcs.length > 1 ? DC.t('Sources (merged)') : DC.t('Source'), srcText, 'mono');
+		if(t.auto_remove) line(DC.t('When finished'), t.auto_remove === 'completed' ? DC.t('Remove from the list when the download finishes') : DC.t('Remove from the list when seeding finishes'));
+		if(t.comment) line(DC.t('Help'), t.comment);
+		line(DC.t('Added on'), DC.ftime(t.created_at));
+		/* Administrators: how this task appears in the diagnostic export (Settings › About and updates) */
+		if(t.diag_code) line(DC.t('Diagnostic code'), t.diag_code, 'code');
+		if(t.finished_at) line(DC.t('Finished at'), DC.ftime(t.finished_at));
+		if(admin) line(DC.t('Owner'), t.owner + (t.caller && t.caller !== 'Download Center' ? DC.t(' ({caller})', {caller:t.caller}) : ''));
+		if(typeof t.skip_cert_check === 'boolean') line(DC.t('Certificate check'), t.skip_cert_check ? DC.t('Skipped') : DC.t('Checked'), 'edit', ctl && s !== 'done' ? 'cert' : '');
+		if(pxText) line(DC.t('Proxy'), pxText, 'edit', ctl && s !== 'done' ? 'proxy' : '');
+		if(admin && t.engine) line(DC.t('Engine'), t.engine);
+		src = sourceBox(t, s);
+		if(t.proto === 'bt' && t.files_total > 0) tor = section('tor', t.name, function(){
+			return h('div', {'class':'srcs'}, [h('a', {'class':'ib btn', href:DC.api.url('tasks/' + t.id + '/torrent'), download:(t.name || 'task') + '.torrent'}, [icon('torrent'), h('span', {text:DC.t('Download .torrent file')})])]);
+		});
+		arrange(D.body, [src, section('kv', JSON.stringify(kv), function(){
+			var dl = h('dl', {'class':'kv num'}), k;
+			for(k = 0; k < kv.length; k++) add(dl, [h('dt', {text:kv[k][0]}), infoLine(kv[k][1], kv[k][2], kv[k][3])]);
+			return dl;
+		}), tor]);
+	}
+	/* A part of the overview, asked for with every refresh of the list and built anew only when what it shows has changed */
+	function section(name, key, build){
+		var p = D.info[name];
+		if(!p || p.key !== key) p = D.info[name] = {key:key, el:build()};
+		return p.el;
+	}
+	/* Puts exactly these elements into the box, in this order; those already in place are not touched, so their animations run on */
+	function arrange(box, els){
+		var c = box.firstChild, i, nx;
+		while(c){ nx = c.nextSibling; if(els.indexOf(c) < 0) box.removeChild(c); c = nx; }
+		for(c = box.firstChild, i = 0; i < els.length; i++){
+			if(!els[i]) continue;
+			if(els[i] === c) c = c.nextSibling; else box.insertBefore(els[i], c);
+		}
+	}
+	/* The value of a line in the overview. It may stay on the page for as long as its text is the same, so what its buttons do
+	   starts from the task as it is then. */
+	function infoLine(text, as, act){
+		var el, parts, k;
+		if(as === 'path'){
+			/* Paths break after a slash rather than mid-name, and can be copied */
+			el = h('span', {'class':'mono pre path'}); parts = String(text || '').split('/');
 			for(k = 0; k < parts.length; k++){ if(k){ el.appendChild(document.createTextNode('/')); el.appendChild(h('wbr')); } el.appendChild(document.createTextNode(parts[k])); }
 			return h('dd', {'class':'pathdd'}, [el, ibtn('copy', DC.t('Copy path'), function(){ DC.copyText(text, el); })]);
 		}
-		/* Administrators: how this task appears in the diagnostic export (Settings › About and updates) */
-		function diagCode(code){
-			var el = h('span', {'class':'mono', text:code});
-			return h('dd', {'class':'pathdd'}, [el, ibtn('copy', DC.t('Copy code'), function(){ DC.copyText(code, el); })]);
+		if(as === 'code'){
+			el = h('span', {'class':'mono', text:text});
+			return h('dd', {'class':'pathdd'}, [el, ibtn('copy', DC.t('Copy code'), function(){ DC.copyText(text, el); })]);
 		}
-		var certErr = t.error && t.error.certificate && !t.skip_cert_check && DC.can('tasks:control');
-		kv = h('dl', {'class':'kv num'}, [
-			h('dt', {text:DC.t('Status')}),
-			certErr ? h('dd', null, [h('span', {text:stateText}), h('div', {'class':'srcs'}, [btn(null, DC.t('Skip certificate check and retry'), function(){ certCheck(t, true); })])])
-				: h('dd', {text:stateText}),
-			h('dt', {text:DC.t('Progress')}), h('dd', {text:DC.t('{pct}%, {done} / {size}', {pct:Math.floor(t.progress || 0), done:DC.fsize(t.done), size:DC.fsize(t.size)})}),
-			/* A torrent waiting to seed transfers nothing: no speed to show */
-			waitSeed ? null : h('dt', {text:DC.t('Speed')}), waitSeed ? null : h('dd', {text:DC.t('Download {down}, upload {up}', {down:DC.fspeed(t.down_rate), up:DC.fspeed(t.up_rate)})}),
-			h('dt', {text:DC.t('Download time')}), h('dd', {text:DC.fdur(t.active_secs) + (s === 'down' && t.eta > 0 ? DC.t('; ') + DC.feta(t.eta) : '')}),
-			t.proto === 'bt' ? h('dt', {text:DC.t('Share ratio')}) : null, t.proto === 'bt' ? h('dd', {text:DC.t('{ratio}, {size} uploaded', {ratio:(t.ratio || 0).toFixed(2), size:DC.fsize(t.up_total)})}) : null,
-			t.proto === 'bt' ? h('dt', {text:DC.t('Connections')}) : null, t.proto === 'bt' ? h('dd', {text:DC.t('{peers} peers, {seeds} seeds', {peers:t.peers || 0, seeds:t.seeds || 0})}) : null,
-			xt.private ? h('dt', {text:DC.t('Private torrent')}) : null, xt.private ? h('dd', {text:DC.t('Finds peers only through its tracker')}) : null,
-			h('dt', {text:admin ? DC.t('Temporary location') : DC.t('Save to')}), path(t.folder),
-			inTemp && t.location ? h('dt', {text:DC.t('Files being downloaded')}) : null, inTemp && t.location ? path(t.location) : null,
-			t.move_to ? h('dt', {text:DC.t('Move to when finished')}) : null, t.move_to ? path(t.move_to) : null,
-			s === 'done' || s === 'seed' && !t.in_temp ? h('dt', {text:DC.t('File location')}) : null, s === 'done' || s === 'seed' && !t.in_temp ? path(t.location) : null,
-			h('dt', {text:srcs.length > 1 ? DC.t('Sources (merged)') : DC.t('Source')}), h('dd', {'class':'mono pre', text:srcText}),
-			t.auto_remove ? h('dt', {text:DC.t('When finished')}) : null, t.auto_remove ? h('dd', {text:t.auto_remove === 'completed' ? DC.t('Remove from the list when the download finishes') : DC.t('Remove from the list when seeding finishes')}) : null,
-			t.comment ? h('dt', {text:DC.t('Help')}) : null, t.comment ? h('dd', {text:t.comment}) : null,
-			h('dt', {text:DC.t('Added on')}), h('dd', {text:DC.ftime(t.created_at)}),
-			t.diag_code ? h('dt', {text:DC.t('Diagnostic code')}) : null, t.diag_code ? diagCode(t.diag_code) : null,
-			t.finished_at ? h('dt', {text:DC.t('Finished at')}) : null, t.finished_at ? h('dd', {text:DC.ftime(t.finished_at)}) : null,
-			admin ? h('dt', {text:DC.t('Owner')}) : null, admin ? h('dd', {text:t.owner + (t.caller && t.caller !== 'Download Center' ? DC.t(' ({caller})', {caller:t.caller}) : '')}) : null,
-			typeof t.skip_cert_check === 'boolean' ? h('dt', {text:DC.t('Certificate check')}) : null,
-			typeof t.skip_cert_check === 'boolean' ? h('dd', {'class':'inline'}, [h('span', {text:t.skip_cert_check ? DC.t('Skipped') : DC.t('Checked')}),
-				DC.can('tasks:control') && s !== 'done' ? ibtn('edit', DC.t('Change certificate check'), function(){ certCheck(t, false); }) : null]) : null,
-			pxText ? h('dt', {text:DC.t('Proxy')}) : null,
-			pxText ? h('dd', {'class':'inline'}, [h('span', {text:pxText}), DC.can('tasks:control') && s !== 'done' ? ibtn('edit', DC.t('Change proxy'), function(){ changeProxy(t); }) : null]) : null,
-			admin && t.engine ? h('dt', {text:DC.t('Engine')}) : null, admin && t.engine ? h('dd', {text:t.engine}) : null
-		]);
-		/* Drawn again every second: the source status block stays in place so its animations run on */
-		var src = sourceBox(t, s), c = D.body.firstChild, nx;
-		while(c){ nx = c.nextSibling; if(c !== src) D.body.removeChild(c); c = nx; }
-		if(src && D.body.firstChild !== src) D.body.insertBefore(src, D.body.firstChild);
-		D.body.appendChild(kv);
-		if(t.proto === 'bt' && t.files_total > 0){
-			D.body.appendChild(h('div', {'class':'srcs'}, [h('a', {'class':'ib btn', href:DC.api.url('tasks/' + t.id + '/torrent'), download:(t.name || 'task') + '.torrent'}, [icon('torrent'), h('span', {text:DC.t('Download .torrent file')})])]));
-		}
+		if(as === 'cert') return h('dd', null, [h('span', {text:text}), h('div', {'class':'srcs'}, [btn(null, DC.t('Skip certificate check and retry'), function(){ if(task()) certCheck(task(), true); })])]);
+		if(as === 'edit') return h('dd', {'class':'inline'}, [h('span', {text:text}),
+			act === 'cert' ? ibtn('edit', DC.t('Change certificate check'), function(){ if(task()) certCheck(task(), false); }) :
+			act === 'proxy' ? ibtn('edit', DC.t('Change proxy'), function(){ if(task()) changeProxy(task()); }) : null]);
+		return h('dd', {'class':as === 'mono' ? 'mono pre' : null, text:text});
 	}
 
 	/* ---------- source status: whether anybody still shares a torrent that finds no peers ---------- */
@@ -271,15 +293,8 @@
 	   some: found, but not sharing, bad: the tracker says it is gone, none: nothing found or unknown) */
 	function srcEvidence(t, hx, xt){
 		var rows = [], trs = hx.trackers || [], i, tr, gone = null, own = 0, pub = [], none = 0, ago, seeds;
-		function row(kind, label, text, go){
-			var el = h('div', {'class':'ev-row ' + kind + (go ? ' link' : '')}, [h('dt', {text:label}), h('dd', {text:text}), go ? icon('chev', 'go') : h('span')]);
-			if(go){
-				el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-				el.addEventListener('click', go);
-				el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
-			}
-			rows.push(el);
-		}
+		/* go: the line leads to the trackers in Connections */
+		function row(kind, label, text, go){ rows.push([kind, label, text, !!go]); }
 		if(t.peers > 0) row('some', DC.t('Connection'), DC.t('Connected to {n} peers', {n:t.peers}));
 		else if(hx.ever_connected && hx.last_connected_at) row('some', DC.t('Connection'), DC.t('Last connected {time} ago', {time:DC.fspan(DC.elapsed(hx.last_connected_at))}));
 		else row('none', DC.t('Connection'), DC.t('Never connected to a peer since it was added'));
@@ -297,18 +312,31 @@
 		}
 		/* Some trackers of the public list report a seeder for any torrent: one of them alone is not taken at its word */
 		seeds = own || pub.length >= 2 ? own + pub.length : 0;
-		function toTrackers(){ DC.track('src_tracker'); D.tab = 'peers'; renderTabs(); renderBody(); setTimeout(function(){ var el = D.body.querySelector('.trk'); if(el) el.scrollIntoView({block:'start', behavior:'smooth'}); }, 50); }
 		if(!trs.length) row('none', DC.t('Trackers'), xt && xt.tracker_count > 0 ? DC.t('Not asked yet') : t.kind === 'magnet' ? DC.t('This magnet link has no tracker') : DC.t('This torrent has no tracker'));
-		else if(gone && !seeds) row('bad', DC.t('Trackers'), gone.message ? DC.t('{host} reports that this torrent does not exist ({message})', {host:gone.host, message:gone.message}) : DC.t('{host} reports that this torrent does not exist', {host:gone.host}), toTrackers);
-		else if(seeds) row('yes', DC.t('Trackers'), DC.t('{n} of {total} report complete copies', {n:seeds, total:trs.length}), toTrackers);
-		else if(pub.length) row('some', DC.t('Trackers'), DC.t('Only {host} reports a complete copy', {host:pub[0].host}), toTrackers);
-		else if(none) row('none', DC.t('Trackers'), none === trs.length ? DC.t('All {n} report no complete copies', {n:trs.length}) : DC.t('{n} of {total} report no complete copies; the others do not answer', {n:none, total:trs.length}), toTrackers);
-		else row('none', DC.t('Trackers'), DC.t('None of the {n} trackers has answered', {n:trs.length}), toTrackers);
+		else if(gone && !seeds) row('bad', DC.t('Trackers'), gone.message ? DC.t('{host} reports that this torrent does not exist ({message})', {host:gone.host, message:gone.message}) : DC.t('{host} reports that this torrent does not exist', {host:gone.host}), true);
+		else if(seeds) row('yes', DC.t('Trackers'), DC.t('{n} of {total} report complete copies', {n:seeds, total:trs.length}), true);
+		else if(pub.length) row('some', DC.t('Trackers'), DC.t('Only {host} reports a complete copy', {host:pub[0].host}), true);
+		else if(none) row('none', DC.t('Trackers'), none === trs.length ? DC.t('All {n} report no complete copies', {n:trs.length}) : DC.t('{n} of {total} report no complete copies; the others do not answer', {n:none, total:trs.length}), true);
+		else row('none', DC.t('Trackers'), DC.t('None of the {n} trackers has answered', {n:trs.length}), true);
 		if(hx.last_seen_complete > 0){
 			ago = DC.elapsed(hx.last_seen_complete);
 			row(ago < 86400 ? 'yes' : 'some', DC.t('Complete copies'), DC.t('Someone last had the whole download {time} ago', {time:DC.fspan(ago)}));
 		}else if(hx.availability >= 0) row('none', DC.t('Complete copies'), DC.t('No complete copy seen yet'));
-		return h('dl', {'class':'ev'}, rows);
+		return rows;
+	}
+	function toTrackerList(){ DC.track('src_tracker'); D.tab = 'peers'; renderTabs(); renderBody(); setTimeout(function(){ var el = D.body.querySelector('.trk'); if(el) el.scrollIntoView({block:'start', behavior:'smooth'}); }, 50); }
+	function evidenceList(rows){
+		var dl = h('dl', {'class':'ev'}), i, el;
+		for(i = 0; i < rows.length; i++){
+			el = h('div', {'class':'ev-row ' + rows[i][0] + (rows[i][3] ? ' link' : '')}, [h('dt', {text:rows[i][1]}), h('dd', {text:rows[i][2]}), rows[i][3] ? icon('chev', 'go') : h('span')]);
+			if(rows[i][3]){
+				el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+				el.addEventListener('click', toTrackerList);
+				el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toTrackerList(); } });
+			}
+			dl.appendChild(el);
+		}
+		return dl;
 	}
 	/* Look for peers again now; afterwards the button rests for the minute the NAS needs between two searches */
 	function findPeers(t){
@@ -336,7 +364,7 @@
 	/* The block at the top of the overview, kept between the redraws of every second: only what changed is touched,
 	   so the dot's ripple and the icon's motion run on. Returns null when the block is not shown. */
 	function sourceBox(t, s){
-		var ex = D.extra || {}, hx = ex.health, xt = ex.task, lvl, L, w, g, k, kids, S = D.src, ns, ld, key, acts, now = Date.now();
+		var ex = D.extra || {}, hx = ex.health, xt = ex.task, lvl, L, w, g, k, kids, S = D.src, ns, ld, key, acts, ev, cool, now = Date.now();
 		if(t.proto !== 'bt' || s === 'done' || s === 'seed' || s === 'move'){ D.src = null; return null; }
 		lvl = s === 'error' ? '' : t.source_health || (hx && hx.level) || '';
 		if(!(lvl && lvl !== 'ok' || s === 'error') || !hx){ if(lvl && lvl !== 'ok') freshExtra(t); D.src = null; return null; }
@@ -372,9 +400,10 @@
 			S.el = h('div', {'class':'srcwrap'}, [S.box, S.acts, S.note]);
 		}
 		if(L){
-			if(S.reason.textContent !== srcReason(t, hx, lvl, w)) S.reason.textContent = srcReason(t, hx, lvl, w);
-			S.next.textContent = srcNext(hx, lvl, w, s);
-			if(S.gauge){
+			setText(S.reason, srcReason(t, hx, lvl, w));
+			setText(S.next, srcNext(hx, lvl, w, s));
+			if(S.gauge && S.at !== w + '|' + hx.running){
+				S.at = w + '|' + hx.running;
 				g = gaugeAt(w, ns, ld);
 				for(k = 0; k < 3; k++) S.fills[k].style.width = (g.fills[k] * 100).toFixed(2) + '%';
 				S.dot.style.left = 'calc((100% - 6px) * ' + g.at.toFixed(4) + ' + ' + (3 * g.zone) + 'px)';
@@ -382,8 +411,8 @@
 				S.gauge.setAttribute('aria-label', DC.t('Waited {time}. After {first} it counts as not shared, after {second} as probably no longer shared.', {time:DC.fspan(w), first:DC.fspan(ns), second:DC.fspan(ld)}));
 			}
 		}
-		/* The evidence holds no motion and changes with every read: drawn again */
-		DC.clear(S.ev).appendChild(srcEvidence(t, hx, xt));
+		ev = srcEvidence(t, hx, xt); key = JSON.stringify(ev);
+		if(S.evKey !== key){ S.evKey = key; clear(S.ev).appendChild(evidenceList(ev)); }
 		acts = DC.can('tasks:control') && xt;
 		key = [acts ? 1 : 0, xt && xt.private, xt && xt.public_missing, hx.running, D.finding, now < D.findUntil].join('|');
 		if(S.actKey !== key){
@@ -392,8 +421,9 @@
 			if(acts) DC.add(S.acts, srcActions(t, hx, xt));
 			S.acts.hidden = !acts;
 		}
-		S.note.hidden = !(now < D.findUntil && hx.running);
-		if(!S.note.hidden) S.note.textContent = DC.t('Looked just now; try again in {s} s.', {s:Math.ceil((D.findUntil - now) / 1000)});
+		cool = !!hx.running && now < D.findUntil;
+		if(S.note.hidden === cool) S.note.hidden = !cool;
+		if(cool) setText(S.note, DC.t('Looked just now; try again in {s} s.', {s:Math.ceil((D.findUntil - now) / 1000)}));
 		return S.el;
 	}
 	function trackersAdded(r){
@@ -658,37 +688,57 @@
 		}
 		return {v:v, label:DC.fspeed(v)};
 	}
-	function peak(list, key){ var m = 0, i; for(i = 0; i < list.length; i++) if(list[i][key] > m) m = list[i][key]; return m; }
+	/* The samples of the window in rings of CAP places: the times once in the clock, and for the task and every peer the rates
+	   measured at the same places. A sample overwrites the oldest one, so nothing is moved or copied each second. */
+	var CAP = 128;
+	function clock(){ return {t:[], n:0, end:0, xs:[], W:-1}; }
+	function rates(){ return {d:[], u:[], n:0}; }
+	/* The place of sample i (0 = the oldest) of the newest n */
+	function at(ck, n, i){ return (ck.end - n + i + CAP) % CAP; }
+	function tick(ck, now){
+		ck.t[ck.end] = now;
+		ck.end = (ck.end + 1) % CAP;
+		if(ck.n < CAP) ck.n++;
+		while(ck.t[at(ck, ck.n, 0)] < now - WIN - POLL * 3) ck.n--;
+		ck.W = -1;
+	}
+	/* The rates measured at the clock's last tick; a peer keeps its samples only while every answer lists it */
+	function record(ck, r, d, u){
+		var i = at(ck, 1, 0);
+		r.d[i] = d; r.u[i] = u;
+		r.n = Math.min(r.n + 1, ck.n);
+	}
+	function peak(ck, r, key){ var m = 0, a = r[key], i, k; for(i = 0; i < r.n; i++){ k = at(ck, r.n, i); if(a[k] > m) m = a[k]; } return m; }
 	/* Line and area paths of one series; a gap (hidden page, failed request) breaks the line instead of bridging it */
-	function trace(list, key, x, y, base){
-		var line = '', area = '', run = [], i;
-		function flush(){
-			var s, k;
-			if(!run.length) return;
-			s = 'M' + run[0][0] + ' ' + run[0][1];
-			for(k = 1; k < run.length; k++) s += 'L' + run[k][0] + ' ' + run[k][1];
-			line += s;
-			area += s + 'L' + run[run.length - 1][0] + ' ' + base + 'L' + run[0][0] + ' ' + base + 'Z';
-			run = [];
+	function trace(ck, r, key, y, base){
+		var line = '', area = '', s = '', a = r[key], first, prev = -1, i, k;
+		function flush(){ line += s; area += s + 'L' + ck.xs[prev] + ' ' + base + 'L' + ck.xs[first] + ' ' + base + 'Z'; }
+		for(i = 0; i < r.n; i++){
+			k = at(ck, r.n, i);
+			if(prev >= 0 && ck.t[k] - ck.t[prev] > POLL * 2.5){ flush(); prev = -1; }
+			if(prev < 0){ first = k; s = 'M'; } else s += 'L';
+			s += ck.xs[k] + ' ' + y(a[k]).toFixed(1);
+			prev = k;
 		}
-		for(i = 0; i < list.length; i++){
-			if(i && list[i].t - list[i - 1].t > POLL * 2.5) flush();
-			run.push([x(list[i].t).toFixed(1), y(list[i][key]).toFixed(1)]);
-		}
-		flush();
+		if(prev >= 0) flush();
 		return {line:line, area:area};
 	}
-	/* Draws samples into a series set {dA, dL, uA, uL}; returns the y functions for the head dots */
-	function plot(s, list, W, H, pad, sd, su, last){
-		var mid = su ? H / 2 : H - 1, half = mid - pad, r;
+	/* Draws rates into a series set {dA, dL, uA, uL}; returns the y functions for the head dots */
+	function plot(s, ck, r, W, H, pad, sd, su){
+		var mid = su ? H / 2 : H - 1, half = mid - pad, last = ck.t[at(ck, 1, 0)], p, i, k;
 		function x(t){ return W - (last - t) / WIN * W; }
 		function yd(v){ return mid - Math.min(v / sd.v, 1) * half; }
 		function yu(v){ return mid + Math.min(v / su.v, 1) * half; }
-		r = trace(list, 'd', x, yd, mid);
-		s.dA.setAttribute('d', r.area); s.dL.setAttribute('d', r.line);
+		/* Every peer's graph is equally wide: where the samples lie is worked out once a second for all of them */
+		if(ck.W !== W){
+			ck.W = W;
+			for(i = 0; i < ck.n; i++){ k = at(ck, ck.n, i); ck.xs[k] = x(ck.t[k]).toFixed(1); }
+		}
+		p = trace(ck, r, 'd', yd, mid);
+		s.dA.setAttribute('d', p.area); s.dL.setAttribute('d', p.line);
 		if(su){
-			r = trace(list, 'u', x, yu, mid);
-			s.uA.setAttribute('d', r.area); s.uL.setAttribute('d', r.line);
+			p = trace(ck, r, 'u', yu, mid);
+			s.uA.setAttribute('d', p.area); s.uL.setAttribute('d', p.line);
 		}
 		return {x:x, yd:yd, yu:yu, mid:mid, half:half};
 	}
@@ -704,7 +754,7 @@
 	}
 	function setSpeed(el, b){
 		var p = DC.fspeedParts(b);
-		clear(el); add(el, [p[0], h('small', {text:p[1]})]);
+		if(el.textContent !== p[0] + p[1]) add(clear(el), [p[0], h('small', {text:p[1]})]);
 	}
 	function flowChart(bt){
 		var c = {bt:bt, H:bt ? 132 : 96};
@@ -732,36 +782,39 @@
 		]);
 		return c;
 	}
-	function drawFlow(c, list, t0){
-		var W = c.svg.getBoundingClientRect().width, H = c.H, last, p, sd, su = null, g, xs, cur;
-		if(!W || !list.length) return;
-		last = list[list.length - 1].t; cur = list[list.length - 1];
-		sd = nice(peak(list, 'd'), 64 * 1024);
-		if(c.bt) su = nice(peak(list, 'u'), 64 * 1024);
-		c.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-		p = plot(c.s, list, W - 4, H, 8, sd, su, last);
-		clear(c.grid);
-		g = function(y, cls){ c.grid.appendChild(svg('line', {'class':cls, x1:0, x2:W, y1:y, y2:y})); };
-		g(Math.round(p.mid - p.half) + 0.5, 'cap');
-		g(Math.round(p.mid) - 0.5, 'base');
-		if(su) g(Math.round(p.mid + p.half) - 0.5, 'cap');
-		c.dP.setAttribute('cx', W - 4); c.dP.setAttribute('cy', p.yd(cur.d));
-		if(su){ c.uP.setAttribute('cx', W - 4); c.uP.setAttribute('cy', p.yu(cur.u)); }
+	function drawFlow(c, ck, r, t0){
+		var W = c.svg.getBoundingClientRect().width, H = c.H, p, sd, su = null, g, xs, cur;
+		if(!W || !r.n) return;
+		cur = at(ck, 1, 0);
+		sd = nice(peak(ck, r, 'd'), 64 * 1024);
+		if(c.bt) su = nice(peak(ck, r, 'u'), 64 * 1024);
+		p = plot(c.s, ck, r, W - 4, H, 8, sd, su);
+		if(c.W !== W){
+			c.W = W;
+			c.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+			clear(c.grid);
+			g = function(y, cls){ c.grid.appendChild(svg('line', {'class':cls, x1:0, x2:W, y1:y, y2:y})); };
+			g(Math.round(p.mid - p.half) + 0.5, 'cap');
+			g(Math.round(p.mid) - 0.5, 'base');
+			if(su) g(Math.round(p.mid + p.half) - 0.5, 'cap');
+		}
+		c.dP.setAttribute('cx', W - 4); c.dP.setAttribute('cy', p.yd(r.d[cur]));
+		if(su){ c.uP.setAttribute('cx', W - 4); c.uP.setAttribute('cy', p.yu(r.u[cur])); }
 		/* Where recording began: everything left of it is before the tab was opened */
 		xs = Math.round(p.x(t0)) + 0.5;
 		c.mark.setAttribute('x1', xs); c.mark.setAttribute('x2', xs);
 		c.mark.style.display = xs > 0 ? '' : 'none';
 		c.markText.setAttribute('x', xs - 6);
 		c.markText.style.display = xs > 96 ? '' : 'none';
-		c.top.textContent = sd.label;
-		if(su) c.bot.textContent = su.label;
-		setSpeed(c.dn.v, cur.d);
-		if(c.up) setSpeed(c.up.v, cur.u);
+		setText(c.top, sd.label);
+		if(su) setText(c.bot, su.label);
+		setSpeed(c.dn.v, r.d[cur]);
+		if(c.up) setSpeed(c.up.v, r.u[cur]);
 	}
 
 	function peersTab(t){
 		var id = t.id, bt = t.proto === 'bt', gen = D.flowGen = (D.flowGen || 0) + 1, t0 = Date.now();
-		var chart = flowChart(bt), samples = [], kvBox = h('div'), trkBox = h('div'), trkKey = '', list = null, note = null, rows = {}, order = [], sorted = false, pubOpen = false;
+		var chart = flowChart(bt), ck = clock(), all = rates(), kvBox = h('div'), kvKey = null, trkBox = h('div'), trkKey = '', list = null, note = null, rows = {}, order = [], sorted = false, pubOpen = false;
 		clear(D.body);
 		add(D.body, [chart.el, kvBox, trkBox]);
 		if(bt){
@@ -772,9 +825,8 @@
 			add(D.body, [list, note]);
 		}
 		function current(){ return D.tab === 'peers' && D.id === id && D.flowGen === gen; }
-		function trim(a, now){ while(a.length && a[0].t < now - WIN - POLL * 3) a.shift(); }
 		function peerRow(){
-			var r = {list:[], seed:null, s:series(true, false)};
+			var r = {rates:rates(), seed:null, W:-1, s:series(true, false)};
 			r.ip = h('b', {'class':'mono'}); r.client = h('small');
 			r.dn = h('span'); r.up = h('span'); r.pct = h('span');
 			r.mid = svg('line', {'class':'mid', x1:0, y1:12, y2:12});
@@ -783,8 +835,8 @@
 			r.el = h('div', {'class':'item'}, [r.ic, h('span', null, [r.ip, r.client]), h('em', {'class':'num'}, [r.dn, r.up, r.pct]), r.svg]);
 			return r;
 		}
-		function updPeers(ps, now){
-			var seen = {}, i, k, p, r, all = [], sd, su, W;
+		function updPeers(ps){
+			var seen = {}, i, k, p, r, md = 0, mu = 0, sd, su, W;
 			ps = ps.slice();
 			/* The first answer is ordered by traffic; later peers join at the end so rows never jump while being read */
 			if(!sorted){ ps.sort(function(a, b){ return (b.down_rate + b.up_rate) - (a.down_rate + a.up_rate); }); sorted = true; }
@@ -803,11 +855,10 @@
 					var ic = icon(r.seed ? 'seed' : 'user');
 					r.el.replaceChild(ic, r.ic); r.ic = ic;
 				}
-				if(r.client.textContent !== (p.client || '')) r.client.textContent = p.client || '';
-				r.dn.textContent = DC.fspeed(p.down_rate); r.up.textContent = DC.fspeed(p.up_rate);
-				r.pct.textContent = Math.floor((p.progress || 0) * 100) + '%';
-				r.list.push({t:now, d:p.down_rate || 0, u:p.up_rate || 0});
-				trim(r.list, now);
+				setText(r.client, p.client || '');
+				setText(r.dn, DC.fspeed(p.down_rate)); setText(r.up, DC.fspeed(p.up_rate));
+				setText(r.pct, Math.floor((p.progress || 0) * 100) + '%');
+				record(ck, r.rates, p.down_rate || 0, p.up_rate || 0);
 			}
 			for(i = order.length - 1; i >= 0; i--){
 				if(seen[order[i]]) continue;
@@ -815,21 +866,24 @@
 			}
 			list.hidden = note.hidden = !order.length;
 			if(!order.length) return;
-			for(i = 0; i < order.length; i++) all = all.concat(rows[order[i]].list);
-			sd = nice(peak(all, 'd'), 16 * 1024); su = nice(peak(all, 'u'), 16 * 1024);
+			for(i = 0; i < order.length; i++){ r = rows[order[i]].rates; md = Math.max(md, peak(ck, r, 'd')); mu = Math.max(mu, peak(ck, r, 'u')); }
+			sd = nice(md, 16 * 1024); su = nice(mu, 16 * 1024);
 			W = rows[order[0]].svg.getBoundingClientRect().width;
 			if(!W) return;
 			for(i = 0; i < order.length; i++){
 				r = rows[order[i]];
-				r.svg.setAttribute('viewBox', '0 0 ' + W + ' 24');
-				r.mid.setAttribute('x2', W);
-				plot(r.s, r.list, W, 24, 1, sd, su, now);
+				if(r.W !== W){ r.W = W; r.svg.setAttribute('viewBox', '0 0 ' + W + ' 24'); r.mid.setAttribute('x2', W); }
+				plot(r.s, ck, r.rates, W, 24, 1, sd, su);
 			}
 		}
-		/* A tracker's message is the tracker's own text, except the one the torrent engine gives a certificate it cannot verify
-		   (TrackerCertificate in daemon/internal/engine/lt), which is shown in the page's language */
+		/* A tracker's message is the tracker's own text, except what the torrent engine says itself: about a certificate it cannot
+		   verify and about UDP trackers behind an HTTP proxy. Those are shown in the page's language */
 		var TRK_CERT = 'its certificate cannot be verified; the list of trusted certificate authorities on the NAS may be out of date';
-		function trkMsg(m){ return m === TRK_CERT ? DC.t('its certificate cannot be verified; the list of trusted certificate authorities on the NAS may be out of date') : m; }
+		var TRK_UDP = 'an HTTP proxy cannot carry UDP trackers';
+		function trkMsg(m){
+			if(m === TRK_CERT) return DC.t('its certificate cannot be verified; the list of trusted certificate authorities on the NAS may be out of date');
+			return m === TRK_UDP ? DC.t('an HTTP proxy cannot carry UDP trackers') : m;
+		}
 		/* What each tracker reports, from the source status (read again every 30 seconds); the public list folds into one row */
 		function trkRow(tr){
 			var st = {working:['ok', DC.t('Working'), ''], unregistered:['bad', DC.t('Reports that this torrent does not exist'), 'bad'], not_contacted:['', DC.t('Not contacted yet'), '']}[tr.state];
@@ -862,13 +916,17 @@
 				h('p', {'class':'note trk-note', text:DC.t('Downloader counts include this NAS.')})]);
 		}
 		function updKv(n){
-			var x = task(), ex = D.extra || {}, tk = ex.trackers || [], pub = ex.public_trackers || [], xt = ex.task, det = null;
-			clear(kvBox);
+			var x = task(), ex = D.extra || {}, tk = ex.trackers || [], pub = ex.public_trackers || [], xt = ex.task, det = null, addTrk, key;
 			if(!bt) return;
 			updTrk();
 			/* The table above lists every tracker; without it (a finished torrent) the added ones are listed here */
 			if(ex.health && (ex.health.trackers || []).length) tk = pub = [];
-			/* Drawn again on every poll: the public list stays open once opened */
+			addTrk = xt && !xt.private && DC.can('tasks:control');
+			key = JSON.stringify([n, (x && x.seeds) || 0, tk, pub, addTrk]);
+			if(key === kvKey) return;
+			kvKey = key;
+			clear(kvBox);
+			/* Drawn again whenever the number of peers changes: the public list stays open once opened */
 			if(pub.length) det = h('details', {open:pubOpen, ontoggle:function(){ pubOpen = det.open; }}, [h('summary', {text:DC.t('{n} trackers', {n:pub.length})}), h('div', {'class':'mono pre', text:pub.join('\n')})]);
 			kvBox.appendChild(h('dl', {'class':'kv num'}, [
 				h('dt', {text:DC.t('Connected')}), h('dd', {text:DC.t('{n} users', {n:n})}),
@@ -876,7 +934,7 @@
 				tk.length ? h('dt', {text:DC.t('Extra trackers')}) : null, tk.length ? h('dd', {'class':'mono pre', text:tk.join('\n')}) : null,
 				det ? h('dt', {text:DC.t('Public tracker list')}) : null, det ? h('dd', null, det) : null
 			]));
-			if(xt && !xt.private && DC.can('tasks:control')) kvBox.appendChild(h('div', {'class':'srcs'}, btn('plus', DC.t('Add tracker…'), function(){ trackerDialog(task() || t); })));
+			if(addTrk) kvBox.appendChild(h('div', {'class':'srcs'}, btn('plus', DC.t('Add tracker…'), function(){ trackerDialog(task() || t); })));
 		}
 		function load(){
 			if(!current()) return;
@@ -885,11 +943,11 @@
 			var asked = Date.now();
 			DC.api.get('tasks/' + id + '/peers', null, {quiet:true}).then(function(r){
 				if(!current()) return;
-				var now = Date.now(), ps = r.peers || [];
-				samples.push({t:now, d:r.down_rate || 0, u:r.up_rate || 0});
-				trim(samples, now);
-				if(bt){ updKv(ps.length); updPeers(ps, now); }
-				drawFlow(chart, samples, t0);
+				var ps = r.peers || [];
+				tick(ck, Date.now());
+				record(ck, all, r.down_rate || 0, r.up_rate || 0);
+				if(bt){ updKv(ps.length); updPeers(ps); }
+				drawFlow(chart, ck, all, t0);
 				D.peerTimer = setTimeout(load, Math.max(250, POLL - (Date.now() - asked)));
 			}, function(){ if(current()) D.peerTimer = setTimeout(load, POLL * 3); });
 		}
