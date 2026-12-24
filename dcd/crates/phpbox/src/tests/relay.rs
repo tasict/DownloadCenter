@@ -219,6 +219,9 @@ async fn slow_answers() {
     let (listener, port) = listener().await;
     tokio::spawn(async move {
         let (mut stream, _) = listener.accept().await.unwrap();
+        // The kernel would hold back a byte until the one before has arrived,
+        // and the clock of this test does not wait for that
+        stream.set_nodelay(true).unwrap();
         head(&mut stream).await.unwrap();
         stream.write_all(b"HTTP/1.1 200 OK\r\n\r\n").await.unwrap();
         head(&mut stream).await.unwrap();
