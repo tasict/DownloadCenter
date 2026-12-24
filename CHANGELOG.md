@@ -2,6 +2,70 @@
 
 Each release has a section here; `tools/release.sh` refuses to release a version without one, and the section becomes the GitHub release notes. Versions follow semantic versioning; a version with a suffix such as `1.1.0-beta.1` is published as a pre-release.
 
+## 2.0.0
+
+Download Center 2.0 has a new control program and new download engines. What you see and how other programs talk to it stay the same: your downloads, settings, accounts, access tokens and notification channels are kept when you update, and programs that use the REST API, webhooks, chat commands or the Deskpane widgets need no change. You can update from every earlier version.
+
+Performance, compared with 1.5.1 on the same NAS (Intel Celeron N5095)
+
+- 92% fewer processor wake-ups while nothing is downloading: 2.6 a second instead of 33.5.
+- 93% fewer wake-ups while 50 torrents are seeding: 10 a second instead of 147.
+- 90% less processor time for each update of a list with 450 downloads.
+- 71% less processor time for downloads from links with a speed limit, and 45% less without one. The engine now writes to the disk itself.
+- 38% less memory while nothing is downloading: 24 MB instead of 39 MB. The engine for links only runs while there is something to download. With 50 seeding torrents it is 39% less.
+- 50% shorter start with 450 downloads in the list.
+- 18% smaller programs.
+- More than three times the speed for torrents on a NAS with very little free memory (measured with 256 MB for Download Center).
+- Otherwise downloads are as fast as before, because the network and the disks set the pace. Uploading torrents at full speed takes about 7% more processor time, the price for running the engine without administrator rights.
+
+Security
+
+- The download engines no longer run with administrator rights. Links and torrents are now handled by two restricted accounts that see none of the NAS's files except the private folder of the download in question; the control program checks every file and puts it in its place.
+- A review of the whole program found weaknesses that this version closes, among them ways in which another account on the NAS could have made Download Center touch files that are not part of a download, and addresses on the NAS that a restricted download could still reach. Please install the update soon.
+- When a program (an access token, a chat command or an AI agent) adds trackers to a torrent, that torrent no longer connects to addresses of the NAS itself. Torrents under this restriction no longer ask the DHT nodes that the torrent itself names, and use at most 500 web seeds.
+- A preview only opens files that belong to the task's owner, also when the owner is not an administrator.
+- Error messages about site accounts, notification channels and updates name the server only, no longer the whole address, which could contain a password or key. The filter for tasks no longer finds passwords in links either.
+- Keys of site accounts are sent only to the site they belong to, and no longer in addresses. When a server inside your network refuses a notification, its answer is no longer shown.
+- An account that may no longer use Download Center gets no more notifications, and an open event stream ends when its access token is revoked, renewed or limited to other addresses.
+- Too many wrong access tokens from one address no longer lock out the right ones that are used there.
+- Search plugins from another NAS run in a tighter sandbox. Their memory limit follows the memory of the NAS (256 to 768 MB).
+
+Downloads
+
+- A download is shown as complete once it is safely on the disk. After a power failure an interrupted download goes on from what is really there; before, parts could be missing from a file that was reported as complete.
+- Incomplete files of a torrent that are already in the destination folder are used, and only the rest is downloaded.
+- A torrent whose destination is on another volume than when it was added is moved there. Since 1.4.0 it stopped with "Failed to move files"; Retry finishes such a download now.
+- Removing a torrent that was added as a file can be undone.
+- A torrent that is already in the list as another source of a download is not added a second time.
+- The `.torrent` file of a download that was added as a magnet link has the trackers of the link in it.
+- Downloads that were waiting in the official Download Station are downloaded after the import, and those of a user go to that user's own folder.
+- A download that is interrupted now and then over many days no longer gives up after six interruptions altogether: the count starts again as soon as data arrives.
+- Pausing a failed download leaves it failed, with its message. Use Retry to start it again.
+- A redirect no longer leads a download past the proxy that the settings ask for, and a proxy without a host or port makes the connection fail instead of going out directly.
+- Choosing files or changing the order of a torrent while its engine restarts takes effect once the engine is back, instead of failing.
+- The Deskpane widget for adding downloads shortens long names in its medium size instead of moving out of its frame.
+- When the files of a seeding torrent can no longer be read by other accounts, seeding stops with "Permission denied"; Retry goes on from a copy.
+
+For programs that use the REST API
+
+- `GET /api/v1/events` gives in `last_id` the last event of the page when there are more, so that asking again with `after` misses none.
+- Lists are compressed and answered with `304` for clients that ask for it (`Accept-Encoding: gzip`, `If-None-Match`).
+- One caller can keep eight event streams open; the oldest is closed for a ninth. An account can have 50 access tokens, and a token at most 600 requests a minute; existing ones keep their limit. The name of a token has at most 100 characters.
+- The last file of a torrent cannot be left out any more.
+- The characters `"`, `<` and `>` in a query have to be escaped, as the standard says.
+- The digest and test messages of webhooks have an `id` like all others.
+- The event `security.token_rejected` comes at most once a minute for each address and reason.
+- `POST /api/v1/tokens` takes `no_file_content` for a token that may manage downloads but not read what is in the files (see the integration guide).
+
+Before you update
+
+- Downloads of regular users, programs and chats ask an HTTP proxy for the address that was checked, not for the name of the server. A proxy that only lets certain names through may refuse them.
+- Download Center's own encrypted connections (notifications, search sources, site accounts, `.torrent` links) no longer accept certificates with RSA keys below 2048 bits or P-521 keys. A server in your network with such a certificate needs a new one. Downloads from links are not affected.
+- The client name that trackers and other users see changes with the torrent library to libtorrent 2.0.16. Private trackers that only allow certain versions have to know it.
+- Going back to 1.5.1 is possible. It reads and checks the data of all torrents once then; paused ones show 0% until you resume them.
+
+Updated libraries: curl 8.24.0, nghttp2 1.72.0, OpenSSL 3.5.10, Boost 1.93.0 and libtorrent 2.0.16.
+
 ## 1.5.1
 
 A security update for every version up to 1.5.0. Please install it soon.

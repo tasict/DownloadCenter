@@ -18,7 +18,7 @@ Search plugins written for the download managers of other NAS makers are a diffe
 
 The built-in sources (Internet Archive, Kiwix, Fedora, Arch Linux, FOSS Torrents) are plugins in this format, validated like any other. They cannot be deleted or replaced, only switched on or off. There are at most 50 sources, built-in ones included.
 
-Nothing is asked of a source unless someone searches, tests the source, or installs a plugin from its address. A search asks every source that is switched on, has its required settings, has the category searched and may be used by the account searching (section 2), at most 6 at a time, once each (no retries).
+Nothing is asked of a source unless someone searches, tests the source, or installs a plugin from its address. A search asks every source that is switched on, has its required settings, has the category searched and may be used by the account searching (section 2), at most 6 at a time (one at a time on a NAS with little memory), once each (no retries).
 
 ## 2. Adding and managing sources
 
@@ -364,14 +364,14 @@ A `torznab` plugin has `schema`, `id`, `name` and `type`, and may have `version`
 }
 ```
 
-Installed from a file, a Torznab source is switched on but is not searched until its server address is filled in.
+Installed from a file, a Torznab source is switched off like any other; it can be switched on before its server address is filled in, but is not searched until then.
 
 ## 5. From answer to results
 
 ### 5.1 Reading the answer
 
 - **`json`**: decoded as JSON (numbers kept as written). `items` must lead to a list, otherwise the answer cannot be read. At most 5000 items are read.
-- **`rss`, `torznab`**: XML whose root is `rss`, `RDF` or `feed`; a root `<error code="…" description="…"/>` is a Torznab error (section 3), for `rss` sources too; anything else cannot be read. Every `<item>` or `<entry>` at any depth, not inside another, is an item: at most 5000 items, 200 child elements per item, 64 KiB of text per element, 64 levels of nesting. Encodings: UTF-8, US-ASCII, ISO-8859-1 (Latin-1) and Windows-1252 (read as Latin-1). XML's and HTML's named entities are expanded; any other entity, including one a DOCTYPE declares, makes the answer unreadable.
+- **`rss`, `torznab`**: XML whose root is `rss`, `RDF` or `feed`; a root `<error code="…" description="…"/>` is a Torznab error (section 3), for `rss` sources too; anything else cannot be read. Every `<item>` or `<entry>` at any depth, not inside another, is an item: at most 5000 items, 200 child elements per item, 64 KiB of text per element, 64 levels of nesting. Encodings: UTF-8, US-ASCII, ISO-8859-1 (Latin-1) and Windows-1252 (read as Latin-1). XML's and HTML's named entities are expanded; any other entity, including one a DOCTYPE declares, makes the answer unreadable, and so does XML that is not well formed or is cut off.
 - Relative addresses in the answer are resolved against the address it came from (after redirects).
 
 ### 5.2 Normalisation
@@ -385,7 +385,7 @@ Each item becomes a result:
 - An item with neither an infohash nor a `.torrent` address is dropped.
 - **magnet link of the result**: built by Download Center as `magnet:?xt=urn:btih:<infohash>&dn=<title>&tr=…` whenever there is an infohash, except that with `prefer: "torrent"` a result with a `.torrent` address gets none. A source's magnet link is never passed on.
 - **size** (more than 0), **seeders**, **leechers** (0 or more): JSON numbers or numeric text, whole or decimal (`1.5e3`); negative or other values are unknown.
-- **date**: Unix seconds (milliseconds when the number is larger than 10^11), RFC 3339, `2006-01-02T15:04:05`, RFC 1123 and its RSS forms (`Mon, 2 Jan 2006 15:04:05 -0700`, with a zone name, without a zone, without seconds, without the weekday), `2006-01-02 15:04:05` and `2006-01-02`. Times without a zone are UTC. Anything else is unknown.
+- **date**: Unix seconds (milliseconds when the number is larger than 10^11), RFC 3339, `2006-01-02T15:04:05`, RFC 1123 and its RSS forms (`Mon, 2 Jan 2006 15:04:05 -0700`, with a zone name, without a zone, without seconds, without the weekday), `2006-01-02 15:04:05` and `2006-01-02`. Times without a zone are UTC, and so are those with a zone name (`GMT`, `EST`): write the difference as a number (`-0500`). Anything else is unknown.
 - Unknown values are left out of the result.
 
 ### 5.3 Categories of results
@@ -438,6 +438,7 @@ An `rss` or `torznab` answer that is not 2xx (other than 429) is first read for 
 | Sources | 50, built-in ones included |
 | Items read from one answer | 5000 |
 | Results per source per search | 100 |
+| Value read from an item for a field | 64 KiB, the rest is cut off |
 | Result title | 300 characters |
 | Trackers in a magnet link | 20 |
 | Settings / headers / `require` entries | 10 each |
@@ -453,9 +454,12 @@ An `rss` or `torznab` answer that is not 2xx (other than 429) is first read for 
 | XML child elements per item / text per element / nesting | 200 / 64 KiB / 64 |
 | Torznab error text shown | 120 characters |
 | Keyword | 2 to 200 characters |
-| Searches per account | 20 per minute; at most 3 kept, for 30 minutes after they finish |
-| Sources asked at the same time by one search | 6 |
-| Catalogue of a `match: "local"` source | kept 1 hour |
+| Searches per account | 20 per minute; one runs at a time; at most 3 kept (2 on a NAS with little memory), for 30 minutes after they finish |
+| Searches kept for all accounts together | 200 (20 on a NAS with little memory) |
+| Sources asked at the same time by one search | 6 (1 on a NAS with little memory) |
+| Catalogue of a `match: "local"` source | kept for up to 1 hour |
+
+"Little memory" is 1.5 GB or less (`memory_profile` is `low` in `GET /settings`).
 
 ## 7. Validation
 
@@ -543,8 +547,8 @@ Plugins of this kind that are installed are then not searched, and their entry i
 
 **Add source** › **Search plugin from another NAS** takes a chosen file only (not an address). Download Center first checks the file without running anything:
 
-- at most 2 MiB; unpacked at most 64 entries and 8 MiB, regular files and folders only, relative names without `..`; no links, devices or other special files;
-- a module needs `INFO` (with `type` `search`, `module` naming a file in the package, a valid `class`); an add-on needs `addon.json` (with `class`, `addon` naming a file in the package, an integer `version` from 100, `interface` with `ISearch`, an English `description`) and its key `addon.key`;
+- at most 2 MiB; unpacked at most 64 entries and 8 MiB, regular files and folders only, relative names without `..`; no links, devices, sparse files or other special files;
+- a module needs `INFO` (with `type` `search`, `module` naming a file in the package, a valid `class`); an add-on needs `addon.json` (with `class`, `addon` naming a file in the package, an integer `version` from 100, `interface` with `ISearch`, an English `description`) and its key `addon.key` (a text file with an RSA public key);
 - an add-on must carry a valid signature by the key inside it. The signature only shows that the file is intact and which key signed it; it does not tell who wrote the add-on or what it does.
 
 The review then shows the name and version, the format, the sites the plugin declares, whether it signs in with an account, an add-on's key fingerprint, and a warning when it replaces an installed plugin (a new version is installed as a replacement) or when an add-on is signed with another key than the installed one. Below it are the terms, as the page shows them:
@@ -567,12 +571,12 @@ The files are kept in `data/search/code/<id>/` (readable by the daemon only), wh
 
 Each search, test or account check runs the plugin once, in a sandbox of its own:
 
-- It runs as a single process without threads, and may open only TCP and local sockets. It cannot resolve names itself: everything goes through the relay below.
-- It has its own network, file system, process, IPC and host name view. It sees a minimal read-only system (what PHP needs), its own files read-only, and a small private temporary folder that is discarded afterwards. Shared folders, the NAS's settings and accounts, Download Center's data and other processes are not there.
+- It runs as a single process without threads, and may open only IPv4 TCP sockets. It cannot resolve names itself: everything goes through the relay below.
+- It has its own network, file system, process, IPC and host name view. It sees a minimal read-only system (what PHP needs), its own files read-only, and a small private temporary folder that is discarded afterwards. Shared folders, the NAS's settings and accounts, Download Center's data and other processes are not there, and neither is `/proc`. PHP is the only program in it, with only the system libraries it needs. A plugin whose files do not fit in there fails by itself; the others go on.
 - It runs under a user id of no NAS account, without groups, and cannot gain privileges. PHP starts without the system's settings, with only the curl, mbstring, iconv, openssl and zlib extensions, and with the functions that start programs, open network sockets directly, send signals or mail, change the environment or lift the time limit disabled; files can only be opened in the plugin's own folder and the temporary one.
-- Each run has a 768 MiB memory limit set by the kernel, not only PHP's own setting, and runs under a system-call filter that refuses what could help it out of the restricted environment. Two runs at once use different user ids. The self-check (section 9.2) confirms all of this, and plugins do not run where it fails.
-- Each run may take 30 seconds, after which it is stopped with everything it started ("The plugin did not finish in time"); memory, output, file sizes and processes are limited too. At most two such runs happen at a time; the others wait.
-- Its only way out is a relay in Download Center. The relay connects only to public addresses: never to a loopback, link-local, private LAN (RFC 1918, unique local), carrier-grade NAT or reserved address, nor to the NAS's own, and only to ports 80 and 443. A name is refused when any address it resolves to is refused, and the address checked is the one connected to. Each run may open 30 connections and move 16 MiB in all. The relay uses the proxy that the proxy settings choose for a regular user's download of that address, never falling back to a direct connection; with a SOCKS5 proxy that resolves names itself (remote DNS), only literal addresses and `localhost` can be checked; a proxy the plugin sets itself cannot be reached, nor can anything else. `https` traffic passes through as it is, so Download Center sees where it goes, not what it says.
+- Each run has a memory limit set by the kernel, not only PHP's own setting: a quarter of the NAS's memory, at least 256 and at most 768 MiB. A plugin that sets PHP's memory or time limit itself goes on with the ones it was given. It runs under a system-call filter that lets through only what PHP needs; a function that asks for something else, such as `disk_free_space`, gives `false`. Two runs at once use different user ids. The self-check (section 9.2) confirms all of this, and plugins do not run where it fails.
+- Each run may take 30 seconds, after which it is stopped with everything it started ("The plugin did not finish in time"); memory, output, file sizes and processes are limited too. At most two such runs happen at a time, one on a NAS with little memory; the others wait.
+- Its only way out is a relay in Download Center. The relay connects only to public addresses: never to a loopback, link-local, private LAN (RFC 1918, unique local), carrier-grade NAT or reserved address, nor to the NAS's own, and only to ports 80 and 443. A name is refused when any address it resolves to is refused, and the address checked is the one connected to. Each run may open 30 connections and move 16 MiB in all; a connection that is silent in both directions for 20 seconds is closed. An address with a user name or password in it is refused (`400`), one that is not allowed too (`403`). The relay uses the proxy that the proxy settings choose for a regular user's download of that address, never falling back to a direct connection; with a SOCKS5 proxy that resolves names itself (remote DNS), only literal addresses and `localhost` can be checked; a proxy the plugin sets itself cannot be reached, nor can anything else. `https` traffic passes through as it is, so Download Center sees where it goes, not what it says.
 
 ### 9.5 Results, accounts and limits
 

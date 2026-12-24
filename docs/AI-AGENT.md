@@ -60,9 +60,10 @@ The agent can also find torrents for you ("find the offline Wikipedia and downlo
 
 ## Security
 
-- The token is a password for your downloads. It never grants more than your own account, and it stops working when your account loses access to Download Center in QTS.
+- The token is a password for your downloads. It never grants more than your own account, and it stops working when your account loses access to Download Center in QTS. Disabling an account in QTS is not enough for that: take the application privilege away or revoke the token.
 - Give the agent a token of its own, so that you can see its requests (last use, address, count) and revoke it without affecting anything else.
 - The default permissions do not include **Remove tasks and delete files**. Add it only if you want the agent to delete data; the skill asks the agent to confirm with you before deleting anything.
+- A token that may read tasks may also fetch what they downloaded, through the preview. [INTEGRATION.md](INTEGRATION.md) §1.2 has the option of the API that takes this away from a token; the names and sizes of files stay visible.
 - Restrict the token to your computer's address under **Allowed source IPs** when that address is fixed.
 - Do not paste the token into the chat: everything you type goes to the agent's model provider. The setup command keeps it in a file the agent reads only through the shell.
 - The setup command contains the token, so your shell may save it in its history (`~/.bash_history`, `~/.zsh_history`). Start the command with a space (bash with `HISTCONTROL=ignorespace`, zsh with `HIST_IGNORE_SPACE`), or delete the entry afterwards (`history -d`).
@@ -88,7 +89,7 @@ Your browser needs WebMCP: Chrome with `chrome://flags/#enable-webmcp-testing` t
 | `show_in_page` | Show a download's details, or the list in one state, in the open page |
 
 - The tools use the same API as the page, with your account's rights: a regular user's agent sees and changes only that user's downloads.
-- One small change per page goes through without asking (for example adding three links). After that, every change the agent asks for is shown to you in the page first, and so is a change that adds more than 10 items, picks a folder, adds trackers of the agent's own or adds links that lead to this NAS or to addresses on your local network (also through a thunder://, flashget:// or qqdl:// link, or a magnet link's trackers, web seeds or peers). Such a question shows where the links really lead. Deleting tasks always asks. The question lists everything the agent asked for, starts on Cancel, cannot be answered by the agent and closes by itself after 5 minutes.
+- One small change per browser tab goes through without asking (for example adding three links); reloading the page gives no new one. After that, every change the agent asks for is shown to you in the page first, and so is a change that adds more than 10 items, picks a folder, adds trackers of the agent's own or adds links that lead to this NAS or to addresses on your local network (also through a thunder://, flashget:// or qqdl:// link, or a magnet link's trackers, web seeds or peers). Such a question shows where the links really lead. Deleting tasks always asks. The question lists everything the agent asked for, starts on Cancel, cannot be answered by the agent and closes by itself after 5 minutes.
 - When the switch is off, the tools answer that they are switched off, even if the browser still holds them.
 - Downloads an agent adds through the page are checked like downloads added with an access token, even in an administrator's browser: they never connect to this NAS's own or loopback addresses, whatever name the link uses, and the task details name the AI agent as the caller. Every request a tool sends is marked as the agent's by the page itself; nothing the agent passes can change that.
 - Every change the agent makes is shown at the bottom of the page, for example "AI agent paused 3 downloads".
@@ -100,8 +101,8 @@ Your browser needs WebMCP: Chrome with `chrome://flags/#enable-webmcp-testing` t
 | Symptom | Cause |
 |---|---|
 | `curl: (60) SSL certificate problem` | The NAS uses a self-signed certificate. Install a valid certificate in QTS (Let's Encrypt), or use the NAS's local `http://` address on your own network |
-| `401 token_invalid` / `token_expired` | The token was revoked, regenerated or has expired |
-| `403 insufficient_scope` | The token lacks a permission; edit it in **Settings › Access tokens** |
+| `401 token_invalid` / `token_expired` | The token was revoked, regenerated or has expired, or your account may no longer use Download Center |
+| `403 insufficient_scope` | The token lacks a permission; edit it in **Settings › Access tokens**. With the message "The token may not read the contents of files" it was created without that right |
 | `403 ip_not_allowed` | The token is restricted to other addresses |
 | The agent does not use the skill | Start a new session, or ask it to "use the download-center skill" |
 | `curl: command not found` | Install curl, or use Git Bash on Windows |

@@ -46,14 +46,17 @@ Download Station has reached the end of its life. Download Center installs next 
 
 ## Build
 
-The control daemon `dcd` is Go; the two engines `dc-bt` (libtorrent) and `dc-dl` (libcurl) are C++ built statically with Docker.
+The control daemon `dcd` is Rust; the two engines `dc-bt` (libtorrent) and `dc-dl` (libcurl) are C++. All three are built with Docker as static executables.
 
 ```sh
 sh tools/build-dcbt.sh [arch]     # libtorrent engine, cached in tools/cache/
 sh tools/build-dcdl.sh [arch]     # URL engine, reuses the toolchains and OpenSSL built above
-GO=/path/to/go sh build.sh [arch] # vet, build dcd, lint, package with qbuild into build/
-(cd daemon && go test ./...)      # unit tests
+sh tools/engines.sh record        # after building both for all architectures
+sh build.sh [arch]                # build dcd, lint, package with qbuild into build/
+sh tools/build-dcd.sh test        # the tests of dcd
 ```
+
+Working on `dcd` itself is described in [dcd/README.md](dcd/README.md).
 
 `qbuild` comes with QNAP's QDK and runs on the NAS. Releases are built on the NAS too: `sh tools/release.sh <version>` checks, builds, signs `SHA256SUMS` with the release key and uploads a draft release; pushing its tag lets the release workflow verify the files against `tools/release-key.pub` and publish them. Every release lists its changes in [CHANGELOG.md](CHANGELOG.md). The engine build scripts download every third-party source archive from its upstream site and check it against a pinned SHA-256 hash.
 
@@ -61,10 +64,11 @@ GO=/path/to/go sh build.sh [arch] # vet, build dcd, lint, package with qbuild in
 
 | Path | Contents |
 |---|---|
-| `daemon/` | Go module: `cmd/dcd` (the daemon), `internal/` (core, engines, REST API, importer, notifications, search) |
+| `dcd/` | The daemon, a Rust workspace: core, engines, REST API, importer, notifications, search, and the release tool `dctool` |
 | `dcbt/`, `dcdl/` | Engine sources and their protocol with `dcd` |
 | `shared/` | Service script, the web interface (ES5, no build step) and the Deskpane widgets (`deskpane/widgets.json`, `web/widgets/`) |
-| `tools/` | Engine build scripts |
+| `tests/` | Tests of the whole program from outside, see `tests/README.md` |
+| `tools/` | Build and release scripts |
 | `docs/` | Integration API, AI agent guide and skill, interface design notes and a clickable prototype |
 
 ## Use it lawfully
@@ -74,7 +78,7 @@ Download Center downloads whatever links, torrent files or magnet links you give
 - Download only what you have the right to download. Downloading or sharing copyrighted software, video, music or other works without permission may be illegal where you live.
 - BitTorrent uploads the pieces you have to other people while you download, and they can see your IP address.
 - You are responsible for what you download and how you use this software. As stated in the [license](LICENSE), it comes without warranty, and the authors are not liable for any damage or legal consequence arising from its use.
-- **Client identity** (Settings → Download → Torrents): by default the torrent engine reports what it is, libtorrent (for libtorrent 2.0.15 the peer ID starts with `-LT20F0-` and the User-Agent is `libtorrent/2.0.15.0`). Whether a private tracker accepts it is up to the tracker. The other choices make the engine report itself as another BitTorrent client; some private trackers forbid this and may ban accounts that do it. Leave it at "Download Center" unless you know your tracker's rules.
+- **Client identity** (Settings → Download → Torrents): by default the torrent engine reports what it is, libtorrent (for libtorrent 2.0.16 the peer ID starts with `-LT20G0-` and the User-Agent is `libtorrent/2.0.16.0`). Whether a private tracker accepts it is up to the tracker. The other choices make the engine report itself as another BitTorrent client; some private trackers forbid this and may ban accounts that do it. Leave it at "Download Center" unless you know your tracker's rules.
 - When you use a file-hosting account, the hosting service's terms of use apply.
 
 The interface shows a short version of this notice the first time each account signs in.
@@ -87,7 +91,7 @@ QNAP, QTS, Download Station, Qget, Qfile, File Station and App Center are tradem
 
 Download Center is released under the [MIT License](LICENSE).
 
-The engines are statically linked with third-party libraries (libtorrent, Boost, OpenSSL, curl, nghttp2, libssh2, zlib, JSON for Modern C++, musl and the GCC runtime), and `dcd` with Go modules (modernc.org/sqlite and its dependencies). Their licenses and notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), which is also included in every package. The installer script that QNAP's QDK adds to a `.qpkg` is QNAP's own and is licensed under the GNU GPL.
+The engines are statically linked with third-party libraries (libtorrent, Boost, OpenSSL, curl, nghttp2, libssh2, JSON for Modern C++, musl and the GCC runtime), and `dcd` with SQLite, the Rust standard library and the Rust crates it uses. Their licenses and notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), which is also included in every package. The installer script that QNAP's QDK adds to a `.qpkg` is QNAP's own and is licensed under the GNU GPL.
 
 ## Reporting a problem
 
