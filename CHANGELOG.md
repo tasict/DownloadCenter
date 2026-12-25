@@ -2,6 +2,30 @@
 
 Each release has a section here; `tools/release.sh` refuses to release a version without one, and the section becomes the GitHub release notes. Versions follow semantic versioning; a version with a suffix such as `1.1.0-beta.1` is published as a pre-release.
 
+## 2.0.1
+
+A security update. Please install it soon if you have given other programs an access token with the permission to manage notifications or settings, or if you download from SFTP servers.
+
+Security
+
+- A program with an access token for notifications could give itself more rights than the token has, by linking a chat account or by changing the key of a LINE channel that is linked already. Such a link also stayed when the token was revoked. Only the owner of a channel can link a chat account now, on the page. When a program changes a key of a channel, the chat accounts that were linked to it have to be linked again.
+- An access token that is limited to its owner's own tasks can no longer send the notifications about everybody's tasks somewhere, and an administrator's token no longer sees the channels of other accounts.
+- An access token that is limited to certain folders can no longer make another folder the one that everybody's downloads go to.
+- A download from an SFTP or SCP server that is known already stops when the server shows another host key, now also when the new key is of another type, and the message says so. Up to now such a download mostly failed with a message about encryption, but there were cases in which the new key was trusted.
+- A setting or category of a search plugin that consists of dots can no longer lead its request to another address on the same server.
+
+What you may want to do
+
+- Look at the linked accounts of your Telegram and LINE channels in Settings, Notifications & integrations, and remove those you do not know: links that were made before this update stay.
+- When a server you download from by SFTP was really given a new host key, delete its line from the file data/ssh_known_hosts in the folder of the package (as an administrator over SSH), and retry the download.
+
+For programs that use the REST API
+
+- `POST /api/v1/channels` and `PATCH /api/v1/channels/{id}` answer `pair` only to the owner of the channel with a session, not to a token.
+- `GET /api/v1/channels?all=1` and `GET /api/v1/webhooks?all=1` answer a token with the channels of its owner.
+- `scope` becomes `own` when a token that is limited to its owner's tasks creates or changes a channel.
+- `PUT /api/v1/settings` answers `403 folder_not_allowed` when a token with a list of folders sets a new `temp_dir` or `move_dir` outside of it.
+
 ## 2.0.0
 
 Download Center 2.0 has a new control program and new download engines. What you see and how other programs talk to it stay the same: your downloads, settings, accounts, access tokens and notification channels are kept when you update, and programs that use the REST API, webhooks, chat commands or the Deskpane widgets need no change. You can update from every earlier version.
