@@ -17,6 +17,7 @@ Security
 What you may want to do
 
 - Look at the linked accounts of your Telegram and LINE channels in Settings, Notifications & integrations, and remove those you do not know: links that were made before this update stay.
+- If a program with an access token for only its owner's tasks has created notification channels or webhooks for an administrator, check whether they are set to everybody's tasks. Those from before this update keep that until they are changed.
 - When a server you download from by SFTP was really given a new host key, delete its line from the file data/ssh_known_hosts in the folder of the package (as an administrator over SSH), and retry the download.
 
 For programs that use the REST API
