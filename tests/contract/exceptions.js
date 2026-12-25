@@ -158,6 +158,10 @@ module.exports = {
     'webhook test: what arrives': at(NUMBER, '/0/body/id'),
     'webhook test that fails': at(ANSWER, '/json/error'),
   },
+  isolation: {
+    "an administrator's token, own tasks: lists": without(NARROW, '//channels?all=1/1', '//channels?all=1/2', '//webhooks?all=1/0'),
+    "an administrator's token, all tasks: lists": without(NARROW, '//channels?all=1/1', '//channels?all=1/2', '//webhooks?all=1/0'),
+  },
   'every-event': {
     'while it is down: a torrent': at('without its engine a task has no speed', '/has a speed'),
     'engine.down': at(TEXT, '/event/data/error', '/webhook/body/error'),

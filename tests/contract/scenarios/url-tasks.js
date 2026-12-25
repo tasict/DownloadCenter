@@ -54,6 +54,8 @@ exports.run = async (t) => {
   await add('no scheme', { source: 'files.lan/x' });
   await add('credentials', { source: 'http://user:p%40ss@files.lan/f/26/secret.bin', start: false });
   await add('headers', { source: `${F}/f/27/headers.bin`, start: false, headers: ['X-Test: 1'] });
+  // An engine takes what was added a moment later
+  await t.until('the engine to take them all', async () => (await t.call('GET', '/tasks')).json.tasks.every((x) => x.engine));
   await t.req('list after adding', 'GET', '/tasks', quick);
 
   // Downloads that end differently
