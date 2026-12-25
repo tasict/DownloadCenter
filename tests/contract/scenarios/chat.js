@@ -88,5 +88,8 @@ exports.run = async (t) => {
   await answered(3, 5000);
   await t.sleep(500);
   await answered(9, 200);
+  // A program that knows the secret of the channel could write as anybody linked
+  await t.req('line secret by a token', 'PATCH', `/channels/${line}`, { as: await t.token('admin', { scopes: ['notify:manage'] }), json: { config: { channel_secret: 'cs' } }, pick: (j) => ({ linked: j.channel.linked }) });
+  await t.req('line links after that', 'GET', `/channels/${line}/links`, { pick: (j) => j.links.map((l) => l.chat_user) });
   t.note('line answers', told.map((x) => ({ url: x.url, auth: x.headers.authorization, body: JSON.parse(x.body) })));
 };

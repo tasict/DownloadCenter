@@ -34,6 +34,7 @@ const PAGE = '/headers/content-security-policy';
 const SEEDS = 'a private folder that is only seeded from always has the same ending';
 const COPIED = 'the engine is not root: it gets a copy of files that it cannot read, or that have pieces missing';
 const ANEW = '1.5.1 checks delivered data anew when its engine has no notes about it, in a second private folder; one that is not needed any more goes after a week';
+const NARROW = 'a token cannot get more out of a channel or the settings than it may do itself';
 const twice = (n, ...files) => at(ANEW, ...files.map((f) => `/${n}/delivered/${f}/names`), `/${n}/staging/0`, `/${n}/staging/1`);
 const back = (how, left) => ({
   [`${how}, 1.5.1 has gone on`]: [...['kept', 'back'].flatMap((n) => twice(n, 'a.bin', 'sub/b.bin', 'sub/deep/c.txt')), ...twice('chosen', 'a.bin'), ...twice('dropped')],
@@ -127,6 +128,10 @@ module.exports = {
     'with a backup that is empty': at('an empty file is no backup', '/json/0/backup_at'),
   },
   channels: {
+    'scope: all, by a token': at(NARROW, '/json/scope'),
+    'list: all, by a token': without(NARROW, '/json/1'),
+    'change: where everything goes, by a token for its own tasks': at(NARROW, '/json/scope'),
+    'operate: by a token': without(NARROW, '/json/keys/1'),
     'deliveries: failed once': at(ANSWER, '/json/deliveries/0/error'),
     'does not arrive: not found': at(ANSWER, '/json/error'),
     'off: the deliveries': at(ANSWER, '/cancelled 1 500 HTTP 500 no', '/cancelled 1 500 HTTP 500'),
@@ -142,7 +147,12 @@ module.exports = {
     'does not arrive: wrong certificate': at(TEXT, '/json/error'),
   },
   chat: {
+    'line secret by a token': at(NARROW, '/json/linked'),
+    'line links after that': without(NARROW, '/json/0'),
     'line answers': without('an event of LINE that is older than ten minutes is not done', '/2'),
+  },
+  settings: {
+    'a narrow token: another folder': at(NARROW, '*'),
   },
   'events-and-webhooks': {
     'webhook test: what arrives': at(NUMBER, '/0/body/id'),

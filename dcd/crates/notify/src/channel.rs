@@ -83,6 +83,8 @@ pub(crate) struct Rules<'a> {
     pub kind: Option<&'a Kind>,
     /// Its owner is an administrator.
     pub admin: bool,
+    /// Whoever changes it for the owner sees the tasks of everybody.
+    pub sees_all: bool,
     pub is_new: bool,
     /// The fields that have a secret already.
     pub secrets: &'a [String],
@@ -233,7 +235,8 @@ impl Channel {
         if let Some(scope) = input.scope {
             self.scope = scope;
         }
-        if self.scope != "all" || !rules.admin {
+        // Also when something else is changed, which can be where it goes
+        if self.scope != "all" || !rules.sees_all {
             self.scope = "own".to_owned();
         }
         if let Some(template) = input.template {

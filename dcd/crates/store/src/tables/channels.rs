@@ -425,6 +425,11 @@ impl Batch {
         })
     }
 
+    pub fn delete_links_of(&mut self, channel_id: impl Into<String>) -> Op {
+        let id = channel_id.into();
+        self.push(move |db| db.change("DELETE FROM chat_links WHERE channel_id = ?1", [id]))
+    }
+
     /// Fails with [`Error::Exists`](crate::Error::Exists) when the code is in
     /// use.
     pub fn add_pair_code(&mut self, row: PairCodeRow) -> Op {

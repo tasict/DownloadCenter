@@ -7,7 +7,7 @@ use dcd_compat::encoding::hex;
 use ring::hmac;
 
 use super::*;
-use crate::Unheard;
+use crate::{ChannelInput, Unheard};
 
 /// A bot with these updates, each given once: those before the offset are gone.
 struct Bot {
@@ -443,6 +443,55 @@ async fn line_answers() {
     assert_eq!(asked.path(), "/v2/bot/message/reply");
     assert_eq!(asked.header("authorization"), Some("Bearer ACCESS"));
     assert_eq!(body(asked)["replyToken"], "R");
+}
+
+/// Whoever knows the secret of a channel can write as anybody linked to it. A
+/// program that sets one is to have no more rights by that than its token has.
+#[tokio::test]
+async fn a_secret_set_by_a_program_ends_the_links() {
+    let world = World::new().await;
+    let address = "https://nas.example".to_owned();
+    world
+        .tasks
+        .change(|settings| settings.external_url = address);
+    let (page, token) = (
+        person("carol"),
+        Principal::pretend("carol", true, Kind::Token).with_scopes([Scope::NotifyManage]),
+    );
+    let notifications = world.notifications();
+    let change = async |by: &Principal, id: &str, config: Value| {
+        let mut input = ChannelInput::default();
+        let text = json!({ "config": config }).to_string();
+        decode(text.as_bytes(), &mut input).unwrap();
+        notifications.change(by, id, None, input).await.unwrap();
+        notifications.links(&page, id).await.unwrap().len()
+    };
+    let id = world.line().await;
+    world.link(&id, "U7", "carol", &["tasks:read"]).await;
+    // Neither by its owner in person, nor by what is no secret
+    assert_eq!(
+        change(&page, &id, json!({ "channel_secret": "S" })).await,
+        1
+    );
+    assert_eq!(change(&token, &id, json!({ "to": "U2" })).await, 1);
+    let code = notifications.pair(&page, &id, &[]).await.unwrap().code;
+
+    assert_eq!(
+        change(&token, &id, json!({ "channel_secret": "S" })).await,
+        0
+    );
+    assert_eq!(notifications.link(&id, "U7", &code).await.unwrap(), None);
+    world
+        .hears(&id, &[line_event("a", world.now(), "/list")])
+        .await;
+    let [reply] = &world.replies(1).await[..] else {
+        panic!("{:?}", world.bodies());
+    };
+    assert!(reply.contains("/link"), "{reply}");
+
+    let bot = world.telegram("carol", |_| {}).await;
+    world.link(&bot, "7", "carol", &["tasks:read"]).await;
+    assert_eq!(change(&token, &bot, json!({ "bot_token": "9:z" })).await, 0);
 }
 
 /// What is sent again is done once.

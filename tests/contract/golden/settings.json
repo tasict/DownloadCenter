@@ -1214,6 +1214,83 @@
    }
   }
  },
+ "before a narrow token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "temp_dir": "Download"
+   }
+  }
+ },
+ "a narrow token: something else": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "http.max_num": 13
+   }
+  }
+ },
+ "a narrow token: its folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "move_dir": "Media"
+   }
+  }
+ },
+ "a narrow token: the folder that is set": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {}
+  }
+ },
+ "a narrow token: another folder": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "temp_dir": "Public"
+   }
+  }
+ },
+ "after a narrow token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "changed": {
+    "move_dir": "",
+    "temp_dir": "Media"
+   }
+  }
+ },
  "after a restart: changed": {},
  "the file of secrets is closed": "600",
  "make a folder in a read-only one": {

@@ -2072,6 +2072,32 @@
    "alice"
   ]
  },
+ "change: where everything goes, by a token for its own tasks": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "scope": "all"
+  }
+ },
+ "operate: by a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "keys": [
+    "channel",
+    "pair"
+   ],
+   "operate": true
+  }
+ },
  "remove: by alice": {
   "status": 404,
   "headers": {

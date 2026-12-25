@@ -12,7 +12,7 @@ use dcd_core::{AccountChoice, Added, Asked, Choices, Error as CoreError, Refused
 use dcd_torrent::{InvalidTorrent, Torrent};
 use serde::Serialize;
 
-use super::{Backend, looking, may_use, who};
+use super::{Backend, looking, may_use, not_allowed, who};
 
 /// The most links in one request.
 const LINKS: usize = 500;
@@ -140,10 +140,7 @@ pub(super) async fn check_folders(
     };
     match looking(look).await? {
         true => Ok(()),
-        false => {
-            let message = "The token may not use this folder";
-            Err(Error::new(403, "folder_not_allowed", message))
-        }
+        false => Err(not_allowed()),
     }
 }
 

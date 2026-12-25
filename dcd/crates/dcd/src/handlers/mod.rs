@@ -95,6 +95,11 @@ fn may_use(files: &Files, by: &Principal, folder: &Path) -> bool {
     allowed.is_empty() || allowed.iter().any(holds)
 }
 
+fn not_allowed() -> Error {
+    let message = "The token may not use this folder";
+    Error::new(403, "folder_not_allowed", message)
+}
+
 /// Runs what looks at the disks where that holds nobody up.
 async fn looking<T: Send + 'static>(look: impl FnOnce() -> T + Send + 'static) -> Result<T, Error> {
     spawn_blocking(look).await.map_err(|_| Error::internal())

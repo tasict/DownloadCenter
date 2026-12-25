@@ -304,6 +304,33 @@ async fn whose() {
     assert_eq!(gone(&alice).await, Err(Refused::NotFound));
 }
 
+/// Everybody's channels are for an administrator at the page, and everybody's
+/// tasks for whoever sees them.
+#[tokio::test]
+async fn what_a_program_of_an_administrator_gets() {
+    let world = World::new().await;
+    world.webhook(|_| {}).await;
+    let hook = json!({ "service": "webhook", "url": "http://h/", "scope": "all" });
+    world.add(&person("alice"), hook.clone()).await.unwrap();
+    let token = Principal::pretend("carol", true, Kind::Token);
+    assert_eq!(world.list(&token, true).await.len(), 1);
+    assert_eq!(world.list(&person("carol"), true).await.len(), 2);
+
+    let narrow = token.clone().with_own_tasks();
+    assert_eq!(
+        world.add(&token, hook.clone()).await.unwrap()["scope"],
+        "all"
+    );
+    let made = world.add(&narrow, hook.clone()).await.unwrap();
+    assert_eq!(made["scope"], "own");
+    // Nor can it have those of a channel that is there sent somewhere else
+    let made = world.add(&person("carol"), hook).await.unwrap();
+    assert_eq!(made["scope"], "all");
+    let elsewhere = json!({ "url": "http://elsewhere/" });
+    let changed = world.change(&narrow, id_of(&made), elsewhere).await;
+    assert_eq!(changed.unwrap()["scope"], "own");
+}
+
 /// Taking commands begins with a code, and its end makes that void.
 #[tokio::test]
 async fn codes_come_with_operating() {
@@ -328,6 +355,27 @@ async fn codes_come_with_operating() {
     assert_eq!(pairs, [false, true, false]);
     let late = world.notifications().link(&id, "1", &code).await;
     assert_eq!(late.unwrap(), None);
+
+    // A program has the channel as well, but a code is for the account in person:
+    // whoever sends it acts with more than the token may do
+    let token = Principal::pretend("alice", false, Kind::Token);
+    let made = world.notifications().add(&token, input(&bot), None).await;
+    let made = made.unwrap();
+    assert!(made.pair.is_none() && view(&made.channel)["operate"] == true);
+    let id = made.channel.id;
+    for (by, operate, has_code) in [
+        (&token, false, false),
+        (&token, true, false),
+        (&alice, false, false),
+        // Nor does an administrator get one for somebody else
+        (&person("carol"), true, false),
+        (&alice, false, false),
+        (&alice, true, true),
+    ] {
+        let change = input(&json!({ "operate": operate }));
+        let changed = world.notifications().change(by, &id, None, change).await;
+        assert_eq!(changed.unwrap().pair.is_some(), has_code, "{:?}", by.kind());
+    }
 
     // Whoever may do nothing has the channel, but no code
     let nobody =

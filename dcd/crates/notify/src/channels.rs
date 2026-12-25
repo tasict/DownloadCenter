@@ -96,7 +96,7 @@ pub struct Made {
     pub channel: ChannelView,
     /// The key that a new webhook is signed with. It is not shown again.
     pub secret: Option<String>,
-    /// For whoever may write to it from now on.
+    /// For its owner, who may write to it from now on.
     pub pair: Option<Pair>,
 }
 
@@ -147,14 +147,14 @@ pub struct AdapterView {
 /// For the routes under `/channels`, and under `/webhooks` with that `service`:
 /// then there are no others.
 impl Notifications {
-    /// `everybody`: also those of others, for an administrator.
+    /// `everybody`: also those of others, for an administrator with a session.
     pub async fn list(
         &self,
         by: &Principal,
         service: Option<&str>,
         everybody: bool,
     ) -> Result<Vec<ChannelView>, Refused> {
-        let everybody = everybody && by.is_admin();
+        let everybody = everybody && reaches_all(by);
         let is_meant = |channel: &Channel| {
             (everybody || channel.owner == by.user())
                 && service.is_none_or(|service| channel.service == service)
@@ -206,7 +206,7 @@ impl Notifications {
         }
         let id = random_id("ch_", 10).map_err(Trouble::from)?;
         let channel = Channel::new(id, by.user(), service, self.now());
-        self.put(channel, input, by, true).await
+        self.put(channel, input, by, by, true).await
     }
 
     pub async fn change(
@@ -226,15 +226,22 @@ impl Notifications {
             }
             _ => None,
         };
-        self.put(channel, input, owner.as_ref().unwrap_or(by), false)
+        self.put(channel, input, by, owner.as_ref().unwrap_or(by), false)
             .await
     }
 
     /// Changes a channel for its owner and stores it.
+    ///
+    /// A chat account that is linked to it acts with rights of its own, not
+    /// with those of the token that made or changed the channel, and goes on
+    /// when that is revoked. So a program gets no code, and when it changes a
+    /// secret, by which the chat service or its messages are known, whoever is
+    /// linked has to do that again.
     async fn put(
         &self,
         mut channel: Channel,
         input: ChannelInput,
+        by: &Principal,
         owner: &Principal,
         is_new: bool,
     ) -> Result<Made, Refused> {
@@ -251,6 +258,7 @@ impl Notifications {
         let rules = Rules {
             kind: kind.as_ref(),
             admin: owner.is_admin(),
+            sees_all: owner.sees_all(),
             is_new,
             secrets: &stored,
             is_public: self.public_base().is_some(),
@@ -261,19 +269,24 @@ impl Notifications {
             secrets.insert("secret".to_owned(), new_secret()?);
         }
         let shown = secrets.get("secret").filter(|_| is_webhook).cloned();
+        let links_end = !is_new && !secrets.is_empty() && by.session().is_none();
         let row = channel.clone().into_row().map_err(Trouble::from)?;
         let mut batch = Batch::new();
         batch.put_channel(row);
+        if links_end {
+            batch.delete_links_of(&id);
+        }
         for (field, secret) in secrets {
             batch.set_secret(secret_key(&id, &field), secret);
         }
-        if was_operating && !channel.operate {
+        if links_end || was_operating && !channel.operate {
             batch.delete_pair_codes_of(&id);
         }
         self.0.store.write(batch).await?;
-        let pair = if channel.operate && !was_operating {
+        let in_person = by.session().is_some() && channel.owner == by.user();
+        let pair = if channel.operate && !was_operating && in_person {
             // Somebody who may do nothing gets none, but has the channel
-            self.new_pair(&channel, owner, &[]).await.ok()
+            self.new_pair(&channel, by, &[]).await.ok()
         } else {
             None
         };
@@ -420,9 +433,8 @@ impl Notifications {
         id: &str,
         service: Option<&str>,
     ) -> Result<Channel, Refused> {
-        let reaches_all = by.is_admin() && by.session().is_some();
         let is_own = |channel: &Channel| {
-            (channel.owner == by.user() || reaches_all)
+            (channel.owner == by.user() || reaches_all(by))
                 && service.is_none_or(|service| channel.service == service)
         };
         let channel = self.channel(id).await?.filter(is_own);
@@ -439,6 +451,12 @@ impl Notifications {
         let rows = self.0.store.read(|db| db.channels()).await?;
         Ok(rows.into_iter().map(Channel::from_row).collect())
     }
+}
+
+/// Whether it is an administrator who has a hand in everybody's channels:
+/// a token only has those of its owner.
+fn reaches_all(by: &Principal) -> bool {
+    by.is_admin() && by.session().is_some()
 }
 
 /// The fields of a channel that have a secret, in the order of the service.

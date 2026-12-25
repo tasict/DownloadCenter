@@ -23,7 +23,7 @@ If the owner is deleted in QTS or loses the Download Center application privileg
 | `name` | Owner-chosen label ("Home Assistant", "Discord bot"), at most 100 characters |
 | `scopes` | See 1.2 |
 | `tasks` | `own` (default) or `all` (admin owners only) |
-| `folders` | Admin owners only: optional allowlist of save/move folders; adding a task elsewhere fails with `folder_not_allowed`. Regular users' tasks always go to their home `Download` folder |
+| `folders` | Admin owners only: optional allowlist of save/move folders; adding a task elsewhere, or making another folder the default one with `PUT /settings`, fails with `folder_not_allowed`. Regular users' tasks always go to their home `Download` folder |
 | `sources` | Optional subset of `url`, `torrent`, `magnet` |
 | `ip_allow` | Optional list of IPs/CIDRs. From any other address the token answers `403 ip_not_allowed` |
 | `no_file_content` | `true`: the token may not read the contents of files (see 1.2). Left out when it is off |
@@ -403,7 +403,7 @@ Notification and chat control are the same channel. Each channel has an `operate
 
 ### 5.2 Linking a chat account
 
-Channels with `operate` on map a chat user to a QTS account by pairing, per channel: the user clicks "Link my account" in the UI, gets a 6-digit code valid for 10 minutes, and sends `/link 482913` to the bot. The chat user id is then bound to that QTS account with the scopes chosen at pairing time. Messages from unlinked chat users get only the `/link` instruction.
+Channels with `operate` on map a chat user to a QTS account by pairing, per channel: the user clicks "Link my account" in the UI, gets a 6-digit code valid for 10 minutes, and sends `/link 482913` to the bot. The chat user id is then bound to that QTS account with the scopes chosen at pairing time. The link has rights of its own and outlives every token, so only the owner in person gets a code, never a program with a token; and when such a program changes a secret of a channel (a bot token, a channel secret), its linked accounts and unused codes are removed and have to be linked again. Messages from unlinked chat users get only the `/link` instruction.
 
 ## 6. Built-in channels
 
@@ -425,9 +425,9 @@ Scope `notify:manage`. A caller has its own channels; an administrator also reac
 
 | Method & path | Answers |
 |---|---|
-| `GET /channels` | `channels`, `services` (what can be added, with the fields to ask for), `events` (the types to choose from) and `adapters`. `?all=1`: every account's channels, administrators only |
-| `POST /channels` | `channel`; for a webhook also `secret` (this once) and the same channel as `webhook`; with `operate` on also `pair` |
-| `PATCH /channels/{id}` | `channel`, and `pair` when this switched `operate` on. Fields left out stay; `service` cannot be changed |
+| `GET /channels` | `channels`, `services` (what can be added, with the fields to ask for), `events` (the types to choose from) and `adapters`. `?all=1`: every account's channels, for administrators with a QTS session; a token gets its owner's |
+| `POST /channels` | `channel`; for a webhook also `secret` (this once) and the same channel as `webhook`; with `operate` on, and with a QTS session, also `pair` |
+| `PATCH /channels/{id}` | `channel`, and `pair` when this switched `operate` on and the owner did it with a QTS session. Fields left out stay; `service` cannot be changed |
 | `DELETE /channels/{id}` | `{"ok": true}`; its deliveries and linked chat accounts go with it |
 | `POST /channels/{id}/test` | Sends the test message now: `{"ok": true, "error": ""}` or `{"ok": false, "error": "HTTP 500 …"}`, both with status 200. The beginning of the server's answer is only repeated when the address is a public one |
 | `GET /channels/{id}/deliveries` | `deliveries`, the newest 50 (see 6.3) |
@@ -442,7 +442,7 @@ Scope `notify:manage`. A caller has its own channels; an administrator also reac
 | `config` | yes | The service's fields by key (6.2). Only the keys sent are changed. Answers never have secrets in it |
 | `secret_fields_set` | — | The keys of the secrets that are stored. An empty secret in `config` keeps the stored one |
 | `events` | yes | Types from section 3, or `"*"` for all; unknown ones are dropped. Left out when created: `task.completed`, `task.failed`, `disk.low`; `[]`: none |
-| `scope` | yes | `own`, or `all`: every account's tasks (administrators; for others it stays `own`) |
+| `scope` | yes | `own`, or `all`: every account's tasks (administrators; for others it stays `own`). A token that is limited to its owner's tasks cannot have `all` either, and a channel it changes becomes `own` |
 | `operate` | yes | Commands are accepted (5.1); stays `false` for a service that cannot |
 | `quiet` | yes | `"22:00-07:00"` in the NAS's time, or `""`. What happens in these hours is sent when they end |
 | `digest` | yes | Minutes, 0 to 1440 (values outside are moved into it); 0 sends every event on its own |

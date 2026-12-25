@@ -1,12 +1,12 @@
 //! The settings, the timetable, and trying a proxy or the port for peers.
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
 use dcd_api::{Answer, Api, Call, Daemon, EngineKind, Error, Object, routes};
-use dcd_auth::Admin;
+use dcd_auth::{Admin, Principal};
 use dcd_compat::json;
 use dcd_compat::json_fields;
 use dcd_core::{Days, Files, Settings, Snapshot};
@@ -14,7 +14,7 @@ use dcd_net::{Caller, Proxy, ProxyKind, Purpose, Request};
 use serde::Serialize;
 use serde_json::Value;
 
-use super::{Backend, looking};
+use super::{Backend, looking, may_use, not_allowed};
 
 /// The ports the official package has unless it was told otherwise.
 const OFFICIAL_PORTS: std::ops::RangeInclusive<i64> = 6881..=6889;
@@ -130,26 +130,39 @@ async fn get(own: &Backend, by: Admin<'_>, _: &mut Call) -> Result<Answer, Error
 async fn change(own: &Backend, by: Admin<'_>, call: &mut Call) -> Result<Answer, Error> {
     let body = call.bytes(LARGEST).await?;
     let before = own.snapshot().settings.clone();
-    let (files, user) = (own.files().clone(), by.user().to_owned());
+    let (files, by_whom) = (own.files().clone(), Principal::clone(&by));
     let merge = move || -> Result<_, Error> {
+        let user = by_whom.user();
         let mut settings = Settings::clone(&before);
         // A request names folders the way it sees them
-        show_folders(&files, &user, &mut settings);
+        show_folders(&files, user, &mut settings);
+        let shown = [settings.temp_dir.clone(), settings.move_dir.clone()];
         let passwords = settings.merge(&body);
         let passwords = passwords.map_err(|error| bad_request(error.to_string()))?;
+        let is_same = [settings.temp_dir == shown[0], settings.move_dir == shown[1]];
         settings.temp_dir = find(
             &files,
-            &user,
+            user,
             &settings.temp_dir,
             "Temporary location folder not found",
         )?;
         if !settings.move_dir.is_empty() {
             settings.move_dir = find(
                 &files,
-                &user,
+                user,
                 &settings.move_dir,
                 "“Move to when finished” folder not found",
             )?;
+        }
+        // Everybody's downloads go there. What stays as it is can be elsewhere
+        for (is_same, folder, before) in [
+            (is_same[0], &settings.temp_dir, &before.temp_dir),
+            (is_same[1], &settings.move_dir, &before.move_dir),
+        ] {
+            let is_new = !is_same && !folder.is_empty() && folder != before;
+            if is_new && !may_use(&files, &by_whom, Path::new(folder)) {
+                return Err(not_allowed());
+            }
         }
         Ok((settings, passwords))
     };

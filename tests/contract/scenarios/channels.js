@@ -101,6 +101,12 @@ exports.run = async (t) => {
   await t.req('list: of alice, all asked for', 'GET', '/channels?all=1', { as: 'alice', pick: (j) => j.channels.map((x) => [x.service, x.owner]) });
   await t.req('list: all, by an administrator', 'GET', '/channels?all=1', { pick: (j) => [...new Set(j.channels.map((x) => x.owner))].sort() });
   await t.req('list: all, by a token', 'GET', '/channels?all=1', { as: await t.token('admin', { scopes: ['notify:manage'] }), pick: (j) => [...new Set(j.channels.map((x) => x.owner))].sort() });
+  // What a token can make of its owner's channels
+  const program = await t.token('admin', { scopes: ['notify:manage', 'tasks:read'] }), own = await t.token('admin', { scopes: ['notify:manage'], tasks: 'own' });
+  const whole = (await t.call('POST', '/webhooks', { json: { name: 'Whole', url: `${H}/whole`, events: [], scope: 'all' } })).json.webhook.id;
+  await t.req('change: where everything goes, by a token for its own tasks', 'PATCH', `/webhooks/${whole}`, { as: own, json: { url: `${H}/elsewhere` }, pick: (j) => ({ scope: j.channel.scope }) });
+  await t.call('DELETE', `/webhooks/${whole}`);
+  await create('operate: by a token', { service: 'telegram', config: { bot_token: '8:y' }, events: [], operate: true }, { as: program, pick: (j) => ({ keys: Object.keys(j), operate: j.channel.operate }) });
   await t.req('remove: by alice', 'DELETE', `/channels/${c}`, { as: 'alice' });
   await t.req('remove', 'DELETE', `/channels/${c}`);
   await t.req('remove: again', 'DELETE', `/channels/${c}`);

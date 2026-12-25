@@ -1267,6 +1267,28 @@
    "ok": true
   }
  },
+ "line secret by a token": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": {
+   "linked": 1
+  }
+ },
+ "line links after that": {
+  "status": 200,
+  "headers": {
+   "cache-control": "no-store",
+   "content-type": "application/json; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "json": [
+   "Uabc"
+  ]
+ },
  "line answers": [
   {
    "url": "/v2/bot/message/reply",

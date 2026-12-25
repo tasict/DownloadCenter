@@ -103,6 +103,14 @@ exports.run = async (t) => {
   await put('fields only the answer has', { v4_takeover: true, torrent: { engine: 'x' } });
   await put('by a token', { http: { max_num: 12 } }, { as: await t.token('admin', { scopes: ['settings:write'] }) });
   await t.req('by a regular user', 'PUT', '/settings', { as: 'alice', json: {} });
+  // A token that is limited to a folder
+  await put('before a narrow token', { temp_dir: 'Download', move_dir: '' });
+  const narrow = { as: await t.token('admin', { scopes: ['settings:write'], folders: ['Media'] }) };
+  await put('a narrow token: something else', { http: { max_num: 13 } }, narrow);
+  await put('a narrow token: its folder', { move_dir: 'Media' }, narrow);
+  await put('a narrow token: the folder that is set', { temp_dir: 'Download', move_dir: 'Media' }, narrow);
+  await put('a narrow token: another folder', { temp_dir: 'Public' }, narrow);
+  await put('after a narrow token', { temp_dir: 'Media', move_dir: '' });
   await t.dcd.stop(); await t.dcd.start();
   t.note('after a restart: changed', changes(now, (await t.call('GET', '/settings')).json.settings));
   t.note('the file of secrets is closed', (fs.statSync(`${t.dcd.data}/dc.db`).mode & 0o777).toString(8));
