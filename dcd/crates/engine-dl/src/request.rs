@@ -335,8 +335,8 @@ impl Task {
     }
 
     /// Hands a request to dc-dl, for SFTP and SCP with the keys the server may
-    /// show. When none of the type it showed is known, that one is trusted from
-    /// now on, and the request sent again: nothing but the key was exchanged.
+    /// show. When none is known, the one it showed is trusted from now on, and
+    /// the request sent again: nothing but the key was exchanged.
     async fn hand_over(&self, ask: &Ask) -> Result<Transfer, Failure> {
         let (sidecar, share) = (&self.tools.sidecar, &self.share);
         if !is_ssh(&ask.url) {
@@ -347,15 +347,41 @@ impl Task {
         let hosts = &self.tools.hosts;
         let mut ask = ask.clone();
         ask.host_keys = hosts.keys(&host).await;
-        match sidecar.transfer(&ask, share).await {
-            Err(failure) => {
-                let Some(Remedy::Key(shown)) = failure.remedy.as_deref() else {
-                    return Err(failure);
-                };
-                ask.host_keys = hosts.learn(&host, shown).await;
-                sidecar.transfer(&ask, share).await
+        let failure = match sidecar.transfer(&ask, share).await {
+            Err(failure) => failure,
+            done => return done,
+        };
+        let keys = match failure.remedy.as_deref() {
+            Some(Remedy::Key(shown)) => hosts.learn(&host, shown).await,
+            Some(Remedy::NoHandshake) if !ask.host_keys.is_empty() => {
+                self.keys_still_there(&ask, &failure).await?
             }
-            done => done,
+            _ => return Err(failure),
+        };
+        if keys == ask.host_keys {
+            return Err(failure);
+        }
+        ask.host_keys = keys;
+        sidecar.transfer(&ask, share).await
+    }
+
+    /// Those of the known keys that the server still has. dc-dl asks for the type
+    /// of the first one only, so a server without that does not even show
+    /// another. It does when it hears of none; then dc-dl ends the connection.
+    async fn keys_still_there(&self, ask: &Ask, failure: &Failure) -> Result<Vec<String>, Failure> {
+        let mut any = ask.clone();
+        any.host_keys = Vec::new();
+        let shown = match self.tools.sidecar.transfer(&any, &self.share).await {
+            Err(other) => match other.remedy.as_deref() {
+                Some(Remedy::Key(shown)) => shown.line(),
+                // It was not about the key
+                _ => return Err(failure.clone()),
+            },
+            Ok(_) => return Err(failure.clone()),
+        };
+        match ask.host_keys.contains(&shown) {
+            true => Ok(vec![shown]),
+            false => Err(Failure::changed_key()),
         }
     }
 }

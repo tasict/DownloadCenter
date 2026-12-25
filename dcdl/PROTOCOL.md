@@ -446,12 +446,17 @@ only one to read and write it. `dc-dl` never sees the file.
    fails.
 5. None of that type known: `end` with `host_key`, `known` false, and the key. dcd
    takes the lock of the file, reads it again, and looks the host up once more, under
-   its own spelling and under `name`. It adds the key if there still is none of that
-   type. Then it sends the transfer again, with the key in `host_keys`. When there is
-   one now, because another task was faster or the entry has the spelling of `name`,
-   dcd compares, with the outcome of 3 or 4.
+   its own spelling and under `name`. It adds the key only if there still is none at
+   all: a host that is known is never trusted with another key, whatever its type.
+   Then it sends the transfer again, with the keys there are now, if they are not
+   those it had sent before; else the task fails as in 4.
 6. `known` false for a key that was in `host_keys` breaks the rules. It is never
    answered with another try.
+7. The handshake fails (curl code 2) though `host_keys` had keys: the server may have
+   no key of the type of the first one, which is the only one libcurl asks for. dcd
+   sends the transfer once more without keys, only to hear which key the server shows
+   (5; nothing is added). Is it one of the known ones, the transfer is sent with that
+   one alone. If not, the task fails as in 4.
 
 The first connection to a host thus costs a second handshake, once.
 
@@ -506,7 +511,7 @@ hashed names (`|1|salt|hash`). All matching keys are sent. Comments and markers
 - Only the type of the first key is asked for. A wrong RSA key before the right
   Ed25519 key means "changed".
 - A server that has no key of that type any more fails in the handshake (curl code 2,
-  "Unable to exchange encryption keys"), not as "changed".
+  "Unable to exchange encryption keys"), not as "changed". See 7.
 - A connection that is kept is used again without another check.
 - A host key of a type libcurl does not know is refused with curl code 60.
 

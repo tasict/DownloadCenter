@@ -43,6 +43,7 @@ Download Station has reached the end of its life. Download Center installs next 
 - In **Settings → Access tokens → Add from other apps**, drag the "Add to Download Center" bookmarklet to your bookmarks bar, or let your browser open magnet links with Download Center (over HTTPS).
 - Add a Telegram or LINE bot in **Settings → Notifications & integrations** and send it links.
 - Scripts and other programs can use the REST API with an access token ([docs/INTEGRATION.md](docs/INTEGRATION.md)).
+- An SFTP or SCP server is recognised by its host key from the first download on. When it shows another key later, the download stops. If the server really was given a new key, delete its line from `data/ssh_known_hosts` in the folder of the package (as an administrator over SSH) and retry the download.
 
 ## Build
 

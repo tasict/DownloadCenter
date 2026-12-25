@@ -46,8 +46,11 @@ pub(crate) struct Failure {
 pub(crate) enum Remedy {
     /// The certificate whose issuer the server did not send.
     Issuer(MissingIssuer),
-    /// The key of a server of which none is known.
+    /// A key of a server that is not one of those that were sent.
     Key(HostKey),
+    /// Server and dc-dl have found nothing in common, which can be the type of
+    /// the host key.
+    NoHandshake,
     /// An HTTP proxy did not open a tunnel.
     NoTunnel,
 }
@@ -93,6 +96,10 @@ impl Failure {
             code::UNKNOWN,
             "The download stopped because of an internal error",
         )
+    }
+
+    pub fn changed_key() -> Failure {
+        Failure::new(code::HOST_KEY, "the server's host key changed")
     }
 
     pub fn status(status: u16) -> Failure {
@@ -141,14 +148,18 @@ impl Failure {
             Outcome::Blocked => Failure::new(code::UNKNOWN, "address is not allowed"),
             Outcome::HostKey(shown) => Failure {
                 remedy: (!shown.known).then(|| Box::new(Remedy::Key(shown.clone()))),
-                ..Failure::new(code::HOST_KEY, "the server's host key changed")
+                ..Failure::changed_key()
             },
             Outcome::Certificate(refused) => Failure {
                 remedy: refused.issuer.clone().map(|i| Box::new(Remedy::Issuer(i))),
                 ..certificate(server, refused)
             },
             Outcome::Curl(error) => Failure {
-                remedy: (error.connect_status >= 300).then(|| Box::new(Remedy::NoTunnel)),
+                remedy: match error.code {
+                    _ if error.connect_status >= 300 => Some(Box::new(Remedy::NoTunnel)),
+                    NOT_BEGUN => Some(Box::new(Remedy::NoHandshake)),
+                    _ => None,
+                },
                 ..curl(error.code, &error.text, server)
             },
             Outcome::Write(number) => {
@@ -161,6 +172,8 @@ impl Failure {
     }
 }
 
+/// libcurl's number for an SSH session that was not established.
+const NOT_BEGUN: u16 = 2;
 /// libcurl's number for a certificate, or for a host key of a kind it does not
 /// know.
 const CERTIFICATE: u16 = 60;

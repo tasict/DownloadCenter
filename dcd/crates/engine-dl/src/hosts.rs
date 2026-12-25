@@ -1,7 +1,7 @@
 //! The keys by which servers of SFTP and SCP are known again: `ssh_known_hosts`
 //! in the data folder, in the format of OpenSSH. A server that is met for the
 //! first time is trusted, and its key written down; one that shows another key
-//! of the same type later is not.
+//! later is not, whatever its type.
 //!
 //! dc-dl compares the keys, but never sees the file: it is sent the keys of the
 //! host with each transfer. Versions up to 1.5 had libcurl read and write the
@@ -187,9 +187,9 @@ impl KnownHosts {
             .await
     }
 
-    /// The keys a host may show now that it has shown one of a type of which
-    /// there was none. It is written down when there still is none, also not
-    /// under the name that libcurl looked for.
+    /// The keys a host may show now that it has shown one that was not known. It
+    /// is written down when there still is none at all, also not under the name
+    /// that libcurl looked for.
     pub async fn learn(&self, host: &Host, shown: &HostKey) -> Vec<String> {
         let (host, shown) = (host.clone(), shown.clone());
         self.ask(move |keeper| keeper.learn(&host, &shown)).await
@@ -208,8 +208,7 @@ impl Keeper {
         let _alone = self.adding.lock().unwrap_or_else(PoisonError::into_inner);
         let names = host.names(Some(&shown.name));
         let mut keys = keys_in(&read(&self.path), &names);
-        let kind = |key: &String| key.split(' ').next() == Some(&shown.kind);
-        if keys.iter().any(kind) {
+        if !keys.is_empty() {
             return keys;
         }
         keys.push(shown.line());

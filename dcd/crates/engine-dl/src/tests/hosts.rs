@@ -119,6 +119,9 @@ fn learning() {
             let keys = hosts.learn(&host(url), &shown(name, &two)).await;
             assert_eq!(keys, std::slice::from_ref(&one), "{url}");
         }
+        // Of whatever type
+        let keys = hosts.learn(&new, &shown("NAS.example", ELLIPTIC)).await;
+        assert_eq!(keys, std::slice::from_ref(&one));
         assert_eq!(text(), format!("NAS.example {one}\n"));
 
         // Another port, after a line without an end
@@ -189,6 +192,84 @@ fn a_server_is_known_again() {
             assert!(!dir.join(id).exists());
         }
         assert_eq!(fs::read_to_string(&known).unwrap(), line);
+        Some(())
+    });
+}
+
+/// A key of the type a server does not have.
+const ELLIPTIC: &str = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFOCUiFsPZ1dQ5pObY4p9SM/EfOyRRTVtgqgttSSNKtBwyvOoV++XW0uqjakZFLxJUzDcehENx4lH/uuxYrlmak=";
+
+/// A server that was known by a key of another type is not met for the first
+/// time: it is refused, and one that still has one of its keys is not.
+#[test]
+fn another_type_of_key() {
+    run(async {
+        let data = noise(300_000, 91);
+        let ssh = Ssh::start(data.clone(), Silent::Never).await;
+        for (id, also, is_known) in [("one", None, false), ("two", Some(host_key(3)), true)] {
+            let home = Scratch::new();
+            let known = home.join("ssh_known_hosts");
+            let name = format!("[127.0.0.1]:{}", ssh.at.port());
+            let mut text = format!("{name} {ELLIPTIC}\n");
+            if let Some(key) = also {
+                text += &format!("{name} {key}\n");
+            }
+            fs::write(&known, &text).unwrap();
+            let rig = Rig::start(Setup {
+                home: Some(home),
+                ..Setup::default()
+            })
+            .await?;
+            let dir = Scratch::new();
+            rig.run(Add {
+                user: "u".into(),
+                password: "p".into(),
+                out: id.into(),
+                ..add(id, ssh.url("sftp"), &dir)
+            })
+            .await;
+            if is_known {
+                rig.complete(id).await;
+                check(dir.join(id), &data);
+            } else {
+                let expected = (
+                    code::HOST_KEY.into(),
+                    "the server's host key changed".into(),
+                );
+                assert_eq!(rig.error(id).await, expected);
+                assert!(!dir.join(id).exists());
+            }
+            assert_eq!(fs::read_to_string(&known).unwrap(), text);
+        }
+        Some(())
+    });
+}
+
+/// Whatever dc-dl says about a key it does not know: once one is recorded no
+/// other is trusted.
+#[test]
+fn nothing_is_learned_beside_a_known_key() {
+    run(async {
+        let new = host_key(1);
+        let (kind, key) = new.split_once(' ').unwrap();
+        let answer = json!({"host_key": {"known": false, "name": "h.example", "type": kind,
+            "key": key}});
+        let fake = Fake::start(move |_, _| failed(answer.clone()));
+        let home = Scratch::new();
+        let known = home.join("ssh_known_hosts");
+        let text = format!("h.example {ELLIPTIC}\n");
+        fs::write(&known, &text).unwrap();
+        let rig = Rig::start(Setup {
+            fake: Some(fake),
+            home: Some(home),
+            ..Setup::default()
+        })
+        .await?;
+        let dir = Scratch::new();
+        rig.run(add("k", "sftp://h.example/f", &dir)).await;
+        assert_eq!(rig.error("k").await.0, code::HOST_KEY);
+        assert_eq!(rig.fake.as_ref()?.requests().len(), 1);
+        assert_eq!(fs::read_to_string(&known).unwrap(), text);
         Some(())
     });
 }
