@@ -46,13 +46,21 @@ impl Plugin {
         }
         let of_category = category.and_then(|c| self.categories().get(c.name()));
         let setting = |name: &str| value(name.strip_prefix("setting:").unwrap_or(name));
+        let mut leads_elsewhere = false;
+        let mut fitting = |text: &str| {
+            leads_elsewhere |= matches!(text, "." | "..");
+            escape(text, Part::Query)
+        };
         let url = declared.url.fill(|name| match name.as_str() {
             "query" => escape(&keyword, Part::Query),
             "limit" => MAX_RESULTS.to_string(),
             "page" => "1".to_owned(),
-            "category" => escape(of_category.map_or("", String::as_str), Part::Query),
-            name => escape(setting(name), Part::Query),
+            "category" => fitting(of_category.map_or("", String::as_str)),
+            name => fitting(setting(name)),
         });
+        if leads_elsewhere {
+            return Ok(None);
+        }
         let headers = declared.headers.iter();
         let headers = headers.map(|(name, template)| {
             let value = template.fill(|name| setting(name).to_owned());

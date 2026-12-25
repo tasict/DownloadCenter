@@ -203,6 +203,36 @@ fn builtin_sources() {
     assert!(builtin::find("example").is_none());
 }
 
+/// Dots in the place of a part of the path would lead to another one, whoever
+/// they are from.
+#[test]
+fn dots_lead_nowhere() {
+    let plugin = json!({
+        "schema": 1, "id": "folders", "name": "Folders", "version": "1.0", "type": "json",
+        "settings": [{ "id": "library", "label": "Library" }],
+        "categories": { "video": "..", "audio": "a..b" },
+        "request": { "url": "https://example.org/{category}/{setting:library}/find?q={query}" },
+        "response": { "items": "items", "fields": { "title": "t", "torrent": "u" } },
+    });
+    let plugin = Plugin::read(plugin.to_string().as_bytes()).unwrap();
+    let url = |category, library| {
+        let call = plugin.call("x", category, &values(&[("library", library)]));
+        call.unwrap().map(|call| call.url)
+    };
+    let audio = Some(Category::Audio);
+    assert_eq!(
+        url(audio, "...").as_deref(),
+        Some("https://example.org/a..b/.../find?q=x")
+    );
+    for (category, library) in [
+        (audio, "."),
+        (audio, ".."),
+        (Some(Category::Video), "books"),
+    ] {
+        assert_eq!(url(category, library), None, "{category:?} {library}");
+    }
+}
+
 /// The examples of the document, as JSON.
 fn examples() -> Vec<String> {
     let document = include_str!("../../../../../docs/SEARCH-PLUGINS.md");
